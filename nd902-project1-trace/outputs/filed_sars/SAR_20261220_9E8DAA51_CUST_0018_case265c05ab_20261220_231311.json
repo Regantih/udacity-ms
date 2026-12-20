@@ -1,0 +1,110 @@
+{
+  "sar_metadata": {
+    "sar_id": "SAR_20261220_9E8DAA51",
+    "case_id": "265c05ab-211a-4962-84a8-e1dc8014ffb3",
+    "run_id": "20261220_231257",
+    "filing_date": "2026-12-20T23:13:11.702911+00:00",
+    "filing_type": "Suspicious Activity Report (Initial)",
+    "ai_generated": true,
+    "llm_mode": "live",
+    "model": "gpt-4o-mini",
+    "review_status": "human_approved",
+    "checksum_sha256": "b3a99c6e92a39aaeab53b5398e28a4e1d316adfe8a3e34be7694fce68462728b"
+  },
+  "filing_institution": {
+    "name": "Demo Financial Institution (Udacity nd902 TRACE project)",
+    "regulator_reference": "BSA/AML Program"
+  },
+  "subject_information": {
+    "customer_id": "CUST_0018",
+    "customer_name": "Tanya Johnston",
+    "address": "93149 Laura Port, West Amandastad, CA 66818",
+    "date_of_birth": "2001-10-15",
+    "ssn_last_4": "***-**-7149",
+    "occupation": "Therapist, drama",
+    "annual_income": 166876,
+    "customer_since": "2019-10-08",
+    "bank_risk_rating": "High",
+    "accounts": [
+      {
+        "account_id": "CUST_0018_ACC_1",
+        "account_type": "Business_Checking",
+        "status": "Active"
+      },
+      {
+        "account_id": "CUST_0018_ACC_2",
+        "account_type": "Money_Market",
+        "status": "Closed"
+      }
+    ]
+  },
+  "suspicious_activity": {
+    "classification": "Structuring",
+    "risk_level": "High",
+    "activity_start_date": "2025-02-08",
+    "activity_end_date": "2025-07-27",
+    "transaction_count": 54,
+    "total_amount": 150758.53,
+    "largest_transaction": 9576.59,
+    "key_indicators": [
+      "Cash deposit $9,576.59 on 2025-07-22",
+      "Cash deposit $9,530.63 on 2025-07-23",
+      "Cash deposit $9,274.89 on 2025-07-24",
+      "Cash deposit $9,154.34 on 2025-07-25"
+    ],
+    "narrative": "Tanya Johnston (CUST_0018), a high-risk customer since 2019, engaged in suspicious activity from February 8, 2025, to July 27, 2025. During this period, she made four cash deposits totaling $41,535.45, each below the $10,000 reporting threshold, specifically $9,576.59 on July 22, $9,530.63 on July 23, $9,274.89 on July 24, and $9,154.34 on July 25. This pattern indicates potential structuring to evade BSA reporting requirements. The total amount of transactions during this timeframe was $150,758.53, raising concerns of money laundering. The activity is classified as structuring under 31 USC 5324."
+  },
+  "agent_decisions": {
+    "risk_analyst": {
+      "agent": "RiskAnalystAgent (Chain-of-Thought)",
+      "classification": "Structuring",
+      "confidence_score": 0.9,
+      "reasoning": "Step 1: Customer has a high-risk rating and a significant income. Step 2: Notable pattern of cash deposits just below $10,000 (4 deposits: $9,576.59, $9,530.63, $9,274.89, $9,154.34). Step 3: This behavior suggests structuring to avoid reporting thresholds. Step 4: Risk level is High due to the deliberate nature of the cash deposits and confidence is high at 0.9. Step 5: Best fitting category is Structuring.",
+      "key_indicators": [
+        "Cash deposit $9,576.59 on 2025-07-22",
+        "Cash deposit $9,530.63 on 2025-07-23",
+        "Cash deposit $9,274.89 on 2025-07-24",
+        "Cash deposit $9,154.34 on 2025-07-25"
+      ],
+      "risk_level": "High"
+    },
+    "human_reviewer": {
+      "decision": "APPROVED",
+      "reviewer": "compliance_reviewer_01",
+      "decision_source": "auto",
+      "notes": "AUTO_DECISIONS list entry 'approve'",
+      "decided_at": "2026-12-20T23:13:07.900238+00:00"
+    },
+    "compliance_officer": {
+      "agent": "ComplianceOfficerAgent (ReACT)",
+      "narrative_reasoning": "The narrative was constructed by identifying the subject, the suspicious cash deposit activities, the timeframe, and the regulatory implications of structuring to avoid reporting thresholds. Key amounts and dates were included to support the suspicion.",
+      "completeness_check": true
+    }
+  },
+  "regulatory_compliance": {
+    "citations": [
+      "31 CFR 1020.320 (BSA)",
+      "31 USC 5324 (Structuring)",
+      "FinCEN SAR Instructions"
+    ],
+    "narrative_word_count": 89,
+    "word_limit": 120,
+    "within_word_limit": true,
+    "compliance_status": "approved"
+  },
+  "audit_trail": {
+    "case_id": "265c05ab-211a-4962-84a8-e1dc8014ffb3",
+    "audit_log_file": "outputs/audit_logs/workflow_20261220_231257.jsonl",
+    "processing_date": "2026-12-20T23:13:11.702911+00:00",
+    "data_sources": {
+      "customer_source": "csv_extract_20261220",
+      "account_source": "csv_extract_20261220",
+      "transaction_source": "csv_extract_20261220"
+    },
+    "ai_agents_used": [
+      "RiskAnalyst",
+      "ComplianceOfficer"
+    ],
+    "human_reviewer": "compliance_reviewer_01"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "sar_metadata": {
+    "sar_id": "SAR_20261220_D03D7D51",
+    "case_id": "5453c46b-dc86-44e2-9cb2-d19442e3a014",
+    "run_id": "20261220_231257",
+    "filing_date": "2026-12-20T23:13:21.911173+00:00",
+    "filing_type": "Suspicious Activity Report (Initial)",
+    "ai_generated": true,
+    "llm_mode": "live",
+    "model": "gpt-4o-mini",
+    "review_status": "human_approved",
+    "checksum_sha256": "90a258e4ab31c16c297884ea3b0e426661050012bdebe92df970b911434c5181"
+  },
+  "filing_institution": {
+    "name": "Demo Financial Institution (Udacity nd902 TRACE project)",
+    "regulator_reference": "BSA/AML Program"
+  },
+  "subject_information": {
+    "customer_id": "CUST_0062",
+    "customer_name": "Michael Stanley",
+    "address": "230 Tiffany Mountain Suite 863, South Michael, KY 25205",
+    "date_of_birth": "1978-07-24",
+    "ssn_last_4": "***-**-6697",
+    "occupation": "Operational investment banker",
+    "annual_income": 128868,
+    "customer_since": "2022-04-01",
+    "bank_risk_rating": "Medium",
+    "accounts": [
+      {
+        "account_id": "CUST_0062_ACC_1",
+        "account_type": "Money_Market",
+        "status": "Active"
+      },
+      {
+        "account_id": "CUST_0062_ACC_2",
+        "account_type": "Savings",
+        "status": "Closed"
+      },
+      {
+        "account_id": "CUST_0062_ACC_3",
+        "account_type": "Money_Market",
+        "status": "Active"
+      }
+    ]
+  },
+  "suspicious_activity": {
+    "classification": "Money_Laundering",
+    "risk_level": "High",
+    "activity_start_date": "2025-02-03",
+    "activity_end_date": "2025-08-01",
+    "transaction_count": 90,
+    "total_amount": 380633.78,
+    "largest_transaction": 98090.16,
+    "key_indicators": [
+      "Incoming wire transfer of $98,090.16 on 2025-07-27",
+      "Multiple outgoing wire transfers totaling $71,181.08 on 2025-07-29"
+    ],
+    "narrative": "Michael Stanley (CUST_0062), an operational investment banker, engaged in suspicious activity from 2025-02-03 to 2025-08-01. He received a large incoming wire transfer of $98,090.16 on 2025-07-27, followed by multiple outgoing wire transfers totaling $71,181.08 on 2025-07-29. These transactions occurred across his active money market accounts (CUST_0062_ACC_1, CUST_0062_ACC_3). The rapid movement of funds and the amounts involved are inconsistent with his medium risk profile and annual income of $128,868, indicating potential money laundering. This activity raises regulatory red flags under the Bank Secrecy Act."
+  },
+  "agent_decisions": {
+    "risk_analyst": {
+      "agent": "RiskAnalystAgent (Chain-of-Thought)",
+      "classification": "Money_Laundering",
+      "confidence_score": 0.8,
+      "reasoning": "Step 1: Customer has a medium risk profile with a high income. Step 2: Notable patterns include a large incoming wire transfer of $98,090.16 followed by multiple large outgoing wire transfers totaling $24,082.60, $18,835.61, $17,747.14, and $10,516.73. Step 3: These patterns suggest potential layering of funds, inconsistent with the customer's profile. Step 4: Risk quantified as High due to the significant amounts and rapid movement. Step 5: Best fitting category is Money_Laundering.",
+      "key_indicators": [
+        "Incoming wire transfer of $98,090.16 on 2025-07-27",
+        "Multiple outgoing wire transfers totaling $71,181.08 on 2025-07-29"
+      ],
+      "risk_level": "High"
+    },
+    "human_reviewer": {
+      "decision": "APPROVED",
+      "reviewer": "compliance_reviewer_01",
+      "decision_source": "auto",
+      "notes": "AUTO_DECISIONS list entry 'approve'",
+      "decided_at": "2026-12-20T23:13:18.119314+00:00"
+    },
+    "compliance_officer": {
+      "agent": "ComplianceOfficerAgent (ReACT)",
+      "narrative_reasoning": "The narrative was constructed by identifying key facts: the subject's profile, suspicious transactions, and the timeframe. It highlights the significant incoming and outgoing wire transfers, linking them to potential money laundering, while adhering to the word limit.",
+      "completeness_check": true
+    }
+  },
+  "regulatory_compliance": {
+    "citations": [
+      "31 CFR 1020.320 (BSA)",
+      "FinCEN SAR Instructions"
+    ],
+    "narrative_word_count": 83,
+    "word_limit": 120,
+    "within_word_limit": true,
+    "compliance_status": "approved"
+  },
+  "audit_trail": {
+    "case_id": "5453c46b-dc86-44e2-9cb2-d19442e3a014",
+    "audit_log_file": "outputs/audit_logs/workflow_20261220_231257.jsonl",
+    "processing_date": "2026-12-20T23:13:21.911173+00:00",
+    "data_sources": {
+      "customer_source": "csv_extract_20261220",
+      "account_source": "csv_extract_20261220",
+      "transaction_source": "csv_extract_20261220"
+    },
+    "ai_agents_used": [
+      "RiskAnalyst",
+      "ComplianceOfficer"
+    ],
+    "human_reviewer": "compliance_reviewer_01"
+  }
+}
