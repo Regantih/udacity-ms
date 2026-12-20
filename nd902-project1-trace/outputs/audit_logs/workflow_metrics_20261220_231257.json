@@ -1,0 +1,54 @@
+{
+  "run_id": "20261220_231257",
+  "llm_mode": "live",
+  "model": "gpt-4o-mini",
+  "cases": {
+    "processed": 5,
+    "sars_filed": 3,
+    "rejected_at_gate": 2,
+    "approval_rate": 0.6,
+    "rejection_rate": 0.4,
+    "errors": 0
+  },
+  "api_usage": {
+    "risk_analyst_calls": 5,
+    "compliance_officer_calls": 3,
+    "total_api_calls": 8,
+    "prompt_tokens": 16286,
+    "completion_tokens": 1737,
+    "total_tokens": 18023
+  },
+  "cost_usd": {
+    "risk_analyst": 0.0024,
+    "compliance_officer": 0.001,
+    "total_two_stage": 0.0035,
+    "single_stage_without_gate": 0.0042,
+    "savings_from_human_gate": 0.0007,
+    "savings_pct": 0.1659,
+    "savings_from_screening": 0.0558,
+    "avg_cost_per_case": 0.0007,
+    "cost_per_filed_sar": 0.0012
+  },
+  "latency": {
+    "avg_risk_call_ms": 3145.6,
+    "avg_compliance_call_ms": 3707.0,
+    "total_ai_seconds": 26.85,
+    "total_workflow_seconds": 26.87,
+    "avg_human_review_seconds": 0.0,
+    "cases_per_minute": 11.17
+  },
+  "efficiency": {
+    "compliance_calls_avoided": 2,
+    "screening_ai_calls_avoided": 114,
+    "manual_effort_minutes": 235,
+    "ai_assisted_review_minutes": 25,
+    "estimated_labor_saved_usd": 210.0
+  },
+  "assumptions": {
+    "manual_analysis_min_per_case": 20,
+    "manual_narrative_min_per_sar": 45,
+    "human_review_min_per_case": 5,
+    "analyst_hourly_rate_usd": 60.0,
+    "pricing_note": "USD estimates use list prices in foundation_sar.MODEL_PRICING_PER_1M; offline-simulation runs use character-based token estimates."
+  }
+}

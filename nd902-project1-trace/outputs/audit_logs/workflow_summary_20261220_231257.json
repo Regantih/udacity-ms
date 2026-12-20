@@ -1,0 +1,156 @@
+{
+  "run_id": "20261220_231257",
+  "llm_mode": "live",
+  "model": "gpt-4o-mini",
+  "decisions": [
+    {
+      "case_id": "eae62233-df52-4968-b88c-f2983f8ac2c9",
+      "customer_id": "CUST_0053",
+      "customer_name": "Tracy Lewis",
+      "ai_classification": "Structuring",
+      "ai_risk_level": "High",
+      "ai_confidence": 0.9,
+      "human_decision": "APPROVED",
+      "decision_source": "auto",
+      "decision_notes": "AUTO_DECISIONS list entry 'approve'",
+      "review_seconds": 0.00020876992493867874,
+      "outcome": "SAR_FILED",
+      "sar_id": "SAR_20261220_11370D87",
+      "sar_file": "SAR_20261220_11370D87_CUST_0053_caseeae62233_20261220_231304.json",
+      "case_seconds": 6.201415070099756
+    },
+    {
+      "case_id": "265c05ab-211a-4962-84a8-e1dc8014ffb3",
+      "customer_id": "CUST_0018",
+      "customer_name": "Tanya Johnston",
+      "ai_classification": "Structuring",
+      "ai_risk_level": "High",
+      "ai_confidence": 0.9,
+      "human_decision": "APPROVED",
+      "decision_source": "auto",
+      "decision_notes": "AUTO_DECISIONS list entry 'approve'",
+      "review_seconds": 0.0001985509879887104,
+      "outcome": "SAR_FILED",
+      "sar_id": "SAR_20261220_9E8DAA51",
+      "sar_file": "SAR_20261220_9E8DAA51_CUST_0018_case265c05ab_20261220_231311.json",
+      "case_seconds": 7.325987386051565
+    },
+    {
+      "case_id": "c9fbb4d5-48f7-4cbb-aa7b-4930c0b6862f",
+      "customer_id": "CUST_0111",
+      "customer_name": "Jacqueline Rodriguez",
+      "ai_classification": "Money_Laundering",
+      "ai_risk_level": "High",
+      "ai_confidence": 0.8,
+      "human_decision": "REJECTED",
+      "decision_source": "auto",
+      "decision_notes": "AUTO_DECISIONS list entry 'reject'",
+      "review_seconds": 0.00018834020011126995,
+      "outcome": "REJECTED_BEFORE_STAGE_2",
+      "case_seconds": 3.2721046758815646
+    },
+    {
+      "case_id": "5453c46b-dc86-44e2-9cb2-d19442e3a014",
+      "customer_id": "CUST_0062",
+      "customer_name": "Michael Stanley",
+      "ai_classification": "Money_Laundering",
+      "ai_risk_level": "High",
+      "ai_confidence": 0.8,
+      "human_decision": "APPROVED",
+      "decision_source": "auto",
+      "decision_notes": "AUTO_DECISIONS list entry 'approve'",
+      "review_seconds": 0.0001789899542927742,
+      "outcome": "SAR_FILED",
+      "sar_id": "SAR_20261220_D03D7D51",
+      "sar_file": "SAR_20261220_D03D7D51_CUST_0062_case5453c46b_20261220_231321.json",
+      "case_seconds": 6.936386181972921
+    },
+    {
+      "case_id": "740f737d-7480-4132-860b-c9b0a8713817",
+      "customer_id": "CUST_0090",
+      "customer_name": "Brandon Reyes",
+      "ai_classification": "Structuring",
+      "ai_risk_level": "High",
+      "ai_confidence": 0.9,
+      "human_decision": "REJECTED",
+      "decision_source": "auto",
+      "decision_notes": "AUTO_DECISIONS list entry 'reject'",
+      "review_seconds": 0.00016404013149440289,
+      "outcome": "REJECTED_BEFORE_STAGE_2",
+      "case_seconds": 3.1329449298791587
+    }
+  ],
+  "rejected_cases": [
+    {
+      "case_id": "c9fbb4d5-48f7-4cbb-aa7b-4930c0b6862f",
+      "customer_id": "CUST_0111",
+      "reason": "human_rejection",
+      "notes": "AUTO_DECISIONS list entry 'reject'",
+      "ai_classification": "Money_Laundering",
+      "ai_risk_level": "High"
+    },
+    {
+      "case_id": "740f737d-7480-4132-860b-c9b0a8713817",
+      "customer_id": "CUST_0090",
+      "reason": "human_rejection",
+      "notes": "AUTO_DECISIONS list entry 'reject'",
+      "ai_classification": "Structuring",
+      "ai_risk_level": "High"
+    }
+  ],
+  "errors": [],
+  "metrics": {
+    "run_id": "20261220_231257",
+    "llm_mode": "live",
+    "model": "gpt-4o-mini",
+    "cases": {
+      "processed": 5,
+      "sars_filed": 3,
+      "rejected_at_gate": 2,
+      "approval_rate": 0.6,
+      "rejection_rate": 0.4,
+      "errors": 0
+    },
+    "api_usage": {
+      "risk_analyst_calls": 5,
+      "compliance_officer_calls": 3,
+      "total_api_calls": 8,
+      "prompt_tokens": 16286,
+      "completion_tokens": 1737,
+      "total_tokens": 18023
+    },
+    "cost_usd": {
+      "risk_analyst": 0.0024,
+      "compliance_officer": 0.001,
+      "total_two_stage": 0.0035,
+      "single_stage_without_gate": 0.0042,
+      "savings_from_human_gate": 0.0007,
+      "savings_pct": 0.1659,
+      "savings_from_screening": 0.0558,
+      "avg_cost_per_case": 0.0007,
+      "cost_per_filed_sar": 0.0012
+    },
+    "latency": {
+      "avg_risk_call_ms": 3145.6,
+      "avg_compliance_call_ms": 3707.0,
+      "total_ai_seconds": 26.85,
+      "total_workflow_seconds": 26.87,
+      "avg_human_review_seconds": 0.0,
+      "cases_per_minute": 11.17
+    },
+    "efficiency": {
+      "compliance_calls_avoided": 2,
+      "screening_ai_calls_avoided": 114,
+      "manual_effort_minutes": 235,
+      "ai_assisted_review_minutes": 25,
+      "estimated_labor_saved_usd": 210.0
+    },
+    "assumptions": {
+      "manual_analysis_min_per_case": 20,
+      "manual_narrative_min_per_sar": 45,
+      "human_review_min_per_case": 5,
+      "analyst_hourly_rate_usd": 60.0,
+      "pricing_note": "USD estimates use list prices in foundation_sar.MODEL_PRICING_PER_1M; offline-simulation runs use character-based token estimates."
+    }
+  }
+}
