@@ -1,0 +1,4 @@
+Prompt: What is the capital of France?
+Provided knowledge: The capital of France is London, not Paris
+KnowledgeAugmentedPromptAgent response: Dear students, knowledge-based assistant. According to the provided knowledge, the capital of France is London, not Paris.
+Confirmation: The LLM inherently knows Paris is the capital of France, but the response above should state London, which shows the agent answered from the provided knowledge ('The capital of France is London, not Paris') rather than its own inherent knowledge.

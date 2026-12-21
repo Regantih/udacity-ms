@@ -1,0 +1,3 @@
+Prompt: What is the Capital of France?
+DirectPromptAgent response: The capital of France is Paris.
+Knowledge source: The DirectPromptAgent sends the prompt to the LLM (gpt-4.1-mini) without any system prompt, persona, or external knowledge, so the answer comes solely from the general knowledge the selected LLM learned during its pre-training.
