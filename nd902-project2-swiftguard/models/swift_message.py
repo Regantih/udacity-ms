@@ -2,7 +2,7 @@
 SWIFT message models and validation
 """
 
-from pydantic import BaseModel, Field 
+from pydantic import BaseModel, ConfigDict, Field 
 from typing import Optional, Literal
 from datetime import datetime
 import uuid
@@ -63,5 +63,4 @@ class SWIFTMessage(BaseModel):
         self.fraud_status = "CLEAN"
         self.fraud_score = score
     
-    class Config:
-        arbitrary_types_allowed = True
+    model_config = ConfigDict(arbitrary_types_allowed=True)
