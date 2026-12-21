@@ -1,0 +1,164 @@
+request_id,request_date,cash_balance,inventory_value,status,response
+1,2025-04-01,45147.97,4875.3,fulfilled,"Thank you for your request of 2025-04-01.
+
+Good news - your order is confirmed! Order summary:
+  - 200 x Glossy paper @ $0.28 = $56.00
+  - 100 x Cardstock @ $0.21 = $21.00
+  - 100 x Colored paper @ $0.14 = $14.00
+Subtotal: $91.00
+Bulk discount (3% on 400 units): -$2.73
+Total: $88.27
+Estimated delivery: 2025-04-01 (requested by 2025-04-15).
+We appreciate your business and look forward to serving you again!"
+2,2025-04-03,45147.97,4875.3,unfulfilled,"Thank you for your request of 2025-04-03.
+
+We are sorry, but we are unable to fulfill this order as requested.
+Reason(s):
+  - 'balloons' - we do not sell balloons
+No charge has been made. We would be happy to quote an alternative (for example, substituting an item from our catalog or adjusting quantities or dates)."
+3,2025-04-04,45147.97,4875.3,unfulfilled,"Thank you for your request of 2025-04-04.
+
+We are sorry, but we are unable to fulfill this order as requested.
+Reason(s):
+  - 'A3 paper' - we do not carry A3 size paper
+No charge has been made. We would be happy to quote an alternative (for example, substituting an item from our catalog or adjusting quantities or dates)."
+4,2025-04-05,45228.990000000005,4823.15,fulfilled,"Thank you for your request of 2025-04-05.
+
+Good news - your order is confirmed! Order summary:
+  - 500 x Cardstock @ $0.21 = $105.00
+  - 250 x A4 paper @ $0.07 = $17.50
+Subtotal: $122.50
+Bulk discount (5% on 750 units): -$6.12
+Total: $116.38
+Estimated delivery: 2025-04-09 (requested by 2025-04-15).
+We appreciate your business and look forward to serving you again!"
+5,2025-04-05,45299.759999999995,4773.15,fulfilled,"Thank you for your request of 2025-04-05.
+
+Good news - your order is confirmed! Order summary:
+  - 500 x Colored paper @ $0.14 = $70.00
+  - 300 x Cardstock @ $0.21 = $63.00
+  - 200 x Decorative adhesive tape (washi tape) @ $0.28 = $56.00
+Subtotal: $189.00
+Bulk discount (7% on 1,000 units): -$13.23
+Total: $175.77
+Estimated delivery: 2025-04-09 (requested by 2025-04-15).
+We appreciate your business and look forward to serving you again!"
+6,2025-04-06,45323.66999999999,4766.4,fulfilled,"Thank you for your request of 2025-04-06.
+
+Good news - your order is confirmed! Order summary:
+  - 500 x Construction paper @ $0.10 = $49.00
+  - 300 x A4 paper @ $0.07 = $21.00
+  - 200 x Cardstock @ $0.21 = $42.00
+Subtotal: $112.00
+Bulk discount (7% on 1,000 units): -$7.84
+Total: $104.16
+Estimated delivery: 2025-04-10 (requested by 2025-04-15).
+We appreciate your business and look forward to serving you again!"
+7,2025-04-07,45323.66999999999,4766.4,unfulfilled,"Thank you for your request of 2025-04-07.
+
+We are sorry, but we are unable to fulfill this order as requested.
+Reason(s):
+  - 'matte A3 paper' - we do not carry A3 size paper
+No charge has been made. We would be happy to quote an alternative (for example, substituting an item from our catalog or adjusting quantities or dates)."
+8,2025-04-07,45323.66999999999,4766.4,unfulfilled,"Thank you for your request of 2025-04-07.
+
+We are sorry, but we are unable to fulfill this order as requested.
+Reason(s):
+  - 'A5 colored paper' - we do not carry A5 size paper
+No charge has been made. We would be happy to quote an alternative (for example, substituting an item from our catalog or adjusting quantities or dates)."
+9,2025-04-07,45323.66999999999,4766.4,unfulfilled,"Thank you for your request of 2025-04-07.
+
+We are sorry, but we are unable to fulfill this order as requested.
+Reason(s):
+  - A4 paper: the requested quantity exceeds what we can supply by 2025-04-10; the earliest we could deliver it is 2025-04-11
+  - 'A3 glossy paper' - we do not carry A3 size paper
+  - Envelopes: the requested quantity exceeds what we can supply by 2025-04-10; the earliest we could deliver it is 2025-04-11
+No charge has been made. We would be happy to quote an alternative (for example, substituting an item from our catalog or adjusting quantities or dates)."
+13,2025-04-08,45323.66999999999,4766.4,unfulfilled,"Thank you for your request of 2025-04-08.
+
+We are sorry, but we are unable to fulfill this order as requested.
+Reason(s):
+  - A4 paper: the requested quantity exceeds what we can supply by 2025-04-10; the earliest we could deliver it is 2025-04-12
+  - Cardstock: the requested quantity exceeds what we can supply by 2025-04-10; the earliest we could deliver it is 2025-04-12
+For reference, the requested items would be quoted at $73.15 (including any bulk discount).
+No charge has been made. We would be happy to quote an alternative (for example, substituting an item from our catalog or adjusting quantities or dates)."
+12,2025-04-08,45334.829999999994,4766.4,fulfilled,"Thank you for your request of 2025-04-08.
+
+Good news - your order is confirmed! Order summary:
+  - 200 x Cardstock @ $0.21 = $42.00
+  - 500 x Standard copy paper @ $0.06 = $28.00
+  - 100 x Paper napkins @ $0.03 = $2.80
+Subtotal: $72.80
+Bulk discount (5% on 800 units): -$3.64
+Total: $69.16
+Estimated delivery: 2025-04-12 (requested by 2025-04-15).
+We appreciate your business and look forward to serving you again!"
+10,2025-04-08,45430.68,4718.4,fulfilled,"Thank you for your request of 2025-04-08.
+
+Good news - your order is confirmed! Order summary:
+  - 500 x Glossy paper @ $0.28 = $140.00
+  - 300 x Cardstock @ $0.21 = $63.00
+Subtotal: $203.00
+Bulk discount (5% on 800 units): -$10.15
+Total: $192.85
+Estimated delivery: 2025-04-12 (requested by 2025-04-15).
+We appreciate your business and look forward to serving you again!"
+11,2025-04-08,45430.68,4718.4,unfulfilled,"Thank you for your request of 2025-04-08.
+
+We are sorry, but we are unable to fulfill this order as requested.
+Reason(s):
+  - 'A3 glossy paper' - we do not carry A3 size paper
+No charge has been made. We would be happy to quote an alternative (for example, substituting an item from our catalog or adjusting quantities or dates)."
+14,2025-04-09,45430.68,4718.4,unfulfilled,"Thank you for your request of 2025-04-09.
+
+We are sorry, but we are unable to fulfill this order as requested.
+Reason(s):
+  - A4 paper: the requested quantity exceeds what we can supply by 2025-04-15; the earliest we could deliver it is 2025-04-16
+  - Poster paper: the requested quantity exceeds what we can supply by 2025-04-15; the earliest we could deliver it is 2025-04-16
+For reference, the requested items would be quoted at $981.75 (including any bulk discount).
+No charge has been made. We would be happy to quote an alternative (for example, substituting an item from our catalog or adjusting quantities or dates)."
+15,2025-04-12,45430.68,4718.4,unfulfilled,"Thank you for your request of 2025-04-12.
+
+We are sorry, but we are unable to fulfill this order as requested.
+Reason(s):
+  - we could not complete processing of this request
+No charge has been made. We would be happy to quote an alternative (for example, substituting an item from our catalog or adjusting quantities or dates)."
+16,2025-04-13,45430.68,4718.4,unfulfilled,"Thank you for your request of 2025-04-13.
+
+We are sorry, but we are unable to fulfill this order as requested.
+Reason(s):
+  - A4 paper: the requested quantity exceeds what we can supply by 2025-04-15; the earliest we could deliver it is 2025-04-17
+  - Construction paper: the requested quantity exceeds what we can supply by 2025-04-15; the earliest we could deliver it is 2025-04-17
+For reference, the requested items would be quoted at $184.87 (including any bulk discount).
+No charge has been made. We would be happy to quote an alternative (for example, substituting an item from our catalog or adjusting quantities or dates)."
+17,2025-04-14,45430.68,4718.4,unfulfilled,"Thank you for your request of 2025-04-14.
+
+We are sorry, but we are unable to fulfill this order as requested.
+Reason(s):
+  - A4 paper: the requested quantity exceeds what we can supply by 2025-04-15; the earliest we could deliver it is 2025-04-18
+  - 'A3 colored paper (assorted colors)' - we do not carry A3 size paper
+  - Paper napkins: the requested quantity exceeds what we can supply by 2025-04-15; the earliest we could deliver it is 2025-04-21
+  - Paper cups: the requested quantity exceeds what we can supply by 2025-04-15; the earliest we could deliver it is 2025-04-21
+No charge has been made. We would be happy to quote an alternative (for example, substituting an item from our catalog or adjusting quantities or dates)."
+18,2025-04-14,45430.68,4718.4,unfulfilled,"Thank you for your request of 2025-04-14.
+
+We are sorry, but we are unable to fulfill this order as requested.
+Reason(s):
+  - Cardstock: the requested quantity exceeds what we can supply by 2025-04-15; the earliest we could deliver it is 2025-04-18
+  - Standard copy paper: the requested quantity exceeds what we can supply by 2025-04-15; the earliest we could deliver it is 2025-04-18
+  - Colored paper: the requested quantity exceeds what we can supply by 2025-04-15; the earliest we could deliver it is 2025-04-18
+For reference, the requested items would be quoted at $175.77 (including any bulk discount).
+No charge has been made. We would be happy to quote an alternative (for example, substituting an item from our catalog or adjusting quantities or dates)."
+19,2025-04-15,45430.68,4718.4,unfulfilled,"Thank you for your request of 2025-04-15.
+
+We are sorry, but we are unable to fulfill this order as requested.
+Reason(s):
+  - Glossy paper: the requested quantity exceeds what we can supply by 2025-04-20; the earliest we could deliver it is 2025-04-22
+  - 'A3 matte paper' - we do not carry A3 size paper
+No charge has been made. We would be happy to quote an alternative (for example, substituting an item from our catalog or adjusting quantities or dates)."
+20,2025-04-17,45430.68,4718.4,unfulfilled,"Thank you for your request of 2025-04-17.
+
+We are sorry, but we are unable to fulfill this order as requested.
+Reason(s):
+  - 'tickets' - we do not sell tickets
+No charge has been made. We would be happy to quote an alternative (for example, substituting an item from our catalog or adjusting quantities or dates)."
