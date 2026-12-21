@@ -273,7 +273,14 @@ class SWIFTProcessingSystem:
                 "fraud_decisions": _count(processed_messages, 'fraud_decision'),
                 "chain_log": chain_results.get('chain_log', []),
                 "reports": [{"name": r['report_name'], "messages": r['report'].get('message_count', 0),
-                             "files": r['report_files']} for r in reports],
+                             "files": r['report_files'],
+                             "reconciliation_verified": bool(r['report'].get('reconciliation_verified', False)),
+                             "computed_totals_by_currency": r['report'].get('total_amount_by_currency_exact', {}),
+                             "authoritative_facts": (r['report'].get('batch_metrics') or {}).get('authoritative_facts'),
+                             "executive_summary_reconciled": bool(r['report'].get('executive_summary_reconciled', False)),
+                             } for r in reports],
+                "all_reports_reconciled": all(bool(r['report'].get('reconciliation_verified', False))
+                                              for r in reports) if reports else False,
                 "injected_scenarios": self.injected_scenarios,
             }
             summary_path = self.save_pipeline_summary(summary)
