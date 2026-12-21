@@ -1,0 +1,130 @@
+{
+  "llm_mode": "LIVE LLM model=gpt-4o-mini base_url=https://openai.vocareum.com/v1",
+  "messages_generated": 10,
+  "validation_status": {
+    "VALID": 10
+  },
+  "fraud_status": {
+    "CLEAN": 8,
+    "FRAUDULENT": 2
+  },
+  "fraud_decisions": {
+    "HOLD": 5,
+    "APPROVE": 3,
+    "REJECT": 2
+  },
+  "chain_log": [
+    {
+      "step": 1,
+      "agent": "Junior Analyst",
+      "output_key": "initial_screening",
+      "inputs_from": [],
+      "status": "completed",
+      "output_fields": [
+        "screening_results",
+        "summary"
+      ],
+      "duration_seconds": 12.594,
+      "timestamp": "2026-12-21T02:43:31.013609+00:00"
+    },
+    {
+      "step": 2,
+      "agent": "Technical Analyst",
+      "output_key": "technical_analysis",
+      "inputs_from": [
+        "initial_screening"
+      ],
+      "status": "completed",
+      "output_fields": [
+        "technical_analysis",
+        "technical_summary"
+      ],
+      "duration_seconds": 12.38,
+      "timestamp": "2026-12-21T02:43:43.394163+00:00"
+    },
+    {
+      "step": 3,
+      "agent": "Risk Assessor",
+      "output_key": "risk_assessment",
+      "inputs_from": [
+        "initial_screening",
+        "technical_analysis"
+      ],
+      "status": "completed",
+      "output_fields": [
+        "risk_assessment"
+      ],
+      "duration_seconds": 14.597,
+      "timestamp": "2026-12-21T02:43:57.990951+00:00"
+    },
+    {
+      "step": 4,
+      "agent": "Compliance Officer",
+      "output_key": "compliance_review",
+      "inputs_from": [
+        "initial_screening",
+        "technical_analysis",
+        "risk_assessment"
+      ],
+      "status": "completed",
+      "output_fields": [
+        "compliance_review",
+        "compliance_summary",
+        "escalation_required"
+      ],
+      "duration_seconds": 10.175,
+      "timestamp": "2026-12-21T02:44:08.166085+00:00"
+    },
+    {
+      "step": 5,
+      "agent": "Final Reviewer",
+      "output_key": "final_review",
+      "inputs_from": [
+        "initial_screening",
+        "technical_analysis",
+        "risk_assessment",
+        "compliance_review"
+      ],
+      "status": "completed",
+      "output_fields": [
+        "batch_summary",
+        "final_decisions"
+      ],
+      "duration_seconds": 16.139,
+      "timestamp": "2026-12-21T02:44:24.305295+00:00"
+    }
+  ],
+  "reports": [
+    {
+      "name": "clean_transactions",
+      "messages": 8,
+      "files": [
+        "/workspace/project/output/report_clean_transactions.json",
+        "/workspace/project/output/report_clean_transactions.md"
+      ]
+    },
+    {
+      "name": "high_value_transactions",
+      "messages": 7,
+      "files": [
+        "/workspace/project/output/report_high_value_transactions.json",
+        "/workspace/project/output/report_high_value_transactions.md"
+      ]
+    },
+    {
+      "name": "fraud_flagged_transactions",
+      "messages": 2,
+      "files": [
+        "/workspace/project/output/report_fraud_flagged_transactions.json",
+        "/workspace/project/output/report_fraud_flagged_transactions.md"
+      ]
+    }
+  ],
+  "injected_scenarios": {
+    "1869c816-d89b-423e-9c06-a5d369a89e1f": "bad_message_type",
+    "4118196c-0c3c-4e26-a6be-8dd23236d8ef": "reference_too_long",
+    "6d61d822-0dbf-4889-8039-07ef990d1574": "invalid_sender_bic",
+    "25757cb4-58c4-48f0-aab8-bbf0663d5c0a": "suspicious_activity",
+    "6ac12c41-ea34-462d-8464-c50aca794cf0": "suspicious_activity"
+  }
+}
