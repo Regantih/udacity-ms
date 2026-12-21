@@ -756,3 +756,290 @@ class TestHygiene:
     def test_all_modules_compile(self):
         for path in self.python_sources():
             compile(path.read_text(), str(path), "exec")
+
+
+# ---------------------------------------------------------------------------
+# 5. report reconciliation (reviewer finding, submission 4919101)
+# ---------------------------------------------------------------------------
+from decimal import Decimal as _D
+
+from agents.orchestrator_worker import (  # noqa: E402
+    authoritative_sentence,
+    check_summary_consistency,
+    compute_batch_metrics,
+    validate_worker_output,
+)
+
+# The exact clean batch from the reviewed submission (report_clean_transactions)
+CLEAN_BATCH_AMOUNTS = [
+    ("a79d04b0-3e3e-405e-8cbe-74ef6199e7f7", "545804.21 USD"),
+    ("30eb22f3-8aed-42d9-a7d5-92bded52be61", "965.73 CAD"),
+    ("1869c816-d89b-423e-9c06-a5d369a89e1f", "1192964.37 USD"),
+    ("78b9e715-4aad-4e3a-b2cb-cf03dfba0cac", "3766.95 USD"),
+    ("6d61d822-0dbf-4889-8039-07ef990d1574", "312597.13 USD"),
+    ("4118196c-0c3c-4e26-a6be-8dd23236d8ef", "4840676.97 USD"),
+    ("8c186144-eb90-412d-a1b1-3ca2ed7e961e", "633869.73 USD"),
+    ("ad5f99a7-b503-4439-9418-c4d1afa74f0d", "15962.63 USD"),
+]
+REVIEWED_LLM_SUMMARY = {"total_transactions": 8, "total_amount": "6,000,000.00 USD",
+                        "approved_transactions": 3, "held_transactions": 5}
+
+
+def clean_batch():
+    decisions = ["HOLD", "APPROVE", "HOLD", "APPROVE", "HOLD", "HOLD", "HOLD", "APPROVE"]
+    out = []
+    for (mid, amount), decision in zip(CLEAN_BATCH_AMOUNTS, decisions):
+        m = make_message(mid, amount=amount, currency=amount.split()[-1])
+        m.update(fraud_status="CLEAN", fraud_decision=decision, validation_status="VALID")
+        out.append(m)
+    return out
+
+
+def plan_for(messages, tasks=None):
+    ids = [m["message_id"] for m in messages]
+    tasks = tasks or [("task_001", "fraud_analysis", ids[:5]), ("task_002", "amount_verification", ids),
+                      ("task_005", "summary_report", ids)]
+    return {"analysis": "plan", "plan_source": "llm", "task_count": len(tasks),
+            "tasks": [{"task_id": t, "type": ty, "description": ty, "priority": "medium",
+                       "message_ids": list(mids)} for t, ty, mids in tasks]}
+
+
+def worker(task_id, task_type, summary, findings=()):
+    return {"task_id": task_id, "type": task_type, "status": "completed",
+            "results": {"summary": summary, "findings": list(findings)}}
+
+
+def executive_and_sections_md(md):
+    """Markdown report without the reconciliation audit trail (which quotes rejected LLM figures)."""
+    return md.split("## Reconciliation (pre-save consistency check)")[0]
+
+
+class TestBatchMetrics:
+    def test_clean_batch_matches_reviewed_expected_totals(self):
+        metrics = compute_batch_metrics(clean_batch())
+        assert metrics["transaction_count"] == 8
+        assert metrics["totals_by_currency"] == {"USD": "7545641.99", "CAD": "965.73"}
+        assert metrics["formatted_totals"] == "USD 7,545,641.99, CAD 965.73"
+        assert metrics["authoritative_facts"] == "8 transactions; USD 7,545,641.99, CAD 965.73"
+        assert metrics["fraud_decision_counts"] == {"HOLD": 5, "APPROVE": 3}
+
+    def test_mixed_currency_totals_use_exact_decimal_arithmetic(self):
+        msgs = [make_message("A", amount="0.10 USD"), make_message("B", amount="0.20 USD"),
+                make_message("C", amount="1,000.05 EUR"), make_message("D", amount="2.50 EUR"),
+                make_message("E", amount="7.00 GBP")]
+        metrics = compute_batch_metrics(msgs)
+        assert metrics["totals_by_currency"] == {"USD": "0.30", "EUR": "1002.55", "GBP": "7.00"}
+        assert _D(metrics["totals_by_currency"]["USD"]) == _D("0.10") + _D("0.20")
+        assert metrics["transaction_count_by_currency"] == {"USD": 2, "EUR": 2, "GBP": 1}
+        assert metrics["authoritative_facts"] == "5 transactions; USD 0.30, EUR 1,002.55, GBP 7.00"
+
+    def test_country_corridor_and_risk_counts(self):
+        msgs = [make_message("A", sender_bic="CHASUS33XXX", receiver_bic="DEUTDEFFXXX"),
+                make_message("B", sender_bic="TESTUS33XXX", receiver_bic="ZZZZIR22XXX")]
+        msgs[0]["fraud_status"] = "CLEAN"
+        msgs[1]["fraud_status"] = "FRAUDULENT"
+        metrics = compute_batch_metrics(msgs)
+        assert metrics["corridor_counts"] == {"US->DE": 1, "US->IR": 1}
+        assert metrics["receiver_country_counts"] == {"DE": 1, "IR": 1}
+        assert metrics["fraud_status_counts"] == {"CLEAN": 1, "FRAUDULENT": 1}
+
+    def test_duplicate_transaction_ids_are_reported(self):
+        msgs = [make_message("DUP", amount="10.00 USD"), make_message("DUP", amount="5.00 USD"),
+                make_message("X", amount="1.00 EUR")]
+        metrics = compute_batch_metrics(msgs)
+        assert metrics["transaction_count"] == 3
+        assert metrics["unique_transaction_ids"] == 2
+        assert metrics["duplicate_transaction_ids"] == ["DUP"]
+        assert metrics["totals_by_currency"] == {"USD": "15.00", "EUR": "1.00"}
+
+    def test_missing_identifiers_are_counted_not_dropped(self):
+        msgs = [make_message("A", amount="10.00 USD"), make_message("B", amount="5.00 CAD")]
+        msgs[1]["message_id"] = None
+        metrics = compute_batch_metrics(msgs)
+        assert metrics["transaction_count"] == 2
+        assert metrics["missing_identifier_count"] == 1
+        assert metrics["totals_by_currency"] == {"USD": "10.00", "CAD": "5.00"}
+
+
+class TestSummaryConsistencyCheck:
+    def test_reviewed_llm_summary_is_flagged(self):
+        metrics = compute_batch_metrics(clean_batch())
+        from agents.orchestrator_worker import summary_to_text
+        problems = check_summary_consistency(summary_to_text(REVIEWED_LLM_SUMMARY), metrics)
+        assert any("6,000,000.00 USD" in p for p in problems)
+        assert any("missing total CAD 965.73" in p for p in problems)
+
+    def test_correct_summary_passes(self):
+        metrics = compute_batch_metrics(clean_batch())
+        text = authoritative_sentence(metrics) + " Five transactions are on hold."
+        assert check_summary_consistency(text, metrics) == []
+
+    def test_individual_transaction_amounts_are_not_conflicts(self):
+        metrics = compute_batch_metrics(clean_batch())
+        text = authoritative_sentence(metrics) + " Largest single payment 4,840,676.97 USD."
+        assert check_summary_consistency(text, metrics) == []
+
+
+class TestReportReconciliation:
+    def build(self, summary, extra_results=()):
+        msgs = clean_batch()
+        ids = [m["message_id"] for m in msgs]
+        results = [worker("task_001", "fraud_analysis", "ok", [{"message_id": i} for i in ids[:5]]),
+                   worker("task_002", "amount_verification", "ok", [{"message_id": i} for i in ids]),
+                   *extra_results,
+                   worker("task_005", "summary_report", summary)]
+        return msgs, OrchestratorWorkerPattern.build_report("clean_transactions", msgs, plan_for(msgs), results)
+
+    def test_mismatched_llm_summary_is_reconciled_before_saving(self, tmp_path):
+        msgs, report = self.build(REVIEWED_LLM_SUMMARY)
+        assert report["executive_summary_reconciled"] is True
+        assert report["reconciliation_verified"] is True
+        assert report["reconciliation"]["reconciliation_verified"] is True
+        assert "8 transactions" in report["executive_summary"]
+        assert "USD 7,545,641.99" in report["executive_summary"]
+        assert "CAD 965.73" in report["executive_summary"]
+        assert "6,000,000" not in report["executive_summary"]
+        files = OrchestratorWorkerPattern().save_report(report, str(tmp_path))
+        saved_json = json.loads(Path(files[0]).read_text())
+        saved_md = Path(files[1]).read_text()
+        assert saved_json["reconciliation_verified"] is True
+        assert saved_json["batch_metrics"]["totals_by_currency"] == {"USD": "7545641.99", "CAD": "965.73"}
+        assert saved_json["message_count"] == 8
+        for text in (saved_json["executive_summary"], executive_and_sections_md(saved_md)):
+            assert "6,000,000" not in text
+        assert "USD 7,545,641.99, CAD 965.73" in saved_md
+        assert "reconciliation_verified: **true**" in saved_md
+        summary_section = next(s for s in saved_json["sections"] if s["title"] == "Summary Report")
+        assert "6,000,000" not in summary_section["summary"]
+        assert "USD 7,545,641.99" in summary_section["summary"] and "CAD 965.73" in summary_section["summary"]
+
+    def test_consistent_llm_summary_is_kept_verbatim(self):
+        metrics = compute_batch_metrics(clean_batch())
+        good = authoritative_sentence(metrics) + " Most transactions were held for review."
+        _, report = self.build(good)
+        assert report["executive_summary"] == good
+        assert report["executive_summary_reconciled"] is False
+        assert report["reconciliation_verified"] is True
+
+    def test_unreconciled_report_is_never_saved(self, tmp_path):
+        _, report = self.build(REVIEWED_LLM_SUMMARY)
+        report["reconciliation_verified"] = False
+        with pytest.raises(ValueError):
+            OrchestratorWorkerPattern().save_report(report, str(tmp_path))
+        assert list(tmp_path.iterdir()) == []
+
+    def test_worker_findings_with_hallucinated_omitted_and_wrong_amounts_are_repaired(self):
+        msgs = clean_batch()
+        ids = [m["message_id"] for m in msgs]
+        bad = worker("task_001", "fraud_analysis", "checked", [
+            {"message_id": ids[0], "amount": "1.00 USD"},          # wrong amount
+            {"message_id": "00000000-not-a-transaction"},          # hallucinated
+            {"message_id": ids[6]},                                # in batch but not assigned to task_001
+        ])
+        results = [bad, worker("task_005", "summary_report", REVIEWED_LLM_SUMMARY)]
+        plan = plan_for(msgs, [("task_001", "fraud_analysis", ids[:5]), ("task_005", "summary_report", ids)])
+        report = OrchestratorWorkerPattern.build_report("clean_transactions", msgs, plan, results)
+        section = report["sections"][0]
+        found = [f["message_id"] for f in section["findings"]]
+        assert set(found) == set(ids[:5])                           # only assigned ids, none missing
+        assert section["findings"][0]["amount"] == "545804.21 USD"  # amount corrected from records
+        check = report["reconciliation"]["worker_checks"][0]
+        assert check["valid"] is False and check["repaired"] is True
+        assert "00000000-not-a-transaction" in check["hallucinated_message_ids"]
+        assert ids[6] in check["hallucinated_message_ids"]
+        assert set(check["omitted_message_ids"]) == set(ids[1:5])
+        assert check["valid_after_reconciliation"] is True
+        assert report["reconciliation_verified"] is True
+
+    def test_validate_worker_output_accepts_correct_findings(self):
+        msgs = clean_batch()
+        ids = [m["message_id"] for m in msgs]
+        ok = worker("t", "amount_verification", "ok", [{"message_id": i, "amount": m["amount"]}
+                                                      for i, m in zip(ids, msgs)])
+        check = validate_worker_output(ok, ids, msgs)
+        assert check["valid"] is True and check["assigned_count"] == 8
+
+    def test_validate_worker_output_flags_missing_ids(self):
+        msgs = clean_batch()
+        ids = [m["message_id"] for m in msgs]
+        partial = worker("t", "fraud_analysis", "ok", [{"message_id": ids[0]}])
+        check = validate_worker_output(partial, ids, msgs)
+        assert check["valid"] is False
+        assert check["omitted_message_ids"] == ids[1:]
+
+    def test_worker_summary_with_conflicting_total_is_reconciled(self):
+        bad = worker("task_002", "amount_verification", "Total verified value USD 6,000,000.00 across the batch.")
+        _, report = self.build(REVIEWED_LLM_SUMMARY, extra_results=[bad])
+        section = next(s for s in report["sections"] if s["task_id"] == "task_002"
+                       and "6,000,000" in s["summary_llm_original"])
+        assert section["summary_reconciled"] is True
+        assert "6,000,000" not in section["summary"]
+        assert report["reconciliation_verified"] is True
+
+    def test_duplicate_ids_in_batch_still_reconcile(self):
+        msgs = clean_batch()
+        msgs[3]["message_id"] = msgs[2]["message_id"]
+        ids = [m["message_id"] for m in msgs]
+        results = [worker("task_005", "summary_report", "8 messages, total 6,000,000.00")]
+        report = OrchestratorWorkerPattern.build_report(
+            "dup", msgs, plan_for(msgs, [("task_005", "summary_report", ids)]), results)
+        assert report["batch_metrics"]["duplicate_transaction_ids"] == [msgs[2]["message_id"]]
+        assert report["message_count"] == 8
+        assert "USD 7,545,641.99" in report["executive_summary"]
+        assert "6,000,000" not in report["executive_summary"]
+        assert report["reconciliation_verified"] is True
+
+    def test_missing_identifier_in_batch_still_reconciles(self):
+        msgs = clean_batch()
+        msgs[1]["message_id"] = ""
+        results = [worker("task_005", "summary_report", REVIEWED_LLM_SUMMARY)]
+        report = OrchestratorWorkerPattern.build_report(
+            "missing", msgs, plan_for(msgs, [("task_005", "summary_report", [])]), results)
+        assert report["batch_metrics"]["missing_identifier_count"] == 1
+        assert report["message_count"] == 8 and len(report["message_ids"]) == 8
+        assert "CAD 965.73" in report["executive_summary"]
+        assert report["reconciliation_verified"] is True
+
+
+class TestSummaryWorkerGrounding:
+    def test_summary_worker_prompt_contains_authoritative_facts(self):
+        pattern = OrchestratorWorkerPattern()
+        recorder = with_recorder(pattern)
+        pattern.process_with_orchestrator(clean_batch(), report_name="grounding", save=False)
+        prompts = [user_prompt_of(c) for c in recorder.calls[1:]]
+        summary_prompts = [p for p in prompts if "Type: summary_report" in p]
+        assert summary_prompts, "mock orchestrator always plans a summary_report task"
+        for p in summary_prompts:
+            assert "AUTHORITATIVE BATCH FACTS" in p
+            assert "8 transactions; USD 7,545,641.99, CAD 965.73" in p
+            assert "verbatim" in p
+
+    def test_end_to_end_saved_reports_are_reconciled(self, tmp_path):
+        pattern = OrchestratorWorkerPattern()
+        out = pattern.process_with_orchestrator(clean_batch(), report_name="clean_transactions",
+                                                output_dir=str(tmp_path))
+        report = json.loads(Path(out["report_files"][0]).read_text())
+        md = Path(out["report_files"][1]).read_text()
+        assert report["reconciliation_verified"] is True
+        assert report["batch_metrics"]["authoritative_facts"] == "8 transactions; USD 7,545,641.99, CAD 965.73"
+        assert "8 transactions" in report["executive_summary"]
+        assert "USD 7,545,641.99" in report["executive_summary"]
+        assert "CAD 965.73" in report["executive_summary"]
+        assert check_summary_consistency(report["executive_summary"], report["batch_metrics"]) == []
+        assert "- Transactions: **8**" in md and "USD 7,545,641.99, CAD 965.73" in md
+
+    def test_pipeline_summary_records_reconciliation_for_every_report(self, monkeypatch, tmp_path):
+        monkeypatch.setattr(Config, "OUTPUT_DIR", str(tmp_path / "pipeline"))
+        monkeypatch.setattr(Config, "RANDOM_SEED", 7)
+        result = SWIFTProcessingSystem().run()
+        summary = json.loads(Path(result["summary_path"]).read_text())
+        assert summary["all_reports_reconciled"] is True
+        assert len(summary["reports"]) >= 2
+        for entry in summary["reports"]:
+            assert entry["reconciliation_verified"] is True
+            report = json.loads(Path(entry["files"][0]).read_text())
+            assert report["reconciliation_verified"] is True
+            assert entry["computed_totals_by_currency"] == report["batch_metrics"]["totals_by_currency"]
+            md = Path(entry["files"][1]).read_text()
+            assert report["batch_metrics"]["formatted_totals"] in md
+            assert check_summary_consistency(report["executive_summary"], report["batch_metrics"]) == []
