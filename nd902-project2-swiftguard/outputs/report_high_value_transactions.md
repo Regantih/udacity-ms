@@ -1,62 +1,93 @@
 # SWIFT Batch Report: high_value_transactions
 
-*Generated 2026-12-21T02:45:09.093739+00:00*
+*Generated 2026-12-21T05:58:17.738500+00:00*
 
 ## Overview
-- Messages: **7**
-- Message types: {"MT103": 4, "MT202": 3}
-- Fraud status: {"CLEAN": 5, "FRAUDULENT": 2}
-- Total value: {"USD": 10025912.41, "GBP": 5000000.0}
+- Transactions: **5**
+- Message types: {"MT103": 3, "MT202": 2}
+- Fraud status: {"CLEAN": 3, "FRAUDULENT": 2}
+- Fraud decisions: {"HOLD": 3, "REJECT": 2}
+- Total value by currency: EUR 819,148.64, USD 10,018,568.72, HKD 2,500,000.00, JPY 5,303,296.98
+- Transactions by currency: {"EUR": 1, "USD": 2, "HKD": 1, "JPY": 1}
+- Corridors (sender->receiver country): {"CH->AU": 1, "CA->HK": 1, "US->IR": 2, "DB->AU": 1}
 - Tasks: 5 completed, 0 failed (plan source: llm)
+- Reconciliation verified before saving: **true**
 
 ## Executive Summary
-This report summarizes the transactions processed, highlighting those identified as fraudulent. Out of the total transactions, two were flagged as fraudulent, while the rest were classified as clean.
+Authoritative batch metrics (computed from the transaction records): 5 transactions; total value by currency: EUR 819,148.64, USD 10,018,568.72, HKD 2,500,000.00, JPY 5,303,296.98. LLM narrative (reconciled): This report summarizes the transactions processed, highlighting those identified as fraudulent.
 
 ## Orchestrator Plan
-The provided SWIFT messages include a mix of valid transactions, some of which have been flagged as fraudulent. The messages contain both MT103 and MT202 types, with varying amounts and fraud scores. The fraudulent messages require immediate attention for compliance and fraud analysis, while the clean messages may need amount verification and summary reporting.
+The provided SWIFT messages include a mix of valid transactions, some of which are flagged as fraudulent. The tasks will focus on compliance checks for the fraudulent messages, detailed fraud analysis for high-risk transactions, and amount verification for all transactions to ensure accuracy.
 
-- task_1 (fraud_analysis, high): Conduct a detailed fraud investigation on the fraudulent transactions. [2 messages]
-- task_2 (compliance_check, high): Check for regulatory compliance on the fraudulent transactions. [2 messages]
-- task_3 (amount_verification, medium): Verify and analyze amounts for all transactions to ensure accuracy. [7 messages]
-- task_4 (summary_report, low): Create summary reports for all transactions, highlighting fraudulent ones. [7 messages]
-- task_5 (pattern_detection, medium): Detect unusual patterns in the transactions, especially focusing on the amounts and sender/receiver BICs. [2 messages]
+- task-1 (compliance_check, high): Check for regulatory compliance for fraudulent transactions. [2 messages]
+- task-2 (fraud_analysis, high): Conduct a detailed fraud investigation on high-risk transactions. [2 messages]
+- task-3 (amount_verification, medium): Verify and analyze amounts for all transactions to ensure accuracy. [5 messages]
+- task-4 (pattern_detection, medium): Detect unusual patterns in the transactions, especially focusing on the fraudulent ones. [2 messages]
+- task-5 (summary_report, low): Create a summary report of the transactions, highlighting the fraudulent ones and their details. [5 messages]
 
-## Fraud Analysis (task_1, completed)
+## Compliance Check (task-1, completed)
 
-The investigation identified two fraudulent transactions involving significant amounts. Both transactions were flagged with high fraud scores and were rejected based on their fraudulent status.
+*Assigned transactions: 2*
 
-- {"message_id": "25757cb4-58c4-48f0-aab8-bbf0663d5c0a", "message_type": "MT202", "reference": "WOL425878", "amount": "2500000.00 USD", "sender_bic": "TESTUS33XXX", "receiver_bic": "ZZZZIR22XXX", "fraud_score": 76.67, "fraud_decision": "REJECT", "validation_status": "VALID"}
-- {"message_id": "6ac12c41-ea34-462d-8464-c50aca794cf0", "message_type": "MT103", "reference": "INV75220", "amount": "5000000.00 GBP", "sender_bic": "TESTUS33XXX", "receiver_bic": "ZZZZIR22XXX", "fraud_score": 76.67, "fraud_decision": "REJECT", "validation_status": "VALID"}
+The compliance check identified two fraudulent transactions that were validated and subsequently rejected. Both transactions were flagged with a high fraud score, indicating a significant risk of fraud.
 
-## Compliance Check (task_2, completed)
+- {"message_id": "d010f70c-7a24-45f9-b6ff-787d653d5c0a", "reference": "ZVI647524", "amount": "5000000.00 USD", "fraud_status": "FRAUDULENT", "fraud_score": 76.67, "fraud_decision": "REJECT"}
+- {"message_id": "e1ddcaea-19de-4ad0-843d-499ed045bde0", "reference": "AYB774303", "amount": "2500000.00 HKD", "fraud_status": "FRAUDULENT", "fraud_score": 76.67, "fraud_decision": "REJECT"}
 
-The compliance check identified two fraudulent transactions that were rejected based on their high fraud scores. Both transactions were validated but flagged for fraud, indicating a need for further investigation and adherence to regulatory requirements.
+## Fraud Analysis (task-2, completed)
 
-- {"message_id": "25757cb4-58c4-48f0-aab8-bbf0663d5c0a", "message_type": "MT202", "reference": "WOL425878", "amount": "2500000.00 USD", "fraud_status": "FRAUDULENT", "fraud_score": 76.67, "fraud_decision": "REJECT"}
-- {"message_id": "6ac12c41-ea34-462d-8464-c50aca794cf0", "message_type": "MT103", "reference": "INV75220", "amount": "5000000.00 GBP", "fraud_status": "FRAUDULENT", "fraud_score": 76.67, "fraud_decision": "REJECT"}
+*Assigned transactions: 2*
 
-## Amount Verification (task_3, completed)
+The investigation focused on two high-risk transactions identified as fraudulent. Both transactions were flagged with a high fraud score and subsequently rejected. The analysis indicates a pattern of suspicious activity associated with the sender and receiver BICs involved.
 
-The verification of transaction amounts revealed discrepancies in the currency types and potential fraud indicators. All transactions were validated, but two transactions flagged as fraudulent require further investigation.
+- {"message_id": "d010f70c-7a24-45f9-b6ff-787d653d5c0a", "reference": "ZVI647524", "amount": "5000000.00 USD", "sender_bic": "TESTUS33XXX", "receiver_bic": "ZZZZIR22XXX", "fraud_score": 76.67, "fraud_status": "FRAUDULENT", "fraud_decision": "REJECT", "validation_status": "VALID"}
+- {"message_id": "e1ddcaea-19de-4ad0-843d-499ed045bde0", "reference": "AYB774303", "amount": "2500000.00 HKD", "sender_bic": "TESTUS33XXX", "receiver_bic": "ZZZZIR22XXX", "fraud_score": 76.67, "fraud_status": "FRAUDULENT", "fraud_decision": "REJECT", "validation_status": "VALID"}
 
-- {"message_id": "a79d04b0-3e3e-405e-8cbe-74ef6199e7f7", "amount": "545804.21 USD", "validation_status": "VALID", "fraud_status": "CLEAN", "fraud_score": 13.33, "fraud_decision": "HOLD"}
-- {"message_id": "25757cb4-58c4-48f0-aab8-bbf0663d5c0a", "amount": "2500000.00 USD", "validation_status": "VALID", "fraud_status": "FRAUDULENT", "fraud_score": 76.67, "fraud_decision": "REJECT"}
-- {"message_id": "1869c816-d89b-423e-9c06-a5d369a89e1f", "amount": "1192964.37 USD", "validation_status": "VALID", "fraud_status": "CLEAN", "fraud_score": 13.33, "fraud_decision": "HOLD"}
-- {"message_id": "6d61d822-0dbf-4889-8039-07ef990d1574", "amount": "312597.13 USD", "validation_status": "VALID", "fraud_status": "CLEAN", "fraud_score": 13.33, "fraud_decision": "HOLD"}
-- {"message_id": "4118196c-0c3c-4e26-a6be-8dd23236d8ef", "amount": "4840676.97 USD", "validation_status": "VALID", "fraud_status": "CLEAN", "fraud_score": 13.33, "fraud_decision": "HOLD"}
-- {"message_id": "8c186144-eb90-412d-a1b1-3ca2ed7e961e", "amount": "633869.73 USD", "validation_status": "VALID", "fraud_status": "CLEAN", "fraud_score": 13.33, "fraud_decision": "HOLD"}
-- {"message_id": "6ac12c41-ea34-462d-8464-c50aca794cf0", "amount": "5000000.00 GBP", "validation_status": "VALID", "fraud_status": "FRAUDULENT", "fraud_score": 76.67, "fraud_decision": "REJECT"}
+## Amount Verification (task-3, completed)
 
-## Summary Report (task_4, completed)
+*Assigned transactions: 5*
 
-This report summarizes the transactions processed, highlighting those identified as fraudulent. Out of the total transactions, two were flagged as fraudulent, while the rest were classified as clean.
+The verification of transaction amounts has been completed. All transactions were analyzed for accuracy based on the provided data. The findings indicate that there are valid transactions, but some have been flagged for fraud.
 
-- {"message_id": "25757cb4-58c4-48f0-aab8-bbf0663d5c0a", "message_type": "MT202", "reference": "WOL425878", "amount": "2500000.00 USD", "fraud_status": "FRAUDULENT", "fraud_score": 76.67, "fraud_decision": "REJECT"}
-- {"message_id": "6ac12c41-ea34-462d-8464-c50aca794cf0", "message_type": "MT103", "reference": "INV75220", "amount": "5000000.00 GBP", "fraud_status": "FRAUDULENT", "fraud_score": 76.67, "fraud_decision": "REJECT"}
+- {"message_id": "d9fc1b4b-0cb9-46f5-a1c5-e27200fbbb65", "amount": "819148.64 EUR", "validation_status": "VALID", "fraud_status": "CLEAN", "fraud_decision": "HOLD"}
+- {"message_id": "3df931b0-7130-4ca6-8d02-31c97a277775", "amount": "5018568.72 USD", "validation_status": "VALID", "fraud_status": "CLEAN", "fraud_decision": "HOLD"}
+- {"message_id": "d010f70c-7a24-45f9-b6ff-787d653d5c0a", "amount": "5000000.00 USD", "validation_status": "VALID", "fraud_status": "FRAUDULENT", "fraud_decision": "REJECT"}
+- {"message_id": "e1ddcaea-19de-4ad0-843d-499ed045bde0", "amount": "2500000.00 HKD", "validation_status": "VALID", "fraud_status": "FRAUDULENT", "fraud_decision": "REJECT"}
+- {"message_id": "078f2410-23f1-488d-bde9-ec2b7ed15621", "amount": "5303296.98 JPY", "validation_status": "VALID", "fraud_status": "CLEAN", "fraud_decision": "HOLD"}
 
-## Pattern Detection (task_5, completed)
+## Pattern Detection (task-4, completed)
 
-Unusual patterns detected in transaction data, particularly concerning high-value transactions with the same sender and receiver BICs, both flagged as fraudulent.
+*Assigned transactions: 2*
 
-- {"message_id": "25757cb4-58c4-48f0-aab8-bbf0663d5c0a", "amount": "2500000.00 USD", "sender_bic": "TESTUS33XXX", "receiver_bic": "ZZZZIR22XXX", "fraud_status": "FRAUDULENT", "fraud_score": 76.67}
-- {"message_id": "6ac12c41-ea34-462d-8464-c50aca794cf0", "amount": "5000000.00 GBP", "sender_bic": "TESTUS33XXX", "receiver_bic": "ZZZZIR22XXX", "fraud_status": "FRAUDULENT", "fraud_score": 76.67}
+Two transactions have been identified as fraudulent based on their high fraud scores and rejection status. Both transactions share the same sender and receiver BICs, indicating a potential pattern of fraudulent activity between these entities.
+
+- {"message_id": "d010f70c-7a24-45f9-b6ff-787d653d5c0a", "amount": "5000000.00 USD", "fraud_score": 76.67, "fraud_status": "FRAUDULENT", "fraud_decision": "REJECT"}
+- {"message_id": "e1ddcaea-19de-4ad0-843d-499ed045bde0", "amount": "2500000.00 HKD", "fraud_score": 76.67, "fraud_status": "FRAUDULENT", "fraud_decision": "REJECT"}
+
+## Summary Report (task-5, completed)
+
+*Assigned transactions: 5*
+
+Authoritative batch metrics (computed from the transaction records): 5 transactions; total value by currency: EUR 819,148.64, USD 10,018,568.72, HKD 2,500,000.00, JPY 5,303,296.98. LLM narrative (reconciled): This report summarizes the transactions processed, highlighting those identified as fraudulent.
+
+- {"message_id": "d010f70c-7a24-45f9-b6ff-787d653d5c0a", "message_type": "MT202", "reference": "ZVI647524", "amount": "5000000.00 USD", "fraud_status": "FRAUDULENT", "fraud_score": 76.67, "fraud_decision": "REJECT"}
+- {"message_id": "e1ddcaea-19de-4ad0-843d-499ed045bde0", "message_type": "MT202", "reference": "AYB774303", "amount": "2500000.00 HKD", "fraud_status": "FRAUDULENT", "fraud_score": 76.67, "fraud_decision": "REJECT"}
+- {"message_id": "d9fc1b4b-0cb9-46f5-a1c5-e27200fbbb65", "amount": "819148.64 EUR", "note": "assigned transaction omitted by worker; restored from records"}
+- {"message_id": "3df931b0-7130-4ca6-8d02-31c97a277775", "amount": "5018568.72 USD", "note": "assigned transaction omitted by worker; restored from records"}
+- {"message_id": "078f2410-23f1-488d-bde9-ec2b7ed15621", "amount": "5303296.98 JPY", "note": "assigned transaction omitted by worker; restored from records"}
+
+## Reconciliation (pre-save consistency check)
+
+- reconciliation_verified: **true**
+- Computed facts: 5 transactions; EUR 819,148.64, USD 10,018,568.72, HKD 2,500,000.00, JPY 5,303,296.98
+- Executive summary source: summary worker task-5; reconciled: true
+  - LLM summary issue fixed: missing transaction count '5 transactions'
+  - LLM summary issue fixed: missing total EUR 819,148.64
+  - LLM summary issue fixed: missing total USD 10,018,568.72
+  - LLM summary issue fixed: missing total HKD 2,500,000.00
+  - LLM summary issue fixed: missing total JPY 5,303,296.98
+- Worker task-1 (compliance_check): 2 assigned, findings ok
+- Worker task-2 (fraud_analysis): 2 assigned, findings ok
+- Worker task-3 (amount_verification): 5 assigned, findings ok
+- Worker task-4 (pattern_detection): 2 assigned, findings ok
+- Worker task-5 (summary_report): 5 assigned, findings repaired - assigned transactions omitted from findings: ['d9fc1b4b-0cb9-46f5-a1c5-e27200fbbb65', '3df931b0-7130-4ca6-8d02-31c97a277775', '078f2410-23f1-488d-bde9-ec2b7ed15621']

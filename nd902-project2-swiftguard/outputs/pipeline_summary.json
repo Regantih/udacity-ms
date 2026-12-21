@@ -9,8 +9,8 @@
     "FRAUDULENT": 2
   },
   "fraud_decisions": {
-    "HOLD": 5,
-    "APPROVE": 3,
+    "APPROVE": 4,
+    "HOLD": 4,
     "REJECT": 2
   },
   "chain_log": [
@@ -24,8 +24,8 @@
         "screening_results",
         "summary"
       ],
-      "duration_seconds": 12.594,
-      "timestamp": "2026-12-21T02:43:31.013609+00:00"
+      "duration_seconds": 10.372,
+      "timestamp": "2026-12-21T05:56:57.741046+00:00"
     },
     {
       "step": 2,
@@ -39,8 +39,8 @@
         "technical_analysis",
         "technical_summary"
       ],
-      "duration_seconds": 12.38,
-      "timestamp": "2026-12-21T02:43:43.394163+00:00"
+      "duration_seconds": 12.113,
+      "timestamp": "2026-12-21T05:57:09.854768+00:00"
     },
     {
       "step": 3,
@@ -54,8 +54,8 @@
       "output_fields": [
         "risk_assessment"
       ],
-      "duration_seconds": 14.597,
-      "timestamp": "2026-12-21T02:43:57.990951+00:00"
+      "duration_seconds": 11.716,
+      "timestamp": "2026-12-21T05:57:21.570965+00:00"
     },
     {
       "step": 4,
@@ -72,8 +72,8 @@
         "compliance_summary",
         "escalation_required"
       ],
-      "duration_seconds": 10.175,
-      "timestamp": "2026-12-21T02:44:08.166085+00:00"
+      "duration_seconds": 7.925,
+      "timestamp": "2026-12-21T05:57:29.496371+00:00"
     },
     {
       "step": 5,
@@ -90,8 +90,8 @@
         "batch_summary",
         "final_decisions"
       ],
-      "duration_seconds": 16.139,
-      "timestamp": "2026-12-21T02:44:24.305295+00:00"
+      "duration_seconds": 14.343,
+      "timestamp": "2026-12-21T05:57:43.839945+00:00"
     }
   ],
   "reports": [
@@ -101,15 +101,33 @@
       "files": [
         "/workspace/project/output/report_clean_transactions.json",
         "/workspace/project/output/report_clean_transactions.md"
-      ]
+      ],
+      "reconciliation_verified": true,
+      "computed_totals_by_currency": {
+        "EUR": "864128.37",
+        "USD": "5035496.71",
+        "AUD": "5258.62",
+        "JPY": "5303296.98"
+      },
+      "authoritative_facts": "8 transactions; EUR 864,128.37, USD 5,035,496.71, AUD 5,258.62, JPY 5,303,296.98",
+      "executive_summary_reconciled": true
     },
     {
       "name": "high_value_transactions",
-      "messages": 7,
+      "messages": 5,
       "files": [
         "/workspace/project/output/report_high_value_transactions.json",
         "/workspace/project/output/report_high_value_transactions.md"
-      ]
+      ],
+      "reconciliation_verified": true,
+      "computed_totals_by_currency": {
+        "EUR": "819148.64",
+        "USD": "10018568.72",
+        "HKD": "2500000.00",
+        "JPY": "5303296.98"
+      },
+      "authoritative_facts": "5 transactions; EUR 819,148.64, USD 10,018,568.72, HKD 2,500,000.00, JPY 5,303,296.98",
+      "executive_summary_reconciled": true
     },
     {
       "name": "fraud_flagged_transactions",
@@ -117,14 +135,22 @@
       "files": [
         "/workspace/project/output/report_fraud_flagged_transactions.json",
         "/workspace/project/output/report_fraud_flagged_transactions.md"
-      ]
+      ],
+      "reconciliation_verified": true,
+      "computed_totals_by_currency": {
+        "USD": "5000000.00",
+        "HKD": "2500000.00"
+      },
+      "authoritative_facts": "2 transactions; USD 5,000,000.00, HKD 2,500,000.00",
+      "executive_summary_reconciled": true
     }
   ],
+  "all_reports_reconciled": true,
   "injected_scenarios": {
-    "1869c816-d89b-423e-9c06-a5d369a89e1f": "bad_message_type",
-    "4118196c-0c3c-4e26-a6be-8dd23236d8ef": "reference_too_long",
-    "6d61d822-0dbf-4889-8039-07ef990d1574": "invalid_sender_bic",
-    "25757cb4-58c4-48f0-aab8-bbf0663d5c0a": "suspicious_activity",
-    "6ac12c41-ea34-462d-8464-c50aca794cf0": "suspicious_activity"
+    "d9fc1b4b-0cb9-46f5-a1c5-e27200fbbb65": "bad_message_type",
+    "13a25f8d-ede0-4cd7-8e89-13789e9c7b13": "reference_too_long",
+    "078f2410-23f1-488d-bde9-ec2b7ed15621": "invalid_sender_bic",
+    "e1ddcaea-19de-4ad0-843d-499ed045bde0": "suspicious_activity",
+    "d010f70c-7a24-45f9-b6ff-787d653d5c0a": "suspicious_activity"
   }
 }

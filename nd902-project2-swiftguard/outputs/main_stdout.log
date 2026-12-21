@@ -13,44 +13,44 @@ STEP 1: EVALUATOR-OPTIMIZER PATTERN
 EVALUATOR-OPTIMIZER PATTERN PROCESSING
 ============================================================
 
-Processing message 1/10: a79d04b0-3e3e-405e-8cbe-74ef6199e7f7
+Processing message 1/10: b1a689c2-bd37-4033-8ad0-b6387fbdc1a6
   ✓ Message valid after 0 iteration(s)
 
-Processing message 2/10: 30eb22f3-8aed-42d9-a7d5-92bded52be61
-  ✓ Message valid after 0 iteration(s)
-
-Processing message 3/10: 25757cb4-58c4-48f0-aab8-bbf0663d5c0a
-  ✓ Message valid after 0 iteration(s)
-
-Processing message 4/10: 1869c816-d89b-423e-9c06-a5d369a89e1f
+Processing message 2/10: d9fc1b4b-0cb9-46f5-a1c5-e27200fbbb65
   Iteration 1: Found 1 error(s)
     - Invalid message type: MT999
   Attempting optimization...
   ✓ Message valid after 1 iteration(s)
 
-Processing message 5/10: 78b9e715-4aad-4e3a-b2cb-cf03dfba0cac
+Processing message 3/10: b2a035a8-8a29-4999-9ae6-2d6b7cb1b6f1
   ✓ Message valid after 0 iteration(s)
 
-Processing message 6/10: 6d61d822-0dbf-4889-8039-07ef990d1574
+Processing message 4/10: 3df931b0-7130-4ca6-8d02-31c97a277775
+  ✓ Message valid after 0 iteration(s)
+
+Processing message 5/10: 5d2dc2c7-c1eb-4594-bf23-736bfb765683
+  ✓ Message valid after 0 iteration(s)
+
+Processing message 6/10: 1940f1a6-69c1-49bb-a54e-f4119ce28b70
+  ✓ Message valid after 0 iteration(s)
+
+Processing message 7/10: d010f70c-7a24-45f9-b6ff-787d653d5c0a
+  ✓ Message valid after 0 iteration(s)
+
+Processing message 8/10: e1ddcaea-19de-4ad0-843d-499ed045bde0
+  ✓ Message valid after 0 iteration(s)
+
+Processing message 9/10: 13a25f8d-ede0-4cd7-8e89-13789e9c7b13
+  Iteration 1: Found 1 error(s)
+    - Reference too long: 32 chars (max 16)
+  Attempting optimization...
+  ✓ Message valid after 1 iteration(s)
+
+Processing message 10/10: 078f2410-23f1-488d-bde9-ec2b7ed15621
   Iteration 1: Found 1 error(s)
     - Invalid sender BIC: BADBIC
   Attempting optimization...
   ✓ Message valid after 1 iteration(s)
-
-Processing message 7/10: 4118196c-0c3c-4e26-a6be-8dd23236d8ef
-  Iteration 1: Found 1 error(s)
-    - Reference too long: 31 chars (max 16)
-  Attempting optimization...
-  ✓ Message valid after 1 iteration(s)
-
-Processing message 8/10: 8c186144-eb90-412d-a1b1-3ca2ed7e961e
-  ✓ Message valid after 0 iteration(s)
-
-Processing message 9/10: 6ac12c41-ea34-462d-8464-c50aca794cf0
-  ✓ Message valid after 0 iteration(s)
-
-Processing message 10/10: ad5f99a7-b503-4439-9418-c4d1afa74f0d
-  ✓ Message valid after 0 iteration(s)
 
 ============================================================
 EVALUATOR-OPTIMIZER SUMMARY
@@ -87,13 +87,14 @@ STEP 4: ORCHESTRATOR-WORKER PATTERN
 ORCHESTRATOR-WORKER PATTERN PROCESSING (clean_transactions)
 ============================================================
 Orchestrator analyzing 8 messages...
-Orchestrator Analysis: The provided SWIFT messages include a mix of MT103 and MT202 types, with varying amounts and fraud scores. Several messages have been flagged for hold due to their fraud scores, indicating a need for further investigation. The messages also show a pattern of high-value transactions that may require compliance checks and fraud analysis.
+Orchestrator Analysis: The provided SWIFT messages include a mix of MT103 and MT202 types, with varying amounts and fraud scores. Messages with higher fraud scores (above 10) are flagged for further investigation. Additionally, there are multiple transactions involving significant amounts that may require compliance checks and pattern detection for unusual activity.
 Tasks created: 5 (plan source: llm)
-  Dispatching task_001 [fraud_analysis]: Investigate high fraud score transactions that are on hold.
-  Dispatching task_002 [amount_verification]: Verify the amounts for all transactions to ensure accuracy.
-  Dispatching task_003 [compliance_check]: Check compliance for high-value transactions over $500,000.
-  Dispatching task_004 [pattern_detection]: Detect unusual patterns in transaction amounts and frequencies.
-  Dispatching task_005 [summary_report]: Create a summary report of all transactions processed, including fraud scores and decisions.
+Computed batch metrics: 8 transactions; EUR 864,128.37, USD 5,035,496.71, AUD 5,258.62, JPY 5,303,296.98
+  Dispatching task_001 [fraud_analysis]: Conduct a detailed fraud investigation on messages with higher fraud scores.
+  Dispatching task_002 [amount_verification]: Verify and analyze amounts for messages with significant transaction values.
+  Dispatching task_003 [compliance_check]: Check for regulatory compliance on all messages, especially those flagged for hold.
+  Dispatching task_004 [pattern_detection]: Detect unusual patterns in transaction amounts and frequencies across messages.
+  Dispatching task_005 [summary_report]: Create a summary report of all transactions processed, highlighting those that were held for further investigation.
   Task task_001 completed
   Task task_002 completed
   Task task_003 completed
@@ -103,45 +104,45 @@ Report saved: /workspace/project/output/report_clean_transactions.json
 Report saved: /workspace/project/output/report_clean_transactions.md
 Processed 5 tasks (5 completed) for 8 messages
 
---- Report set 'high_value_transactions': amount > 50,000 (7 messages) ---
+--- Report set 'high_value_transactions': amount > 50,000 (5 messages) ---
 ============================================================
 ORCHESTRATOR-WORKER PATTERN PROCESSING (high_value_transactions)
 ============================================================
-Orchestrator analyzing 7 messages...
-Orchestrator Analysis: The provided SWIFT messages include a mix of valid transactions, some of which have been flagged as fraudulent. The messages contain both MT103 and MT202 types, with varying amounts and fraud scores. The fraudulent messages require immediate attention for compliance and fraud analysis, while the clean messages may need amount verification and summary reporting.
+Orchestrator analyzing 5 messages...
+Orchestrator Analysis: The provided SWIFT messages include a mix of valid transactions, some of which are flagged as fraudulent. The tasks will focus on compliance checks for the fraudulent messages, detailed fraud analysis for high-risk transactions, and amount verification for all transactions to ensure accuracy.
 Tasks created: 5 (plan source: llm)
-  Dispatching task_1 [fraud_analysis]: Conduct a detailed fraud investigation on the fraudulent transactions.
-  Dispatching task_2 [compliance_check]: Check for regulatory compliance on the fraudulent transactions.
-  Dispatching task_3 [amount_verification]: Verify and analyze amounts for all transactions to ensure accuracy.
-  Dispatching task_4 [summary_report]: Create summary reports for all transactions, highlighting fraudulent ones.
-  Dispatching task_5 [pattern_detection]: Detect unusual patterns in the transactions, especially focusing on the amounts and sender/receiver BICs.
-  Task task_1 completed
-  Task task_2 completed
-  Task task_3 completed
-  Task task_4 completed
-  Task task_5 completed
+Computed batch metrics: 5 transactions; EUR 819,148.64, USD 10,018,568.72, HKD 2,500,000.00, JPY 5,303,296.98
+  Dispatching task-1 [compliance_check]: Check for regulatory compliance for fraudulent transactions.
+  Dispatching task-2 [fraud_analysis]: Conduct a detailed fraud investigation on high-risk transactions.
+  Dispatching task-3 [amount_verification]: Verify and analyze amounts for all transactions to ensure accuracy.
+  Dispatching task-4 [pattern_detection]: Detect unusual patterns in the transactions, especially focusing on the fraudulent ones.
+  Dispatching task-5 [summary_report]: Create a summary report of the transactions, highlighting the fraudulent ones and their details.
+  Task task-1 completed
+  Task task-2 completed
+  Task task-3 completed
+  Task task-4 completed
+  Task task-5 completed
 Report saved: /workspace/project/output/report_high_value_transactions.json
 Report saved: /workspace/project/output/report_high_value_transactions.md
-Processed 5 tasks (5 completed) for 7 messages
+Processed 5 tasks (5 completed) for 5 messages
 
 --- Report set 'fraud_flagged_transactions': messages flagged as fraudulent (2 messages) ---
 ============================================================
 ORCHESTRATOR-WORKER PATTERN PROCESSING (fraud_flagged_transactions)
 ============================================================
 Orchestrator analyzing 2 messages...
-Orchestrator Analysis: The provided SWIFT messages indicate two transactions that have been flagged as fraudulent. Both messages are from the same sender and receiver, and both have high amounts. This suggests a potential pattern of fraudulent activity that requires further investigation. Compliance checks are also necessary due to the fraudulent status of the transactions.
-Tasks created: 4 (plan source: llm)
-  Dispatching task_1 [fraud_analysis]: Conduct a detailed fraud investigation on the flagged transactions to determine the nature and extent of the fraudulent activity.
-  Dispatching task_2 [compliance_check]: Check both transactions for regulatory compliance due to their fraudulent status.
-  Dispatching task_3 [amount_verification]: Verify and analyze the amounts involved in the transactions to ensure they align with expected transaction limits and patterns.
-  Dispatching task_4 [pattern_detection]: Detect any unusual patterns in the transactions, especially focusing on the sender and receiver BICs and the amounts involved.
-  Task task_1 completed
-  Task task_2 completed
-  Task task_3 completed
-  Task task_4 completed
+Orchestrator Analysis: The provided SWIFT messages indicate two transactions that have been flagged as fraudulent. Both messages are valid but have high fraud scores, necessitating immediate attention for compliance and fraud analysis. The amounts involved are significant, which further emphasizes the need for thorough verification and reporting.
+Tasks created: 3 (plan source: llm)
+Computed batch metrics: 2 transactions; USD 5,000,000.00, HKD 2,500,000.00
+  Dispatching task-001 [fraud_analysis]: Conduct a detailed fraud investigation on the flagged transactions to determine the nature of the fraud and any potential risks.
+  Dispatching task-002 [amount_verification]: Verify and analyze the amounts involved in the transactions to ensure they align with expected transaction limits and regulations.
+  Dispatching task-003 [compliance_check]: Check both transactions for regulatory compliance with relevant financial regulations and guidelines.
+  Task task-001 completed
+  Task task-002 completed
+  Task task-003 completed
 Report saved: /workspace/project/output/report_fraud_flagged_transactions.json
 Report saved: /workspace/project/output/report_fraud_flagged_transactions.md
-Processed 4 tasks (4 completed) for 2 messages
+Processed 3 tasks (3 completed) for 2 messages
 
 Generated 3 reports (6 files) in /workspace/project/output
 

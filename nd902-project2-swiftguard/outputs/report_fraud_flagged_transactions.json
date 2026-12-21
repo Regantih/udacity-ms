@@ -1,169 +1,317 @@
 {
   "report_name": "fraud_flagged_transactions",
-  "generated_at": "2026-12-21T02:45:22.987468+00:00",
+  "generated_at": "2026-12-21T05:58:31.953720+00:00",
   "message_count": 2,
   "message_ids": [
-    "25757cb4-58c4-48f0-aab8-bbf0663d5c0a",
-    "6ac12c41-ea34-462d-8464-c50aca794cf0"
+    "d010f70c-7a24-45f9-b6ff-787d653d5c0a",
+    "e1ddcaea-19de-4ad0-843d-499ed045bde0"
   ],
   "message_types": {
-    "MT202": 1,
-    "MT103": 1
+    "MT202": 2
   },
   "fraud_status_counts": {
     "FRAUDULENT": 2
   },
   "total_amount_by_currency": {
-    "USD": 2500000.0,
-    "GBP": 5000000.0
+    "USD": 5000000.0,
+    "HKD": 2500000.0
   },
-  "orchestrator_analysis": "The provided SWIFT messages indicate two transactions that have been flagged as fraudulent. Both messages are from the same sender and receiver, and both have high amounts. This suggests a potential pattern of fraudulent activity that requires further investigation. Compliance checks are also necessary due to the fraudulent status of the transactions.",
+  "batch_metrics": {
+    "transaction_count": 2,
+    "unique_transaction_ids": 2,
+    "duplicate_transaction_ids": [],
+    "missing_identifier_count": 0,
+    "unparsable_amount_count": 0,
+    "totals_by_currency": {
+      "USD": "5000000.00",
+      "HKD": "2500000.00"
+    },
+    "formatted_totals_by_currency": {
+      "USD": "5,000,000.00",
+      "HKD": "2,500,000.00"
+    },
+    "formatted_totals": "USD 5,000,000.00, HKD 2,500,000.00",
+    "transaction_count_by_currency": {
+      "USD": 1,
+      "HKD": 1
+    },
+    "message_types": {
+      "MT202": 2
+    },
+    "fraud_status_counts": {
+      "FRAUDULENT": 2
+    },
+    "fraud_decision_counts": {
+      "REJECT": 2
+    },
+    "sender_country_counts": {
+      "US": 2
+    },
+    "receiver_country_counts": {
+      "IR": 2
+    },
+    "corridor_counts": {
+      "US->IR": 2
+    },
+    "authoritative_facts": "2 transactions; USD 5,000,000.00, HKD 2,500,000.00",
+    "per_transaction": [
+      {
+        "message_id": "d010f70c-7a24-45f9-b6ff-787d653d5c0a",
+        "amount": "5,000,000.00",
+        "currency": "USD",
+        "message_type": "MT202",
+        "fraud_status": "FRAUDULENT",
+        "fraud_decision": "REJECT",
+        "corridor": "US->IR"
+      },
+      {
+        "message_id": "e1ddcaea-19de-4ad0-843d-499ed045bde0",
+        "amount": "2,500,000.00",
+        "currency": "HKD",
+        "message_type": "MT202",
+        "fraud_status": "FRAUDULENT",
+        "fraud_decision": "REJECT",
+        "corridor": "US->IR"
+      }
+    ],
+    "computation": "deterministic Decimal sums over the transaction records"
+  },
+  "orchestrator_analysis": "The provided SWIFT messages indicate two transactions that have been flagged as fraudulent. Both messages are valid but have high fraud scores, necessitating immediate attention for compliance and fraud analysis. The amounts involved are significant, which further emphasizes the need for thorough verification and reporting.",
   "plan_source": "llm",
   "task_plan": [
     {
-      "task_id": "task_1",
+      "task_id": "task-001",
       "type": "fraud_analysis",
       "priority": "high",
-      "description": "Conduct a detailed fraud investigation on the flagged transactions to determine the nature and extent of the fraudulent activity.",
+      "description": "Conduct a detailed fraud investigation on the flagged transactions to determine the nature of the fraud and any potential risks.",
       "message_count": 2
     },
     {
-      "task_id": "task_2",
-      "type": "compliance_check",
-      "priority": "high",
-      "description": "Check both transactions for regulatory compliance due to their fraudulent status.",
-      "message_count": 2
-    },
-    {
-      "task_id": "task_3",
+      "task_id": "task-002",
       "type": "amount_verification",
       "priority": "medium",
-      "description": "Verify and analyze the amounts involved in the transactions to ensure they align with expected transaction limits and patterns.",
+      "description": "Verify and analyze the amounts involved in the transactions to ensure they align with expected transaction limits and regulations.",
       "message_count": 2
     },
     {
-      "task_id": "task_4",
-      "type": "pattern_detection",
-      "priority": "medium",
-      "description": "Detect any unusual patterns in the transactions, especially focusing on the sender and receiver BICs and the amounts involved.",
+      "task_id": "task-003",
+      "type": "compliance_check",
+      "priority": "high",
+      "description": "Check both transactions for regulatory compliance with relevant financial regulations and guidelines.",
       "message_count": 2
     }
   ],
-  "executive_summary": "The provided SWIFT messages indicate two transactions that have been flagged as fraudulent. Both messages are from the same sender and receiver, and both have high amounts. This suggests a potential pattern of fraudulent activity that requires further investigation. Compliance checks are also necessary due to the fraudulent status of the transactions.",
+  "executive_summary": "Authoritative batch metrics (computed from the transaction records): 2 transactions; total value by currency: USD 5,000,000.00, HKD 2,500,000.00. LLM narrative (reconciled): The provided SWIFT messages indicate two transactions that have been flagged as fraudulent. Both messages are valid but have high fraud scores, necessitating immediate attention for compliance and fraud analysis. The amounts involved are significant, which further emphasizes the need for thorough verification and reporting.",
+  "executive_summary_source": "orchestrator analysis",
   "sections": [
     {
-      "task_id": "task_1",
+      "task_id": "task-001",
       "title": "Fraud Analysis",
       "status": "completed",
-      "summary": "The investigation into the flagged transactions reveals two significant fraudulent activities involving large sums of money. Both transactions share common characteristics, including the same sender and receiver BICs, high fraud scores, and a rejection decision due to their fraudulent status.",
+      "assigned_message_ids": [
+        "d010f70c-7a24-45f9-b6ff-787d653d5c0a",
+        "e1ddcaea-19de-4ad0-843d-499ed045bde0"
+      ],
+      "summary": "The investigation into the flagged transactions reveals two fraudulent transactions with high fraud scores. Both transactions share the same sender and receiver BICs, indicating a potential pattern of fraudulent activity. The amounts involved are significant, raising concerns about the risk of financial loss and the need for further scrutiny of the involved parties.",
       "findings": [
         {
-          "message_id": "25757cb4-58c4-48f0-aab8-bbf0663d5c0a",
-          "message_type": "MT202",
-          "reference": "WOL425878",
-          "amount": "2500000.00 USD",
+          "message_id": "d010f70c-7a24-45f9-b6ff-787d653d5c0a",
+          "reference": "ZVI647524",
+          "amount": "5000000.00 USD",
           "sender_bic": "TESTUS33XXX",
           "receiver_bic": "ZZZZIR22XXX",
           "fraud_score": 76.67,
           "fraud_decision": "REJECT",
-          "details": "This transaction was flagged as fraudulent with a high fraud score of 76.67. The amount involved is substantial, indicating a potential risk for significant financial loss."
+          "nature_of_fraud": "High-value transaction flagged for potential money laundering or unauthorized transfer."
         },
         {
-          "message_id": "6ac12c41-ea34-462d-8464-c50aca794cf0",
-          "message_type": "MT103",
-          "reference": "INV75220",
-          "amount": "5000000.00 GBP",
+          "message_id": "e1ddcaea-19de-4ad0-843d-499ed045bde0",
+          "reference": "AYB774303",
+          "amount": "2500000.00 HKD",
           "sender_bic": "TESTUS33XXX",
           "receiver_bic": "ZZZZIR22XXX",
           "fraud_score": 76.67,
           "fraud_decision": "REJECT",
-          "details": "Similar to the first transaction, this MT103 message also has a fraud score of 76.67 and was rejected due to its fraudulent status. The amount is even larger, raising further concerns about the legitimacy of the transactions."
+          "nature_of_fraud": "Suspicious transaction with a significant amount, potentially linked to the same fraudulent scheme as the first transaction."
         }
       ],
-      "risk_level": null
+      "risk_level": null,
+      "summary_llm_original": "The investigation into the flagged transactions reveals two fraudulent transactions with high fraud scores. Both transactions share the same sender and receiver BICs, indicating a potential pattern of fraudulent activity. The amounts involved are significant, raising concerns about the risk of financial loss and the need for further scrutiny of the involved parties.",
+      "summary_reconciled": false
     },
     {
-      "task_id": "task_2",
-      "title": "Compliance Check",
-      "status": "completed",
-      "summary": "Both transactions have been flagged as fraudulent and have been rejected based on their high fraud scores. Regulatory compliance checks indicate that further investigation is required due to their fraudulent status.",
-      "findings": [
-        {
-          "message_id": "25757cb4-58c4-48f0-aab8-bbf0663d5c0a",
-          "message_type": "MT202",
-          "reference": "WOL425878",
-          "amount": "2500000.00 USD",
-          "fraud_status": "FRAUDULENT",
-          "fraud_score": 76.67,
-          "fraud_decision": "REJECT",
-          "compliance_issue": "Transaction flagged as fraudulent; requires further investigation."
-        },
-        {
-          "message_id": "6ac12c41-ea34-462d-8464-c50aca794cf0",
-          "message_type": "MT103",
-          "reference": "INV75220",
-          "amount": "5000000.00 GBP",
-          "fraud_status": "FRAUDULENT",
-          "fraud_score": 76.67,
-          "fraud_decision": "REJECT",
-          "compliance_issue": "Transaction flagged as fraudulent; requires further investigation."
-        }
-      ],
-      "risk_level": null
-    },
-    {
-      "task_id": "task_3",
+      "task_id": "task-002",
       "title": "Amount Verification",
       "status": "completed",
-      "summary": "The transactions analyzed show significant amounts that have been flagged as fraudulent. Both transactions exceed typical transaction limits, and the fraud scores indicate a high risk of fraudulent activity.",
+      "assigned_message_ids": [
+        "d010f70c-7a24-45f9-b6ff-787d653d5c0a",
+        "e1ddcaea-19de-4ad0-843d-499ed045bde0"
+      ],
+      "summary": "The analysis of the transactions indicates that both transactions are flagged as fraudulent with high fraud scores, leading to their rejection. The amounts involved exceed typical transaction limits, warranting further scrutiny.",
       "findings": [
         {
-          "message_id": "25757cb4-58c4-48f0-aab8-bbf0663d5c0a",
-          "amount": "2500000.00 USD",
-          "expected_limit": "1000000.00 USD",
-          "exceeds_limit": true,
+          "message_id": "d010f70c-7a24-45f9-b6ff-787d653d5c0a",
+          "amount": "5000000.00 USD",
+          "validation_status": "VALID",
           "fraud_status": "FRAUDULENT",
           "fraud_score": 76.67,
-          "recommendation": "Reject the transaction due to high fraud score and exceeding expected limits."
+          "fraud_decision": "REJECT",
+          "transaction_limit_exceeded": true,
+          "comments": "The amount of 5 million USD is significantly high and flagged as fraudulent."
         },
         {
-          "message_id": "6ac12c41-ea34-462d-8464-c50aca794cf0",
-          "amount": "5000000.00 GBP",
-          "expected_limit": "2000000.00 GBP",
-          "exceeds_limit": true,
+          "message_id": "e1ddcaea-19de-4ad0-843d-499ed045bde0",
+          "amount": "2500000.00 HKD",
+          "validation_status": "VALID",
           "fraud_status": "FRAUDULENT",
           "fraud_score": 76.67,
-          "recommendation": "Reject the transaction due to high fraud score and exceeding expected limits."
+          "fraud_decision": "REJECT",
+          "transaction_limit_exceeded": true,
+          "comments": "The amount of 2.5 million HKD is also high and flagged as fraudulent."
         }
       ],
-      "risk_level": null
+      "risk_level": null,
+      "summary_llm_original": "The analysis of the transactions indicates that both transactions are flagged as fraudulent with high fraud scores, leading to their rejection. The amounts involved exceed typical transaction limits, warranting further scrutiny.",
+      "summary_reconciled": false
     },
     {
-      "task_id": "task_4",
-      "title": "Pattern Detection",
+      "task_id": "task-003",
+      "title": "Compliance Check",
       "status": "completed",
-      "summary": "The analysis of the transaction data reveals unusual patterns primarily associated with the sender and receiver BICs, as well as the amounts involved. Both transactions are flagged as fraudulent and share the same sender and receiver BICs, indicating a potential risk of collusion or repeated fraudulent activity.",
+      "assigned_message_ids": [
+        "d010f70c-7a24-45f9-b6ff-787d653d5c0a",
+        "e1ddcaea-19de-4ad0-843d-499ed045bde0"
+      ],
+      "summary": "Both transactions have been flagged as fraudulent and rejected based on their fraud scores. They require further investigation to ensure compliance with financial regulations.",
       "findings": [
         {
-          "message_id": "25757cb4-58c4-48f0-aab8-bbf0663d5c0a",
-          "amount": "2500000.00 USD",
-          "sender_bic": "TESTUS33XXX",
-          "receiver_bic": "ZZZZIR22XXX",
+          "message_id": "d010f70c-7a24-45f9-b6ff-787d653d5c0a",
+          "message_type": "MT202",
+          "reference": "ZVI647524",
+          "amount": "5000000.00 USD",
+          "validation_status": "VALID",
           "fraud_status": "FRAUDULENT",
-          "fraud_score": 76.67
+          "fraud_score": 76.67,
+          "fraud_decision": "REJECT",
+          "compliance_issue": "Transaction flagged as fraudulent; requires investigation."
         },
         {
-          "message_id": "6ac12c41-ea34-462d-8464-c50aca794cf0",
-          "amount": "5000000.00 GBP",
-          "sender_bic": "TESTUS33XXX",
-          "receiver_bic": "ZZZZIR22XXX",
+          "message_id": "e1ddcaea-19de-4ad0-843d-499ed045bde0",
+          "message_type": "MT202",
+          "reference": "AYB774303",
+          "amount": "2500000.00 HKD",
+          "validation_status": "VALID",
           "fraud_status": "FRAUDULENT",
-          "fraud_score": 76.67
+          "fraud_score": 76.67,
+          "fraud_decision": "REJECT",
+          "compliance_issue": "Transaction flagged as fraudulent; requires investigation."
         }
       ],
-      "risk_level": null
+      "risk_level": null,
+      "summary_llm_original": "Both transactions have been flagged as fraudulent and rejected based on their fraud scores. They require further investigation to ensure compliance with financial regulations.",
+      "summary_reconciled": false
     }
   ],
-  "tasks_completed": 4,
-  "tasks_failed": 0
+  "tasks_completed": 3,
+  "tasks_failed": 0,
+  "total_amount_by_currency_exact": {
+    "USD": "5000000.00",
+    "HKD": "2500000.00"
+  },
+  "executive_summary_llm_original": "The provided SWIFT messages indicate two transactions that have been flagged as fraudulent. Both messages are valid but have high fraud scores, necessitating immediate attention for compliance and fraud analysis. The amounts involved are significant, which further emphasizes the need for thorough verification and reporting.",
+  "executive_summary_reconciled": true,
+  "reconciliation": {
+    "reconciliation_verified": true,
+    "checked_before_save": true,
+    "computed_transaction_count": 2,
+    "computed_totals_by_currency": {
+      "USD": "5000000.00",
+      "HKD": "2500000.00"
+    },
+    "computed_formatted_totals": "USD 5,000,000.00, HKD 2,500,000.00",
+    "authoritative_facts": "2 transactions; USD 5,000,000.00, HKD 2,500,000.00",
+    "executive_summary_source": "orchestrator analysis",
+    "executive_summary_problems_before": [
+      "missing transaction count '2 transactions'",
+      "missing total USD 5,000,000.00",
+      "missing total HKD 2,500,000.00"
+    ],
+    "executive_summary_reconciled": true,
+    "executive_summary_problems_after": [],
+    "worker_checks": [
+      {
+        "task_id": "task-001",
+        "type": "fraud_analysis",
+        "assigned_count": 2,
+        "assigned_message_ids": [
+          "d010f70c-7a24-45f9-b6ff-787d653d5c0a",
+          "e1ddcaea-19de-4ad0-843d-499ed045bde0"
+        ],
+        "referenced_message_ids": [
+          "d010f70c-7a24-45f9-b6ff-787d653d5c0a",
+          "e1ddcaea-19de-4ad0-843d-499ed045bde0"
+        ],
+        "hallucinated_message_ids": [],
+        "omitted_message_ids": [],
+        "duplicate_message_ids": [],
+        "amount_mismatches": [],
+        "transaction_level_findings": true,
+        "valid": true,
+        "issues": [],
+        "repaired": false,
+        "valid_after_reconciliation": true
+      },
+      {
+        "task_id": "task-002",
+        "type": "amount_verification",
+        "assigned_count": 2,
+        "assigned_message_ids": [
+          "d010f70c-7a24-45f9-b6ff-787d653d5c0a",
+          "e1ddcaea-19de-4ad0-843d-499ed045bde0"
+        ],
+        "referenced_message_ids": [
+          "d010f70c-7a24-45f9-b6ff-787d653d5c0a",
+          "e1ddcaea-19de-4ad0-843d-499ed045bde0"
+        ],
+        "hallucinated_message_ids": [],
+        "omitted_message_ids": [],
+        "duplicate_message_ids": [],
+        "amount_mismatches": [],
+        "transaction_level_findings": true,
+        "valid": true,
+        "issues": [],
+        "repaired": false,
+        "valid_after_reconciliation": true
+      },
+      {
+        "task_id": "task-003",
+        "type": "compliance_check",
+        "assigned_count": 2,
+        "assigned_message_ids": [
+          "d010f70c-7a24-45f9-b6ff-787d653d5c0a",
+          "e1ddcaea-19de-4ad0-843d-499ed045bde0"
+        ],
+        "referenced_message_ids": [
+          "d010f70c-7a24-45f9-b6ff-787d653d5c0a",
+          "e1ddcaea-19de-4ad0-843d-499ed045bde0"
+        ],
+        "hallucinated_message_ids": [],
+        "omitted_message_ids": [],
+        "duplicate_message_ids": [],
+        "amount_mismatches": [],
+        "transaction_level_findings": true,
+        "valid": true,
+        "issues": [],
+        "repaired": false,
+        "valid_after_reconciliation": true
+      }
+    ],
+    "worker_findings_valid": true,
+    "worker_summaries_valid": true,
+    "overview_matches_metrics": true,
+    "actions": [
+      "executive summary reconciled: missing transaction count '2 transactions'; missing total USD 5,000,000.00; missing total HKD 2,500,000.00"
+    ]
+  },
+  "reconciliation_verified": true
 }

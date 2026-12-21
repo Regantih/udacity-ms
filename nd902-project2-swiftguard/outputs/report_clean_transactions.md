@@ -1,75 +1,100 @@
 # SWIFT Batch Report: clean_transactions
 
-*Generated 2026-12-21T02:44:48.174896+00:00*
+*Generated 2026-12-21T05:58:00.970586+00:00*
 
 ## Overview
-- Messages: **8**
-- Message types: {"MT103": 3, "MT202": 5}
+- Transactions: **8**
+- Message types: {"MT103": 7, "MT202": 1}
 - Fraud status: {"CLEAN": 8}
-- Total value: {"USD": 7545641.99, "CAD": 965.73}
+- Fraud decisions: {"APPROVE": 4, "HOLD": 4}
+- Total value by currency: EUR 864,128.37, USD 5,035,496.71, AUD 5,258.62, JPY 5,303,296.98
+- Transactions by currency: {"EUR": 3, "USD": 3, "AUD": 1, "JPY": 1}
+- Corridors (sender->receiver country): {"US->AU": 1, "CH->AU": 1, "DE->CA": 1, "CA->HK": 1, "FR->FR": 1, "US->JP": 1, "SG->US": 1, "DB->AU": 1}
 - Tasks: 5 completed, 0 failed (plan source: llm)
+- Reconciliation verified before saving: **true**
 
 ## Executive Summary
-{'total_transactions': 8, 'total_amount': '6,000,000.00 USD', 'approved_transactions': 3, 'held_transactions': 5}
+Authoritative batch metrics (computed from the transaction records): 8 transactions; total value by currency: EUR 864,128.37, USD 5,035,496.71, AUD 5,258.62, JPY 5,303,296.98. LLM narrative (reconciled): This report summarizes all transactions processed, highlighting those that were held for further investigation.
 
 ## Orchestrator Plan
-The provided SWIFT messages include a mix of MT103 and MT202 types, with varying amounts and fraud scores. Several messages have been flagged for hold due to their fraud scores, indicating a need for further investigation. The messages also show a pattern of high-value transactions that may require compliance checks and fraud analysis.
+The provided SWIFT messages include a mix of MT103 and MT202 types, with varying amounts and fraud scores. Messages with higher fraud scores (above 10) are flagged for further investigation. Additionally, there are multiple transactions involving significant amounts that may require compliance checks and pattern detection for unusual activity.
 
-- task_001 (fraud_analysis, high): Investigate high fraud score transactions that are on hold. [5 messages]
-- task_002 (amount_verification, medium): Verify the amounts for all transactions to ensure accuracy. [8 messages]
-- task_003 (compliance_check, high): Check compliance for high-value transactions over $500,000. [4 messages]
-- task_004 (pattern_detection, medium): Detect unusual patterns in transaction amounts and frequencies. [4 messages]
-- task_005 (summary_report, low): Create a summary report of all transactions processed, including fraud scores and decisions. [8 messages]
+- task_001 (fraud_analysis, high): Conduct a detailed fraud investigation on messages with higher fraud scores. [4 messages]
+- task_002 (amount_verification, medium): Verify and analyze amounts for messages with significant transaction values. [4 messages]
+- task_003 (compliance_check, high): Check for regulatory compliance on all messages, especially those flagged for hold. [4 messages]
+- task_004 (pattern_detection, medium): Detect unusual patterns in transaction amounts and frequencies across messages. [3 messages]
+- task_005 (summary_report, low): Create a summary report of all transactions processed, highlighting those that were held for further investigation. [8 messages]
 
 ## Fraud Analysis (task_001, completed)
 
-The analysis of high fraud score transactions on hold revealed multiple transactions with a consistent fraud score of 13.33. All transactions are marked as VALID and CLEAN, yet they have been placed on hold due to their high fraud scores. This indicates a potential risk that requires further investigation.
+*Assigned transactions: 4*
 
-- {"message_id": "a79d04b0-3e3e-405e-8cbe-74ef6199e7f7", "message_type": "MT103", "reference": "PAY729521", "amount": "545804.21 USD", "sender_bic": "TEBYUSP25F1", "receiver_bic": "TUEJGBRM5HB", "fraud_score": 13.33, "fraud_decision": "HOLD"}
-- {"message_id": "1869c816-d89b-423e-9c06-a5d369a89e1f", "message_type": "MT103", "reference": "PAY125576", "amount": "1192964.37 USD", "sender_bic": "QIDGSGPOPKZ", "receiver_bic": "UWEFGBL3Q19", "fraud_score": 13.33, "fraud_decision": "HOLD"}
-- {"message_id": "6d61d822-0dbf-4889-8039-07ef990d1574", "message_type": "MT202", "reference": "PAY927404", "amount": "312597.13 USD", "sender_bic": "VALIDBIC", "receiver_bic": "FERLFRJQGU8", "fraud_score": 13.33, "fraud_decision": "HOLD"}
-- {"message_id": "4118196c-0c3c-4e26-a6be-8dd23236d8ef", "message_type": "MT202", "reference": "PAY545920", "amount": "4840676.97 USD", "sender_bic": "HHFFCHGVGC8", "receiver_bic": "QUAHCH6BN1T", "fraud_score": 13.33, "fraud_decision": "HOLD"}
-- {"message_id": "8c186144-eb90-412d-a1b1-3ca2ed7e961e", "message_type": "MT103", "reference": "INV50967", "amount": "633869.73 USD", "sender_bic": "WBSTHK6HUV2", "receiver_bic": "XTCQHKE76AV", "fraud_score": 13.33, "fraud_decision": "HOLD"}
+The analysis focused on messages with higher fraud scores, specifically those with scores of 10 or above. Four messages were identified, all of which had a fraud decision of 'HOLD'. The messages involved significant amounts and were all marked as 'CLEAN' in terms of fraud status, indicating that while they have higher fraud scores, they have not been flagged as fraudulent based on current validation checks.
+
+- {"message_id": "d9fc1b4b-0cb9-46f5-a1c5-e27200fbbb65", "message_type": "MT103", "reference": "REFP4I68RK", "amount": "819148.64 EUR", "sender_bic": "XSVHCH93DK5", "receiver_bic": "JDNNAU6Q1BD", "fraud_score": 13.33, "fraud_decision": "HOLD"}
+- {"message_id": "3df931b0-7130-4ca6-8d02-31c97a277775", "message_type": "MT103", "reference": "KWB309508", "amount": "5018568.72 USD", "sender_bic": "YFCRCAAZCO6", "receiver_bic": "NKOYHKMHD23", "fraud_score": 13.33, "fraud_decision": "HOLD"}
+- {"message_id": "1940f1a6-69c1-49bb-a54e-f4119ce28b70", "message_type": "MT202", "reference": "TXN202111166459", "amount": "44883.78 EUR", "sender_bic": "SSLJUS9AS66", "receiver_bic": "QGAQJPYSKQ3", "fraud_score": 10.0, "fraud_decision": "HOLD"}
+- {"message_id": "078f2410-23f1-488d-bde9-ec2b7ed15621", "message_type": "MT103", "reference": "TXN197102257668", "amount": "5303296.98 JPY", "sender_bic": "VALIDBIC", "receiver_bic": "JDNNAU6Q1BD", "fraud_score": 13.33, "fraud_decision": "HOLD"}
 
 ## Amount Verification (task_002, completed)
 
-All transactions have been verified for accuracy. The amounts listed in the transactions are consistent with the provided data. No discrepancies were found.
+*Assigned transactions: 4*
 
-- {"message_id": "a79d04b0-3e3e-405e-8cbe-74ef6199e7f7", "amount": "545804.21 USD", "status": "Verified"}
-- {"message_id": "30eb22f3-8aed-42d9-a7d5-92bded52be61", "amount": "965.73 CAD", "status": "Verified"}
-- {"message_id": "1869c816-d89b-423e-9c06-a5d369a89e1f", "amount": "1192964.37 USD", "status": "Verified"}
-- {"message_id": "78b9e715-4aad-4e3a-b2cb-cf03dfba0cac", "amount": "3766.95 USD", "status": "Verified"}
-- {"message_id": "6d61d822-0dbf-4889-8039-07ef990d1574", "amount": "312597.13 USD", "status": "Verified"}
-- {"message_id": "4118196c-0c3c-4e26-a6be-8dd23236d8ef", "amount": "4840676.97 USD", "status": "Verified"}
-- {"message_id": "8c186144-eb90-412d-a1b1-3ca2ed7e961e", "amount": "633869.73 USD", "status": "Verified"}
-- {"message_id": "ad5f99a7-b503-4439-9418-c4d1afa74f0d", "amount": "15962.63 USD", "status": "Verified"}
+The analysis of the specified transactions indicates that all messages are valid and have been flagged for hold due to their significant transaction values. The amounts are verified and consistent with the provided data.
+
+- {"message_id": "d9fc1b4b-0cb9-46f5-a1c5-e27200fbbb65", "amount": "819148.64 EUR", "validation_status": "VALID", "fraud_status": "CLEAN", "fraud_score": 13.33, "fraud_decision": "HOLD"}
+- {"message_id": "3df931b0-7130-4ca6-8d02-31c97a277775", "amount": "5018568.72 USD", "validation_status": "VALID", "fraud_status": "CLEAN", "fraud_score": 13.33, "fraud_decision": "HOLD"}
+- {"message_id": "1940f1a6-69c1-49bb-a54e-f4119ce28b70", "amount": "44883.78 EUR", "validation_status": "VALID", "fraud_status": "CLEAN", "fraud_score": 10.0, "fraud_decision": "HOLD"}
+- {"message_id": "078f2410-23f1-488d-bde9-ec2b7ed15621", "amount": "5303296.98 JPY", "validation_status": "VALID", "fraud_status": "CLEAN", "fraud_score": 13.33, "fraud_decision": "HOLD"}
 
 ## Compliance Check (task_003, completed)
 
-Compliance check completed for high-value transactions over $500,000. All transactions are valid but are currently on hold due to fraud decision protocols.
+*Assigned transactions: 4*
 
-- {"message_id": "a79d04b0-3e3e-405e-8cbe-74ef6199e7f7", "reference": "PAY729521", "amount": "545804.21 USD", "validation_status": "VALID", "fraud_status": "CLEAN", "fraud_decision": "HOLD"}
-- {"message_id": "1869c816-d89b-423e-9c06-a5d369a89e1f", "reference": "PAY125576", "amount": "1192964.37 USD", "validation_status": "VALID", "fraud_status": "CLEAN", "fraud_decision": "HOLD"}
-- {"message_id": "4118196c-0c3c-4e26-a6be-8dd23236d8ef", "reference": "PAY545920", "amount": "4840676.97 USD", "validation_status": "VALID", "fraud_status": "CLEAN", "fraud_decision": "HOLD"}
-- {"message_id": "8c186144-eb90-412d-a1b1-3ca2ed7e961e", "reference": "INV50967", "amount": "633869.73 USD", "validation_status": "VALID", "fraud_status": "CLEAN", "fraud_decision": "HOLD"}
+Compliance check completed for messages flagged for hold. All messages are valid and have been assessed for regulatory compliance.
+
+- {"message_id": "d9fc1b4b-0cb9-46f5-a1c5-e27200fbbb65", "message_type": "MT103", "reference": "REFP4I68RK", "amount": "819148.64 EUR", "compliance_status": "COMPLIANT", "notes": "Valid transaction with a clean fraud status."}
+- {"message_id": "3df931b0-7130-4ca6-8d02-31c97a277775", "message_type": "MT103", "reference": "KWB309508", "amount": "5018568.72 USD", "compliance_status": "COMPLIANT", "notes": "Valid transaction with a clean fraud status."}
+- {"message_id": "1940f1a6-69c1-49bb-a54e-f4119ce28b70", "message_type": "MT202", "reference": "TXN202111166459", "amount": "44883.78 EUR", "compliance_status": "COMPLIANT", "notes": "Valid transaction with a clean fraud status."}
+- {"message_id": "078f2410-23f1-488d-bde9-ec2b7ed15621", "message_type": "MT103", "reference": "TXN197102257668", "amount": "5303296.98 JPY", "compliance_status": "COMPLIANT", "notes": "Valid transaction with a clean fraud status."}
 
 ## Pattern Detection (task_004, completed)
 
-The analysis of transaction amounts and frequencies reveals several unusual patterns, particularly in the high-value transactions and the consistency of fraud scores across different messages.
+*Assigned transactions: 3*
 
-- {"pattern": "High Transaction Amounts", "details": [{"message_id": "4118196c-0c3c-4e26-a6be-8dd23236d8ef", "amount": "4840676.97 USD", "description": "This transaction amount is significantly higher than the others, indicating a potential outlier."}, {"message_id": "1869c816-d89b-423e-9c06-a5d369a89e1f", "amount": "1192964.37 USD", "description": "This transaction is also notably high, suggesting a pattern of large transactions."}]}
-- {"pattern": "Consistent Fraud Scores", "details": [{"fraud_score": 13.33, "description": "All transactions have the same fraud score of 13.33, which is unusual and may indicate a systematic issue in fraud detection."}]}
-- {"pattern": "Frequent 'HOLD' Decisions", "details": [{"description": "Despite being marked as 'CLEAN', all transactions have a fraud decision of 'HOLD', which is inconsistent with their validation status."}]}
+The analysis of transaction amounts and frequencies reveals several unusual patterns, particularly in the high value of transactions and the consistency of fraud scores across different messages.
+
+- {"message_id": "d9fc1b4b-0cb9-46f5-a1c5-e27200fbbb65", "amount": "819148.64 EUR", "fraud_score": 13.33, "observation": "This transaction amount is significantly lower than the others, indicating a potential outlier in terms of transaction size."}
+- {"message_id": "3df931b0-7130-4ca6-8d02-31c97a277775", "amount": "5018568.72 USD", "fraud_score": 13.33, "observation": "This transaction has a very high amount, which could indicate a higher risk of fraud, especially given the same fraud score as the other transactions."}
+- {"message_id": "078f2410-23f1-488d-bde9-ec2b7ed15621", "amount": "5303296.98 JPY", "fraud_score": 13.33, "observation": "Similar to the previous transaction, this amount is also very high and shares the same fraud score, suggesting a pattern of high-value transactions being flagged with the same risk assessment."}
 
 ## Summary Report (task_005, completed)
 
-{'total_transactions': 8, 'total_amount': '6,000,000.00 USD', 'approved_transactions': 3, 'held_transactions': 5}
+*Assigned transactions: 8*
 
-- {"message_id": "a79d04b0-3e3e-405e-8cbe-74ef6199e7f7", "message_type": "MT103", "reference": "PAY729521", "amount": "545804.21 USD", "fraud_score": 13.33, "fraud_decision": "HOLD"}
-- {"message_id": "30eb22f3-8aed-42d9-a7d5-92bded52be61", "message_type": "MT202", "reference": "INV25569", "amount": "965.73 CAD", "fraud_score": 0.0, "fraud_decision": "APPROVE"}
-- {"message_id": "1869c816-d89b-423e-9c06-a5d369a89e1f", "message_type": "MT103", "reference": "PAY125576", "amount": "1192964.37 USD", "fraud_score": 13.33, "fraud_decision": "HOLD"}
-- {"message_id": "78b9e715-4aad-4e3a-b2cb-cf03dfba0cac", "message_type": "MT202", "reference": "PAY150077", "amount": "3766.95 USD", "fraud_score": 0.0, "fraud_decision": "APPROVE"}
-- {"message_id": "6d61d822-0dbf-4889-8039-07ef990d1574", "message_type": "MT202", "reference": "PAY927404", "amount": "312597.13 USD", "fraud_score": 13.33, "fraud_decision": "HOLD"}
-- {"message_id": "4118196c-0c3c-4e26-a6be-8dd23236d8ef", "message_type": "MT202", "reference": "PAY545920", "amount": "4840676.97 USD", "fraud_score": 13.33, "fraud_decision": "HOLD"}
-- {"message_id": "8c186144-eb90-412d-a1b1-3ca2ed7e961e", "message_type": "MT103", "reference": "INV50967", "amount": "633869.73 USD", "fraud_score": 13.33, "fraud_decision": "HOLD"}
-- {"message_id": "ad5f99a7-b503-4439-9418-c4d1afa74f0d", "message_type": "MT202", "reference": "PAY489636", "amount": "15962.63 USD", "fraud_score": 10.0, "fraud_decision": "APPROVE"}
+Authoritative batch metrics (computed from the transaction records): 8 transactions; total value by currency: EUR 864,128.37, USD 5,035,496.71, AUD 5,258.62, JPY 5,303,296.98. LLM narrative (reconciled): This report summarizes all transactions processed, highlighting those that were held for further investigation.
+
+- {"message_id": "d9fc1b4b-0cb9-46f5-a1c5-e27200fbbb65", "message_type": "MT103", "reference": "REFP4I68RK", "amount": "819148.64 EUR", "fraud_decision": "HOLD"}
+- {"message_id": "3df931b0-7130-4ca6-8d02-31c97a277775", "message_type": "MT103", "reference": "KWB309508", "amount": "5018568.72 USD", "fraud_decision": "HOLD"}
+- {"message_id": "1940f1a6-69c1-49bb-a54e-f4119ce28b70", "message_type": "MT202", "reference": "TXN202111166459", "amount": "44883.78 EUR", "fraud_decision": "HOLD"}
+- {"message_id": "078f2410-23f1-488d-bde9-ec2b7ed15621", "message_type": "MT103", "reference": "TXN197102257668", "amount": "5303296.98 JPY", "fraud_decision": "HOLD"}
+- {"message_id": "b1a689c2-bd37-4033-8ad0-b6387fbdc1a6", "amount": "95.95 EUR", "note": "assigned transaction omitted by worker; restored from records"}
+- {"message_id": "b2a035a8-8a29-4999-9ae6-2d6b7cb1b6f1", "amount": "9622.49 USD", "note": "assigned transaction omitted by worker; restored from records"}
+- {"message_id": "5d2dc2c7-c1eb-4594-bf23-736bfb765683", "amount": "5258.62 AUD", "note": "assigned transaction omitted by worker; restored from records"}
+- {"message_id": "13a25f8d-ede0-4cd7-8e89-13789e9c7b13", "amount": "7305.50 USD", "note": "assigned transaction omitted by worker; restored from records"}
+
+## Reconciliation (pre-save consistency check)
+
+- reconciliation_verified: **true**
+- Computed facts: 8 transactions; EUR 864,128.37, USD 5,035,496.71, AUD 5,258.62, JPY 5,303,296.98
+- Executive summary source: summary worker task_005; reconciled: true
+  - LLM summary issue fixed: missing transaction count '8 transactions'
+  - LLM summary issue fixed: missing total EUR 864,128.37
+  - LLM summary issue fixed: missing total USD 5,035,496.71
+  - LLM summary issue fixed: missing total AUD 5,258.62
+  - LLM summary issue fixed: missing total JPY 5,303,296.98
+- Worker task_001 (fraud_analysis): 4 assigned, findings ok
+- Worker task_002 (amount_verification): 4 assigned, findings ok
+- Worker task_003 (compliance_check): 4 assigned, findings ok
+- Worker task_004 (pattern_detection): 3 assigned, findings ok
+- Worker task_005 (summary_report): 8 assigned, findings repaired - assigned transactions omitted from findings: ['b1a689c2-bd37-4033-8ad0-b6387fbdc1a6', 'b2a035a8-8a29-4999-9ae6-2d6b7cb1b6f1', '5d2dc2c7-c1eb-4594-bf23-736bfb765683', '13a25f8d-ede0-4cd7-8e89-13789e9c7b13']
