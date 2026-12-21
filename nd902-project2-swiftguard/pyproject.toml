@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "swift-workflow"
+version = "0.1.0"
+description = "SWIFTGuard: multi-agent SWIFT transaction processing (evaluator-optimizer, parallelization, prompt chaining, orchestrator-worker)"
+requires-python = ">=3.11"
+dependencies = [
+    "faker>=37.5.3",
+    "numpy>=2.3.2",
+    "openai>=1.99.5",
+    "pandas>=2.3.1",
+    "pydantic>=2.11.7",
+    "scipy>=1.16.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools]
+py-modules = ["config", "main", "generate_swift_messages"]
+
+[tool.setuptools.packages.find]
+include = ["agents*", "models*", "services*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
