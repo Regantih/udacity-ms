@@ -1,0 +1,472 @@
+===== RERUN with DEFAULT_LLM_MODEL=gpt-4o-mini =====
+===== PYTEST =====
+...............................ssss...s............s.................... [ 47%]
+...................................sss..........Fsssssss.s.............. [ 95%]
+.......                                                                  [100%]
+=================================== FAILURES ===================================
+___________ TestSystemIntegration.test_model_defaults_and_overrides ____________
+
+self = <tests.test_fintool_rubric.TestSystemIntegration object at 0x7f03e472c2b0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f03e470ac80>
+
+    def test_model_defaults_and_overrides(self, monkeypatch):
+        for var in ("LLM_MODEL", "OPENAI_MODEL", "EMBEDDING_MODEL"):
+            monkeypatch.delenv(var, raising=False)
+>       assert fintool_config.get_llm_model() == "gpt-3.5-turbo"
+E       AssertionError: assert 'gpt-4o-mini' == 'gpt-3.5-turbo'
+E         
+E         - gpt-3.5-turbo
+E         + gpt-4o-mini
+
+tests/test_fintool_rubric.py:614: AssertionError
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_fintool_rubric.py:186: requires the local mock OpenAI server (live key configured)
+SKIPPED [1] tests/test_fintool_rubric.py:192: requires the local mock OpenAI server (live key configured)
+SKIPPED [1] tests/test_fintool_rubric.py:196: requires the local mock OpenAI server (live key configured)
+SKIPPED [1] tests/test_fintool_rubric.py:200: requires the local mock OpenAI server (live key configured)
+SKIPPED [1] tests/test_fintool_rubric.py:221: requires the local mock OpenAI server (live key configured)
+SKIPPED [1] tests/test_fintool_rubric.py:328: set FINTOOL_LIVE_MARKET=1 to test the live market API
+SKIPPED [1] tests/test_fintool_rubric.py:503: requires the local mock OpenAI server (live key configured)
+SKIPPED [1] tests/test_fintool_rubric.py:510: requires the local mock OpenAI server (live key configured)
+SKIPPED [1] tests/test_fintool_rubric.py:516: requires the local mock OpenAI server (live key configured)
+SKIPPED [1] tests/test_fintool_rubric.py:621: requires the local mock OpenAI server (live key configured)
+SKIPPED [3] tests/test_fintool_rubric.py:627: requires the local mock OpenAI server (live key configured)
+SKIPPED [1] tests/test_fintool_rubric.py:639: requires the local mock OpenAI server (live key configured)
+SKIPPED [1] tests/test_fintool_rubric.py:648: requires the local mock OpenAI server (live key configured)
+SKIPPED [1] tests/test_fintool_rubric.py:654: requires the local mock OpenAI server (live key configured)
+SKIPPED [1] tests/test_fintool_rubric.py:673: requires the local mock OpenAI server (live key configured)
+1 failed, 133 passed, 17 skipped in 63.08s (0:01:03)
+PYTEST_EXIT=1
+===== tests/test_vocareum_setup_for_llama_index.py =====
+============================================================
+Testing LlamaIndex Vocareum API Compatibility Fix
+============================================================
+
+ Test 1: Environment Variables
+   OPENAI_API_KEY: voc-<REDACTED>
+   OPENAI_API_BASE: https://openai.vocareum.com/v1
+
+ Test 2: Import LlamaIndex Components
+    Successfully imported OpenAI
+    Successfully imported OpenAIEmbedding
+    Successfully imported Settings
+
+ Test 3: Initialize with api_base parameter (Vocareum Fix)
+    LLM initialized with api_base=https://openai.vocareum.com/v1
+    Embedding model initialized with api_base=https://openai.vocareum.com/v1
+
+ Test 4: Configure Global Settings
+    Settings.llm configured
+    Settings.embed_model configured
+
+ Test 5: Test Helper Modules Import
+    Successfully imported AgentCoordinator
+    Successfully imported DocumentToolsManager
+    Successfully imported FunctionToolsManager
+
+ Test 6: Verify Fix Applied in Helper Modules
+    agent_coordinator.py has api_base fix
+    document_tools.py has api_base fix
+    function_tools.py has api_base fix
+
+============================================================
+ ALL TESTS PASSED - Vocareum fix is working correctly!
+============================================================
+
+Key Fix Applied:
+- Added 'api_base' parameter to OpenAI() initialization
+- Added 'api_base' parameter to OpenAIEmbedding() initialization
+- Applied to all 3 helper modules (solution)
+- Applied to all 3 helper modules (starter with student comments)
+
+This fix ensures LlamaIndex works with Vocareum's custom OpenAI endpoint.
+EXIT(tests/test_vocareum_setup_for_llama_index.py)=0
+===== tests/test_document_tools.py =====
+2026-12-21 03:00:30,277 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-21 03:00:42,979 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-21 03:00:43,827 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-21 03:00:58,353 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-21 03:00:59,452 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-21 03:00:59,998 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/embeddings "HTTP/1.1 200 OK"
+2026-12-21 03:01:02,692 - INFO - HTTP Request: POST https://openai.vocareum.com/v1/chat/completions "HTTP/1.1 200 OK"
+ Starting DocumentToolsManager Testing Framework
+ This will test your implementation step by step
+
+============================================================
+ Testing: Environment Setup
+============================================================
+ OpenAI API key configured
+ Data directory found
+ All required PDF files found
+
+============================================================
+ Testing: DocumentToolsManager Initialization
+============================================================
+ DocumentToolsManager created successfully
+ Default companies set correctly
+ Company info dictionary properly initialized
+ Document tools list initialized
+
+============================================================
+ Testing: LlamaIndex Configuration
+============================================================
+ OpenAI LLM configured correctly
+ OpenAI embeddings configured correctly
+
+============================================================
+ Testing: Building Document Tools
+============================================================
+ Created 3 document tools
+ Tool 1 is correct QueryEngineTool type
+ Tool 2 is correct QueryEngineTool type
+ Tool 3 is correct QueryEngineTool type
+ Found tool: AAPL_10k_filing_tool
+ Found tool: GOOGL_10k_filing_tool
+ Found tool: TSLA_10k_filing_tool
+ Tool AAPL_10k_filing_tool has proper description
+ Tool GOOGL_10k_filing_tool has proper description
+ Tool TSLA_10k_filing_tool has proper description
+
+============================================================
+ Testing: Tool Functionality
+============================================================
+ Tool AAPL_10k_filing_tool successfully answered query
+
+============================================================
+ Testing: Get Tools Method
+============================================================
+ get_tools() returns a list
+
+============================================================
+ Test Summary
+============================================================
+ Passed: 21/21
+ Failed: 0/21
+
+ Congratulations! All tests passed!
+ Your DocumentToolsManager implementation is working correctly!
+ You're ready to move on to function_tools.py
+EXIT(tests/test_document_tools.py)=0
+===== tests/test_function_tools.py =====
+ Starting FunctionToolsManager Testing Framework
+ This will test your implementation step by step
+
+============================================================
+ Testing: Environment Setup
+============================================================
+ OpenAI API key configured
+ Database file found
+
+============================================================
+ Testing: FunctionToolsManager Initialization
+============================================================
+ FunctionToolsManager created successfully
+ Database path properly set
+ Database schema loaded
+ Function tools list initialized
+
+============================================================
+ Testing: LlamaIndex Configuration
+============================================================
+ OpenAI LLM configured correctly
+ Settings.llm configured
+
+============================================================
+ Testing: Creating Function Tools
+============================================================
+ Created 3 function tools
+ Tool 1 is correct FunctionTool type
+ Tool 2 is correct FunctionTool type
+ Tool 3 is correct FunctionTool type
+ Found tool: database_query_tool
+ Found tool: finance_market_search_tool
+ Found tool: pii_protection_tool
+ Tool database_query_tool has proper description
+ Tool finance_market_search_tool has proper description
+ Tool pii_protection_tool has proper description
+
+============================================================
+ Testing: Database Tool Basic Functionality
+============================================================
+ Database tool executed without errors
+
+============================================================
+ Testing: Market Data Tool Basic Functionality
+============================================================
+ Market tool executed without errors
+
+============================================================
+ Testing: PII Protection Tool Basic Functionality
+============================================================
+ PII tool modified the input data (masking applied)
+
+============================================================
+ Testing: Get Tools Method
+============================================================
+ get_tools() returns a list
+
+============================================================
+ Test Summary
+============================================================
+ Passed: 22/22
+ Failed: 0/22
+
+ Congratulations! All tests passed!
+ Your FunctionToolsManager implementation is working correctly!
+ You're ready to move on to agent_coordinator.py
+Function Tools Test Suite
+============================================================
+
+============================================================
+TEST 1: Environment Setup
+============================================================
+ All environment requirements satisfied
+ Environment Setup: PASSED
+
+
+============================================================
+TEST 2: Module Imports
+============================================================
+ FunctionToolsManager imported successfully
+ LlamaIndex components imported successfully
+ Module Imports: PASSED
+
+
+============================================================
+TEST 3: Manager Initialization
+============================================================
+    Function tools LLM: gpt-4o-mini, api_base=https://openai.vocareum.com/v1
+ Function Tools Manager Initialized
+ FunctionToolsManager initialized with all required attributes
+ Manager Initialization: PASSED
+
+
+============================================================
+TEST 4: Database Schema Retrieval
+============================================================
+ Database schema retrieved successfully
+ Schema length: 2383 characters
+ Schema Retrieval: PASSED
+
+
+============================================================
+TEST 5: Function Tool Creation
+============================================================
+ Created 3 function tools successfully
+    Tool: database_query_tool
+    Tool: finance_market_search_tool
+    Tool: pii_protection_tool
+ Tool Creation: PASSED
+
+
+============================================================
+TEST 6: Database Query Functionality
+============================================================
+ Database query executed successfully
+ Query: How many customers do we have?
+ Result preview: SQL Query: SELECT COUNT(*) AS customer_count FROM customers
+Database Results:
+{'customer_count': 10}...
+ Database Functionality: PASSED
+
+
+============================================================
+TEST 7: Market Data Functionality
+============================================================
+ Market data retrieved successfully
+ Query: Get AAPL stock price
+ Result preview: Market Data:
+AAPL (Apple Inc.): price $337.76 | change +$9.03 (+2.75%) | volume 146,100,300 | source...
+ Market Data Functionality: PASSED
+
+
+============================================================
+TEST 8: PII Protection Functionality
+============================================================
+ PII protection applied successfully
+ Original: Customer: John Doe, Email: john.doe@example.com, Phone: 555-1234
+ Protected: Customer: **** ****, Email: ***@example.com, Phone: ***-1234
+ PII protection applied: masked fields -> email, name, phone. Sensitive values are partially hidden for privacy/compliance.
+ PII Protection: PASSED
+
+EXIT(tests/test_function_tools.py)=0
+===== tests/test_agent_coordinator.py =====
+============================
+TEST 1: Environment & Import Validation
+============================================================
+ AgentCoordinator import successful
+ LlamaIndex core available
+ OpenAI LLM available
+ OpenAI embeddings available
+ Path handling available
+
+============================================================
+TEST 3: Basic Initialization
+============================================================
+ AgentCoordinator created with defaults
+ All required attributes present
+ Default values correct
+    Coordinator LLM: gpt-4o-mini, embeddings: text-embedding-ada-002, api_base=https://openai.vocareum.com/v1
+ Financial Agent Coordinator Initialized
+   Companies: ['AAPL']
+   Tools will be created automatically when first query is made
+ Custom initialization works
+
+============================================================
+TEST 4: Settings Configuration
+============================================================
+ _configure_settings method found
+ _configure_settings callable
+ LLM configuration detected
+
+============================================================
+TEST 6: Status and Utility Methods
+============================================================
+ get_status method working correctly
+ list_available_tools method working correctly
+
+============================================================
+TEST 5: Tool Creation Methods
+============================================================
+    Coordinator LLM: gpt-4o-mini, embeddings: text-embedding-ada-002, api_base=https://openai.vocareum.com/v1
+ Financial Agent Coordinator Initialized
+   Companies: ['AAPL', 'GOOGL', 'TSLA']
+   Tools will be created automatically when first query is made
+ _create_tools method found
+ setup method found
+ Initial tool state correct
+ Setting up Advanced Financial Agent (Modular Architecture)...
+    Function tools LLM: gpt-4o-mini, api_base=https://openai.vocareum.com/v1
+ Function Tools Manager Initialized
+ Creating function tools...
+    Function tools created
+    LlamaIndex configured: llm=gpt-4o-mini, embeddings=text-embedding-ada-002, api_base=https://openai.vocareum.com/v1
+ Document Tools Manager Initialized
+ Building document tools...
+    AAPL: 60 pages -> 78 chunks
+    AAPL tool created: AAPL_10k_filing_tool
+    GOOGL: 99 pages -> 121 chunks
+    GOOGL tool created: GOOGL_10k_filing_tool
+    TSLA: 111 pages -> 128 chunks
+    TSLA tool created: TSLA_10k_filing_tool
+ Setup complete: 3 document tools, 3 function tools
+ System ready: 
+ Setup method callable
+
+============================================================
+TEST 8: PII Detection and Protection
+============================================================
+ PII detection method found
+ PII detection callable - found 3 PII fields
+    Detected PII fields: {'email_address', 'customer_name', 'phone_number'}
+ PII protection application method found
+ PII protection coordination method callable
+    Note: Coordinator detects PII fields, function_tools.py handles actual masking
+
+============================================================
+TEST 7: Routing Methods
+============================================================
+ Both routing methods found
+ Simple routing works for: 'What is Apple's revenue?' -> 0 tools
+ Simple routing works for: 'Show me Tesla stock price' -> 0 tools
+ Simple routing works for: 'Protect sensitive customer data' -> 0 tools
+ Intelligent routing method callable
+
+============================================================
+TEST 9: Main Query Processing
+============================================================
+    Coordinator LLM: gpt-4o-mini, embeddings: text-embedding-ada-002, api_base=https://openai.vocareum.com/v1
+ Financial Agent Coordinator Initialized
+   Companies: ['AAPL', 'GOOGL', 'TSLA']
+   Tools will be created automatically when first query is made
+ Main query method found
+ Setting up Advanced Financial Agent (Modular Architecture)...
+    Function tools LLM: gpt-4o-mini, api_base=https://openai.vocareum.com/v1
+ Function Tools Manager Initialized
+ Creating function tools...
+    Function tools created
+    LlamaIndex configured: llm=gpt-4o-mini, embeddings=text-embedding-ada-002, api_base=https://openai.vocareum.com/v1
+ Document Tools Manager Initialized
+ Building document tools...
+     Re-using cached vector index for AAPL
+    AAPL tool created: AAPL_10k_filing_tool
+     Re-using cached vector index for GOOGL
+    GOOGL tool created: GOOGL_10k_filing_tool
+     Re-using cached vector index for TSLA
+    TSLA tool created: TSLA_10k_filing_tool
+ Setup complete: 3 document tools, 3 function tools
+ System ready: 
+ Query: What is Apple's current stock price?
+    LLM routing selected: ['finance_market_search_tool']
+    finance_market_search_tool finished in 0.4s
+ Tools used: ['finance_market_search_tool']
+ Query method returns valid response
+    Response preview: Market Data:
+AAPL (Apple Inc.): price $337.76 | change +$9.03 (+2.75%) | volume 146,100,300 | source...
+
+============================================================
+TEST 10: Result Synthesis
+============================================================
+ Result synthesis method found
+ Result synthesis working
+    Synthesis preview: Apple's revenue is $365 billion, as reported in the 10-K filing. The current stock price of Apple (A...
+
+============================================================
+TEST 11: End-to-End Integration
+============================================================
+    Coordinator LLM: gpt-4o-mini, embeddings: text-embedding-ada-002, api_base=https://openai.vocareum.com/v1
+ Financial Agent Coordinator Initialized
+   Companies: ['AAPL']
+   Tools will be created automatically when first query is made
+ Agent created successfully
+ Initial status correct
+ Setting up Advanced Financial Agent (Modular Architecture)...
+    Function tools LLM: gpt-4o-mini, api_base=https://openai.vocareum.com/v1
+ Function Tools Manager Initialized
+ Creating function tools...
+    Function tools created
+    LlamaIndex configured: llm=gpt-4o-mini, embeddings=text-embedding-ada-002, api_base=https://openai.vocareum.com/v1
+ Document Tools Manager Initialized
+ Building document tools...
+     Re-using cached vector index for AAPL
+    AAPL tool created: AAPL_10k_filing_tool
+ Setup complete: 1 document tools, 3 function tools
+ System ready: 
+ Query: What is Apple's revenue?
+    LLM routing selected: ['AAPL_10k_filing_tool']
+    AAPL_10k_filing_tool finished in 1.7s
+ Tools used: ['AAPL_10k_filing_tool']
+ Query processed: 'What is Apple's revenue?' -> 78 chars
+ Query: Show me current stock prices
+    LLM routing selected: ['finance_market_search_tool']
+    finance_market_search_tool finished in 0.2s
+ Tools used: ['finance_market_search_tool']
+ Query processed: 'Show me current stock prices' -> 357 chars
+ Query: Analyze Tesla's performance
+    LLM routing selected: ['AAPL_10k_filing_tool', 'finance_market_search_tool']
+    finance_market_search_tool finished in 0.0s
+    AAPL_10k_filing_tool finished in 1.8s
+ Tools used: ['AAPL_10k_filing_tool', 'finance_market_search_tool']
+ Synthesizing results from multiple tools...
+ Query processed: 'Analyze Tesla's performance' -> 674 chars
+
+================================================================================
+ FINAL TEST SUMMARY
+================================================================================
+Total Tests: 11
+Passed: 11
+Success Rate: 100.0%
+ ALL TESTS PASSED! Agent Coordinator implementation complete!
+
+ Key Learning Objectives:
+- Multi-tool coordination and intelligent routing
+- LLM-based tool selection and result synthesis
+- Automatic PII protection integration
+- Modular architecture with helper modules
+- Error handling and graceful degradation
+EXIT(tests/test_agent_coordinator.py)=0
+===== NOTEBOOK =====
+[NbConvertApp] Converting notebook financial_agent_walkthrough.ipynb to notebook
+[NbConvertApp] Writing 66784 bytes to financial_agent_walkthrough.ipynb
+NB_EXIT=0
+ALLDONE
