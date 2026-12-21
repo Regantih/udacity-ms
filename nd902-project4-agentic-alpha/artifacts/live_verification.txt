@@ -1,0 +1,105 @@
+Failed to get ticker 'AAPL' reason: Expecting value: line 1 column 1 (char 0)
+$AAPL: possibly delisted; no price data found  (period=1mo)
+Failed to get ticker 'AAPL' reason: Expecting value: line 1 column 1 (char 0)
+$AAPL: possibly delisted; no price data found  (period=40d)
+Failed to get ticker 'AAPL' reason: Expecting value: line 1 column 1 (char 0)
+Failed to get ticker 'AAPL' reason: Expecting value: line 1 column 1 (char 0)
+Failed to get ticker 'AAPL' reason: Expecting value: line 1 column 1 (char 0)
+$AAPL: possibly delisted; no price data found  (period=1mo)
+$AAPL: possibly delisted; no price data found  (period=5d)
+$AAPL: possibly delisted; no price data found  (period=40d)
+Failed to get ticker 'AAPL' reason: Expecting value: line 1 column 1 (char 0)
+Failed to get ticker 'AAPL' reason: Expecting value: line 1 column 1 (char 0)
+$AAPL: possibly delisted; no price data found  (period=5d)
+$AAPL: possibly delisted; no price data found  (period=5d)
+/workspace/app/storage/csv_storage.py:308: FutureWarning: The behavior of DataFrame concatenation with empty or all-NA entries is deprecated. In a future version, this will no longer exclude empty or all-NA columns when determining the result dtypes. To retain the old behavior, exclude the relevant entries before the concat operation.
+  df = pd.concat([df, pd.DataFrame([new_entry])], ignore_index=True)
+=== Live verification: AAPL ===
+model: gpt-4o-mini | api key configured: True | base url: https://openai.vocareum.com/v1
+
+--- Tool: get_stock_data ---
+Using demo data for AAPL
+Successfully calculated technical indicators
+{
+  "symbol": "AAPL",
+  "period": "1mo",
+  "data_points": 21,
+  "price_info": {
+    "current_price": 153.26,
+    "previous_close": 151.27,
+    "high_52w": 162.52,
+    "low_52w": 147.94,
+    "volume_avg": 1144244.238095238
+  },
+  "technical_indicators": {
+    "rsi": 45.96584216725559,
+    "macd": -0.09932168741593728,
+    "macd_signal": 0.19476241080237683,
+    "bb_upper": 160.99182265095445,
+    "bb_lower": 145.50217734904558,
+    "bb_middle": 153.247
+  },
+  "trend_analysis": "SIDEWAYS",
+  "volume_analysis": "NORMAL_VOLUME"
+}
+
+--- Tool: calculate_fibonacci_levels ---
+Using demo data for AAPL
+{
+  "symbol": "AAPL",
+  "current_price": 154.83,
+  "fibonacci_levels": {
+    "0%": 166.13,
+    "23.6%": 161.83008,
+    "38.2%": 159.16996,
+    "50%": 157.01999999999998,
+    "61.8%": 154.87004,
+    "100%": 147.91
+  },
+  "signal": "HOLD",
+  "confidence": 0.5,
+  "analysis": "Price is at 154.83, near 61.8% level ($154.87)"
+}
+
+--- Option A: Trading Signal Agent (typed TradingDecision) ---
+Using demo data for AAPL
+Successfully calculated technical indicators
+Using demo data for AAPL
+Using demo data for AAPL
+output type: TradingDecision | signal: HOLD | risk: MEDIUM | confidence: 0.6
+{
+  "symbol": "AAPL",
+  "decision": "HOLD",
+  "confidence": 0.6,
+  "rationale": "The current price is $153.26, with an RSI of 45.97 indicating a neutral state and the MACD at -0.10 suggesting bearish momentum. Fibonacci analysis shows the price is near the 61.8% retracement level ($154.87). Short-term sentiment is bullish with a 5.8% price increase over 3 days. With mixed indicators, we advise to HOLD for now.",
+  "risk_level": "MEDIUM",
+  "position_size_percent": 50.0,
+  "entry_price": null,
+  "exit_price": null
+}
+
+--- Regulatory Agent ---
+Using demo data for AAPL
+Successfully calculated technical indicators
+Using demo data for AAPL
+agent: regulatory_agent
+analysis: {
+  "symbol": "AAPL",
+  "compliance_status": "COMPLIANT",
+  "recommendation": "APPROVED",
+  "confidence": 0.85,
+  "violations": [],
+  "volume_analysis": {
+    "recent_volume": 1915815,
+    "average_volume": 1177590,
+    "volume_spike_ratio": 1.63
+  },
+  "explanation": "Compliance check for AAPL: compliant status with 0 potential issues identified."
+}
+compliance_check: True
+
+--- Audit log ---
+AAPL audit entries before=0 after=1 (new=1)
+{"id": 1, "symbol": "AAPL", "timestamp": "2026-12-21 02:26:16.793591", "decision_type": "REGULATORY", "action": "Compliance check for AAPL conducted", "confidence": 0.85, "rationale": "The analysis shows that AAPL is currently compliant with SEC Regulation M, with no identified violations or concerns. The volume analysis indicates healthy trading activity with an above-average recent volume.", "compliance_status": "COMPLIANT", "risk_level": "", "position_size": "", "blocked_trades": ""}
+
+=== DONE ===
