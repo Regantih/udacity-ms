@@ -39,7 +39,7 @@ nd902-project2-swiftguard/
 ├── services/                   OpenAI client, LLM service, offline mock LLM, message generator
 ├── tests/test_swiftguard.py    Test suite
 ├── pyproject.toml
-└── outputs/                    Live verification outputs (Udacity workspace, gpt-4o-mini via Vocareum)
+└── outputs/                    Verification outputs (see below)
 ```
 
 ## Running
@@ -55,17 +55,35 @@ Live (Udacity / Vocareum): export `OPENAI_API_KEY` (a `voc-...` key; the base UR
 Other options: `OPENAI_API_BASE`, `SWIFT_USE_MOCK_LLM=1`, `SWIFT_RANDOM_SEED=<int>`, `SWIFT_OUTPUT_DIR=<dir>`.
 No API key is stored in this repository.
 
-## Live verification (outputs/)
+## Report reconciliation (revision after review 4919101)
 
-The files in [`outputs/`](outputs/) were produced by `python main.py` run live in the Udacity workspace against
-`gpt-4o-mini` through the Vocareum endpoint:
+The reviewer found that the clean-batch overview (8 transactions; USD 7,545,641.99, CAD 965.73) disagreed with the
+LLM-written executive summary (USD 6,000,000.00). The fix in `agents/orchestrator_worker.py`:
 
-* `outputs/main_stdout.log` - full console output of the live run (all four patterns)
-* `outputs/pipeline_summary.json` - LLM mode, validation/fraud status counts, prompt-chain log, report list
-* `outputs/report_clean_transactions.{json,md}`
-* `outputs/report_fraud_flagged_transactions.{json,md}`
-* `outputs/report_high_value_transactions.{json,md}`
+* `compute_batch_metrics()` is the single source of truth. It computes the transaction count, Decimal currency-by-currency
+  totals, counts by currency, message types, fraud status/decision (risk) counts, country and corridor counts, and flags
+  duplicate or missing transaction ids, directly from the records. The same object feeds the overview, the executive
+  summary, the JSON report and the Markdown report of every report set.
+* The summary worker receives these facts in its prompt (AUTHORITATIVE BATCH FACTS ... MUST be quoted verbatim).
+* `validate_report_consistency()` (alias `reconcile_report()`) runs inside `build_report()`, before anything is saved:
+  every worker's findings are checked against the transactions assigned to it (hallucinated ids dropped, omitted assigned
+  ids restored, amounts corrected from the records), and the executive summary and summary-report section must contain the
+  computed transaction count and every currency total with no conflicting figures. Otherwise the authoritative
+  code-computed sentence is prepended and contradicting figures are redacted. The result is re-verified, and
+  `reconciliation_verified` plus the computed totals are stored in each report JSON, each Markdown report and
+  `pipeline_summary.json`. `save_report()` refuses to write a report that failed reconciliation.
+* Tests: `tests/test_swiftguard.py` adds reconciliation tests for mixed currencies, the exact reviewed clean batch,
+  duplicate transaction ids, missing ids, hallucinated/omitted worker findings, wrong worker amounts and deliberately
+  inconsistent LLM summaries. `models/swift_message.py` now uses Pydantic `ConfigDict`, so pytest runs without
+  deprecation warnings.
 
-Results: 88/88 tests passed; 10 messages generated, all 10 valid after the evaluator-optimizer step; fraud status
-8 CLEAN / 2 FRAUDULENT; decisions 3 APPROVE / 5 HOLD / 2 REJECT; all orchestrator tasks completed with zero failures;
-all three report sets generated.
+## Verification outputs (outputs/)
+
+The original live outputs (Udacity workspace, gpt-4o-mini via Vocareum) are the ones the reviewer examined. After the
+reconciliation fix, the files in `outputs/` were regenerated with `SWIFT_RANDOM_SEED=7 python main.py` using the
+offline mock LLM (no API key on the build machine), so the transaction amounts differ from the original live run; the
+reconciliation logic is identical for live and mock runs. Each report shows the computed facts in its overview and
+executive summary and ends with a "Reconciliation (pre-save consistency check)" section, and `pipeline_summary.json`
+records `reconciliation_verified: true` for every report.
+
+Results: 108/108 tests passed with zero warnings; all generated reports reconciled before saving.
