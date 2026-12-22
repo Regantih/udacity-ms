@@ -1,164 +1,258 @@
 request_id,request_date,cash_balance,inventory_value,status,response
-1,2025-04-01,45147.97,4875.3,fulfilled,"Thank you for your request of 2025-04-01.
+1,2025-04-01,45147.97,4875.3,fulfilled,"Thank you for your order! We are pleased to confirm that your request for paper supplies for the ceremony has been successfully fulfilled. Here are the details of your order:
 
-Good news - your order is confirmed! Order summary:
-  - 200 x Glossy paper @ $0.28 = $56.00
-  - 100 x Cardstock @ $0.21 = $21.00
-  - 100 x Colored paper @ $0.14 = $14.00
-Subtotal: $91.00
-Bulk discount (3% on 400 units): -$2.73
-Total: $88.27
-Estimated delivery: 2025-04-01 (requested by 2025-04-15).
-We appreciate your business and look forward to serving you again!"
-2,2025-04-03,45147.97,4875.3,unfulfilled,"Thank you for your request of 2025-04-03.
+- **200 sheets of Glossy paper** at $0.28 each: **$56.00**
+- **100 sheets of Cardstock** at $0.21 each: **$21.00**
+- **100 sheets of Colored paper** at $0.14 each: **$14.00**
 
-We are sorry, but we are unable to fulfill this order as requested.
-Reason(s):
-  - 'balloons' - we do not sell balloons
-No charge has been made. We would be happy to quote an alternative (for example, substituting an item from our catalog or adjusting quantities or dates)."
-3,2025-04-04,45147.97,4875.3,unfulfilled,"Thank you for your request of 2025-04-04.
+**Subtotal:** $91.00  
+**Discount (3%):** -$2.73  
+**Total:** $88.27  
 
-We are sorry, but we are unable to fulfill this order as requested.
-Reason(s):
-  - 'A3 paper' - we do not carry A3 size paper
-No charge has been made. We would be happy to quote an alternative (for example, substituting an item from our catalog or adjusting quantities or dates)."
-4,2025-04-05,45228.990000000005,4823.15,fulfilled,"Thank you for your request of 2025-04-05.
+Your supplies will be delivered by **April 1, 2025**, which meets your requested delivery date of **April 15, 2025**. If you have any further questions or need additional supplies, feel free to reach out!"
+2,2025-04-03,45147.97,4875.3,unfulfilled,"Dear Customer,
 
-Good news - your order is confirmed! Order summary:
-  - 500 x Cardstock @ $0.21 = $105.00
-  - 250 x A4 paper @ $0.07 = $17.50
-Subtotal: $122.50
-Bulk discount (5% on 750 units): -$6.12
-Total: $116.38
-Estimated delivery: 2025-04-09 (requested by 2025-04-15).
-We appreciate your business and look forward to serving you again!"
-5,2025-04-05,45299.759999999995,4773.15,fulfilled,"Thank you for your request of 2025-04-05.
+Thank you for your order request for the parade. Unfortunately, we are unable to fulfill your entire order due to the following reasons:
 
-Good news - your order is confirmed! Order summary:
-  - 500 x Colored paper @ $0.14 = $70.00
-  - 300 x Cardstock @ $0.21 = $63.00
-  - 200 x Decorative adhesive tape (washi tape) @ $0.28 = $56.00
-Subtotal: $189.00
-Bulk discount (7% on 1,000 units): -$13.23
-Total: $175.77
-Estimated delivery: 2025-04-09 (requested by 2025-04-15).
-We appreciate your business and look forward to serving you again!"
-6,2025-04-06,45323.66999999999,4766.4,fulfilled,"Thank you for your request of 2025-04-06.
+1. **Colorful Poster Paper**: We do not carry colorful poster paper; only standard poster paper is available.
+2. **Balloons**: We do not carry balloons.
 
-Good news - your order is confirmed! Order summary:
-  - 500 x Construction paper @ $0.10 = $49.00
-  - 300 x A4 paper @ $0.07 = $21.00
-  - 200 x Cardstock @ $0.21 = $42.00
-Subtotal: $112.00
-Bulk discount (7% on 1,000 units): -$7.84
-Total: $104.16
-Estimated delivery: 2025-04-10 (requested by 2025-04-15).
-We appreciate your business and look forward to serving you again!"
-7,2025-04-07,45323.66999999999,4766.4,unfulfilled,"Thank you for your request of 2025-04-07.
 
-We are sorry, but we are unable to fulfill this order as requested.
-Reason(s):
-  - 'matte A3 paper' - we do not carry A3 size paper
-No charge has been made. We would be happy to quote an alternative (for example, substituting an item from our catalog or adjusting quantities or dates)."
-8,2025-04-07,45323.66999999999,4766.4,unfulfilled,"Thank you for your request of 2025-04-07.
+Please let us know if you would like to proceed with the standard poster paper and the Party streamers. We appreciate your understanding and look forward to your response.
 
-We are sorry, but we are unable to fulfill this order as requested.
-Reason(s):
-  - 'A5 colored paper' - we do not carry A5 size paper
-No charge has been made. We would be happy to quote an alternative (for example, substituting an item from our catalog or adjusting quantities or dates)."
-9,2025-04-07,45323.66999999999,4766.4,unfulfilled,"Thank you for your request of 2025-04-07.
+Best regards,
+Beaver's Choice Paper Company"
+3,2025-04-04,47156.57000000001,4861.7,fulfilled,"Dear Customer,
 
-We are sorry, but we are unable to fulfill this order as requested.
-Reason(s):
-  - A4 paper: the requested quantity exceeds what we can supply by 2025-04-10; the earliest we could deliver it is 2025-04-11
-  - 'A3 glossy paper' - we do not carry A3 size paper
-  - Envelopes: the requested quantity exceeds what we can supply by 2025-04-10; the earliest we could deliver it is 2025-04-11
-No charge has been made. We would be happy to quote an alternative (for example, substituting an item from our catalog or adjusting quantities or dates)."
-13,2025-04-08,45323.66999999999,4766.4,unfulfilled,"Thank you for your request of 2025-04-08.
+Thank you for your order. We are pleased to confirm that we can fulfill part of your request:
 
-We are sorry, but we are unable to fulfill this order as requested.
-Reason(s):
-  - A4 paper: the requested quantity exceeds what we can supply by 2025-04-10; the earliest we could deliver it is 2025-04-12
-  - Cardstock: the requested quantity exceeds what we can supply by 2025-04-10; the earliest we could deliver it is 2025-04-12
-For reference, the requested items would be quoted at $73.15 (including any bulk discount).
-No charge has been made. We would be happy to quote an alternative (for example, substituting an item from our catalog or adjusting quantities or dates)."
-12,2025-04-08,45334.829999999994,4766.4,fulfilled,"Thank you for your request of 2025-04-08.
+- **A4 Paper**: 10,000 sheets at $0.07 each, totaling **$700.00**.
 
-Good news - your order is confirmed! Order summary:
-  - 200 x Cardstock @ $0.21 = $42.00
-  - 500 x Standard copy paper @ $0.06 = $28.00
-  - 100 x Paper napkins @ $0.03 = $2.80
-Subtotal: $72.80
-Bulk discount (5% on 800 units): -$3.64
-Total: $69.16
-Estimated delivery: 2025-04-12 (requested by 2025-04-15).
-We appreciate your business and look forward to serving you again!"
-10,2025-04-08,45430.68,4718.4,fulfilled,"Thank you for your request of 2025-04-08.
+Unfortunately, we are unable to fulfill the following items:
+- **Standard Copy Paper**: 250,000 sheets - currently out of stock.
+- **A3 Paper**: 5,000 sheets - not carried in our inventory.
 
-Good news - your order is confirmed! Order summary:
-  - 500 x Glossy paper @ $0.28 = $140.00
-  - 300 x Cardstock @ $0.21 = $63.00
-Subtotal: $203.00
-Bulk discount (5% on 800 units): -$10.15
-Total: $192.85
-Estimated delivery: 2025-04-12 (requested by 2025-04-15).
-We appreciate your business and look forward to serving you again!"
-11,2025-04-08,45430.68,4718.4,unfulfilled,"Thank you for your request of 2025-04-08.
+The A4 paper will be delivered by **April 11, 2025**, ahead of your requested delivery date of April 15, 2025.
 
-We are sorry, but we are unable to fulfill this order as requested.
-Reason(s):
-  - 'A3 glossy paper' - we do not carry A3 size paper
-No charge has been made. We would be happy to quote an alternative (for example, substituting an item from our catalog or adjusting quantities or dates)."
-14,2025-04-09,45430.68,4718.4,unfulfilled,"Thank you for your request of 2025-04-09.
+If you would like to adjust your order or have any further questions, please let us know.
 
-We are sorry, but we are unable to fulfill this order as requested.
-Reason(s):
-  - A4 paper: the requested quantity exceeds what we can supply by 2025-04-15; the earliest we could deliver it is 2025-04-16
-  - Poster paper: the requested quantity exceeds what we can supply by 2025-04-15; the earliest we could deliver it is 2025-04-16
-For reference, the requested items would be quoted at $981.75 (including any bulk discount).
-No charge has been made. We would be happy to quote an alternative (for example, substituting an item from our catalog or adjusting quantities or dates)."
-15,2025-04-12,45430.68,4718.4,unfulfilled,"Thank you for your request of 2025-04-12.
+Best regards,
+Beaver's Choice Paper Company"
+4,2025-04-05,47156.57000000001,4861.7,unfulfilled,"Dear Customer,
 
-We are sorry, but we are unable to fulfill this order as requested.
-Reason(s):
-  - we could not complete processing of this request
-No charge has been made. We would be happy to quote an alternative (for example, substituting an item from our catalog or adjusting quantities or dates)."
-16,2025-04-13,45430.68,4718.4,unfulfilled,"Thank you for your request of 2025-04-13.
 
-We are sorry, but we are unable to fulfill this order as requested.
-Reason(s):
-  - A4 paper: the requested quantity exceeds what we can supply by 2025-04-15; the earliest we could deliver it is 2025-04-17
-  - Construction paper: the requested quantity exceeds what we can supply by 2025-04-15; the earliest we could deliver it is 2025-04-17
-For reference, the requested items would be quoted at $184.87 (including any bulk discount).
-No charge has been made. We would be happy to quote an alternative (for example, substituting an item from our catalog or adjusting quantities or dates)."
-17,2025-04-14,45430.68,4718.4,unfulfilled,"Thank you for your request of 2025-04-14.
 
-We are sorry, but we are unable to fulfill this order as requested.
-Reason(s):
-  - A4 paper: the requested quantity exceeds what we can supply by 2025-04-15; the earliest we could deliver it is 2025-04-18
-  - 'A3 colored paper (assorted colors)' - we do not carry A3 size paper
-  - Paper napkins: the requested quantity exceeds what we can supply by 2025-04-15; the earliest we could deliver it is 2025-04-21
-  - Paper cups: the requested quantity exceeds what we can supply by 2025-04-15; the earliest we could deliver it is 2025-04-21
-No charge has been made. We would be happy to quote an alternative (for example, substituting an item from our catalog or adjusting quantities or dates)."
-18,2025-04-14,45430.68,4718.4,unfulfilled,"Thank you for your request of 2025-04-14.
+We apologize for any inconvenience this may cause and appreciate your understanding.
 
-We are sorry, but we are unable to fulfill this order as requested.
-Reason(s):
-  - Cardstock: the requested quantity exceeds what we can supply by 2025-04-15; the earliest we could deliver it is 2025-04-18
-  - Standard copy paper: the requested quantity exceeds what we can supply by 2025-04-15; the earliest we could deliver it is 2025-04-18
-  - Colored paper: the requested quantity exceeds what we can supply by 2025-04-15; the earliest we could deliver it is 2025-04-18
-For reference, the requested items would be quoted at $175.77 (including any bulk discount).
-No charge has been made. We would be happy to quote an alternative (for example, substituting an item from our catalog or adjusting quantities or dates)."
-19,2025-04-15,45430.68,4718.4,unfulfilled,"Thank you for your request of 2025-04-15.
+Best regards,
+Beaver's Choice Paper Company"
+5,2025-04-05,47272.340000000004,4766.7,fulfilled,"Thank you for your order! We have successfully fulfilled your request for the following items:
 
-We are sorry, but we are unable to fulfill this order as requested.
-Reason(s):
-  - Glossy paper: the requested quantity exceeds what we can supply by 2025-04-20; the earliest we could deliver it is 2025-04-22
-  - 'A3 matte paper' - we do not carry A3 size paper
-No charge has been made. We would be happy to quote an alternative (for example, substituting an item from our catalog or adjusting quantities or dates)."
-20,2025-04-17,45430.68,4718.4,unfulfilled,"Thank you for your request of 2025-04-17.
+1. **Colored paper**: 500 sheets at $0.14 each - **Total: $70.00**
+2. **Cardstock**: 300 sheets at $0.21 each - **Total: $63.00**
 
-We are sorry, but we are unable to fulfill this order as requested.
-Reason(s):
-  - 'tickets' - we do not sell tickets
-No charge has been made. We would be happy to quote an alternative (for example, substituting an item from our catalog or adjusting quantities or dates)."
+**Subtotal**: $133.00  
+**Discount (7%)**: -$9.31  
+**Total**: $123.69  
+
+Your order will be delivered by **April 9, 2025**. 
+
+
+If you have any further questions or need assistance, feel free to reach out!"
+6,2025-04-06,47348.17,4718.65,fulfilled,"Dear Customer,
+
+Thank you for your order! We have successfully fulfilled part of your request for the upcoming assembly. Here are the details of your order:
+
+- **Colored Paper**: 188 sheets at $0.14 each - **Total: $26.32**
+- **Cardstock**: 195 sheets at $0.21 each - **Total: $40.95**
+
+**Subtotal**: $67.27  
+**Discount (7%)**: -$4.71  
+**Total**: $62.56  
+
+Unfortunately, we were unable to fulfill the order for **Standard Copy Paper** as it is currently out of stock. However, it is expected to arrive by April 10, 2025. 
+
+Your order will be delivered by **April 10, 2025**. 
+
+If you have any further questions or need assistance, please feel free to reach out.
+
+Best regards,
+Beaver's Choice Paper Company"
+7,2025-04-07,47858.45,4341.249999999999,fulfilled,"Dear Customer,
+
+Thank you for your order for various paper supplies for your upcoming exhibition. Here are the details of your order:
+
+- **Glossy Paper**: 500 sheets at $0.28 each - **Total: $140.00**
+- **Large Poster Paper (24"" x 36"")**: 300 units at $1.40 each - **Total: $420.00**
+- **Heavyweight Paper**: 200 sheets at $0.28 each - **Total: $56.00**
+
+**Subtotal**: $616.00  
+**Discount (7%)**: -$43.12  
+**Total**: $572.88  
+
+Please note that we are currently short on:
+
+Your order will be partially fulfilled with the available items, and the remaining items will be shipped as soon as they arrive. The estimated delivery date for the complete order is **April 15, 2025**.
+
+Unfortunately, we cannot fulfill the request for **matte A3 paper** as it is not carried in our inventory.
+
+Thank you for your understanding, and we look forward to serving you!
+
+Best regards,
+Beaver's Choice Paper Company"
+8,2025-04-07,47938.25,4370.650000000001,fulfilled,"Dear Customer,
+
+Thank you for your order for paper supplies for your upcoming ceremony. We have successfully fulfilled part of your order as follows:
+
+- **Recycled paper**: 3000 sheets at $0.112 each, totaling **$336.00**.
+
+Unfortunately, we were unable to fulfill the following items due to stock unavailability:
+- **Glossy paper**: 500 sheets
+- **Matte paper**: 1000 sheets
+- **A5 colored paper**: Not carried in our catalog.
+
+Your order subtotal was **$728.00**, with a discount of **$72.80**, bringing your total to **$655.20**. The fulfilled items will be delivered by **April 14, 2025**.
+
+We appreciate your understanding and will continue to monitor stock levels for Glossy and Matte paper for future orders. If you have any further questions or need assistance, please feel free to reach out.
+
+Best regards,
+Beaver's Choice Paper Company"
+9,2025-04-07,47938.25,4370.650000000001,unfulfilled,"Dear Customer,
+
+Thank you for your order request for the reception supplies. Unfortunately, we are unable to fulfill your order due to the following reasons:
+
+2. **A3 Glossy Paper**: This item is not carried in our catalog.
+3. **100% Recycled Kraft Paper Envelopes**: This item is also not carried in our catalog.
+
+We recommend considering alternative paper options that are currently in stock or adjusting your delivery deadline. If you would like assistance in finding suitable alternatives, please let us know.
+
+We apologize for any inconvenience this may cause and appreciate your understanding.
+
+Best regards,
+Beaver's Choice Paper Company"
+13,2025-04-08,47938.25,4370.650000000001,unfulfilled,"Dear Customer,
+
+
+
+Thank you for your understanding.
+
+Best regards,
+Beaver's Choice Paper Company"
+12,2025-04-08,47938.25,4370.650000000001,unfulfilled,"Dear Customer,
+
+Thank you for your order request for 200 sheets of colorful cardstock, 500 sheets of standard printer paper, and 100 paper napkins for your upcoming party. Unfortunately, we are unable to fulfill this order as all requested items are currently out of stock and we cannot meet the delivery deadline of April 15, 2025.
+
+
+We apologize for any inconvenience this may cause and appreciate your understanding.
+
+Best regards,
+Beaver's Choice Paper Company"
+10,2025-04-08,47938.25,4370.650000000001,unfulfilled,"Dear Customer,
+
+Thank you for your order request for 500 sheets of high-quality glossy paper and 300 sheets of sturdy cardstock for your upcoming show. Unfortunately, we are unable to fulfill this order as requested due to insufficient stock of both items. 
+
+
+
+Thank you for your understanding.
+
+Best regards,
+Beaver's Choice Paper Company"
+11,2025-04-08,47938.25,4370.650000000001,unfulfilled,"Dear Customer,
+
+Thank you for your order request. Unfortunately, we are unable to fulfill your order as requested. The A3 glossy paper is not carried in our inventory, and we can only provide the A4 matte paper.
+
+If you would like to proceed with an order for the A4 matte paper or if you have any other requests, please let us know.
+
+We appreciate your understanding and look forward to assisting you further.
+
+Best regards,
+Beaver's Choice Paper Company"
+14,2025-04-09,47940.8,4392.85,fulfilled,"Dear Customer,
+
+Thank you for your order for high-quality paper supplies for your upcoming performance. Here is the summary of your order:
+
+- **Cardstock**: 500 sheets at $0.21 each, totaling **$105.00**.
+
+Unfortunately, we were unable to fulfill the following items due to unavailability:
+- **A4 Paper**: 5000 sheets (not available by the delivery deadline).
+- **Poster Paper**: 2000 sheets (not available in inventory).
+
+Your order for Cardstock will be delivered by **April 13, 2025**. The total amount for the fulfilled items is **$105.00**.
+
+
+Thank you for choosing Beaver's Choice Paper Company!
+
+Best regards,
+
+Beaver's Choice Sales Team"
+15,2025-04-12,47940.8,4392.85,unfulfilled,"Dear Customer,
+
+Thank you for your request for high-quality paper supplies for your upcoming demonstration. Unfortunately, we are unable to fulfill your order due to the following reasons:
+
+- **A3 colored paper**: This size is not carried in our inventory.
+- **Cardboard for signage**: Unfortunately, we do not carry cardboard in our inventory.
+
+We recommend considering alternative paper options or adjusting your delivery deadline. If you have any other requirements or need assistance with different products, please let us know.
+
+Thank you for your understanding.
+
+Best regards,
+Beaver's Choice Paper Company"
+16,2025-04-13,47940.8,4392.85,unfulfilled,"We cannot fulfill your order as requested because we do not carry 'poster board' as a specific item. However, we can provide you with 500 sheets of A4 paper and 200 sheets of colorful construction paper. Please let us know if you would like to proceed with these items or if you have an alternative request."
+17,2025-04-14,47940.8,4392.85,unfulfilled,"Dear Customer,
+
+Thank you for your order request for the upcoming reception. Unfortunately, we are unable to fulfill your order due to the following reasons:
+
+- **Paper plates**: Available, but we cannot fulfill the entire order as required.
+
+
+
+Thank you for your understanding.
+
+Best regards,
+Beaver's Choice Paper Company"
+18,2025-04-14,47940.8,4392.85,unfulfilled,"Dear Customer,
+
+Thank you for your order request for paper supplies for your upcoming ceremony. Unfortunately, we are unable to fulfill your order as all requested items cannot be delivered by the deadline of April 15, 2025. 
+
+The specific issues are as follows:
+- **Cardstock**: We have a shortfall of 352 sheets.
+- **Standard Copy Paper**: This item is currently out of stock.
+- **Colored Paper**: We cannot supply the requested quantity as it is also out of stock.
+
+
+We apologize for any inconvenience this may cause and appreciate your understanding.
+
+Best regards,
+Beaver's Choice Paper Company"
+19,2025-04-15,48008.3,4370.650000000001,fulfilled,"Dear Customer,
+
+Thank you for your order request for the upcoming exhibition. We regret to inform you that we are unable to fulfill the entire order as requested due to stock limitations.
+
+Here are the details of your order:
+
+Unfortunately, we cannot supply the following items:
+- **A3 Matte Paper**: This size is not carried in our inventory.
+
+
+Thank you for your understanding, and we appreciate your business!
+
+Best regards,
+[Your Name]  
+Beaver's Choice Paper Company"
+20,2025-04-17,48914.80000000001,3971.65,fulfilled,"Dear Customer,
+
+Thank you for your order for the upcoming concert. We have successfully processed your request as follows:
+
+- **Large poster paper (24x36 inches)**: 2000 units at $1.40 each, totaling **$2800.00**.
+
+Unfortunately, we were unable to fulfill your request for **Flyers** (5000 units) due to stock unavailability, and **Tickets** are not carried in our inventory.
+
+Your subtotal for the fulfilled items is **$2800.00**. After applying a discount of 15%, your total comes to **$3272.50**.
+
+The estimated delivery date for the Large poster paper is **April 24, 2025**, which is before your requested date of May 15, 2025.
+
+Thank you for your understanding, and we look forward to serving you again!
+
+Best regards,
+Beaver's Choice Paper Company"

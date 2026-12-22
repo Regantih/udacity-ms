@@ -4,18 +4,18 @@ Multi-agent sales team for the **Beaver's Choice Paper Company** (Udacity **nd90
 
 ## Architecture
 
-The system is built with **smolagents** `ToolCallingAgent`s and uses **4 agents**:
+The system is built with **smolagents** `ToolCallingAgent`s and uses **4 LLM agents**, each running its own tool-calling loop (gpt-4o-mini, temperature 0):
 
-| Agent | Role | Tools → starter helpers |
+| Agent | Role | Tools |
 |---|---|---|
-| Orchestrator | Parses the request, delegates to the workers in order, returns the final reply | `parse_customer_request`, `compose_customer_reply` |
-| Inventory | Stock checks, reorder decisions, supplier lead time vs. deadline, affordability | `check_inventory_and_delivery` → `get_all_inventory`, `get_stock_level`, `get_supplier_delivery_date`, `get_cash_balance` |
-| Quoting | Retail pricing, bulk discount tiers, historical quote lookup | `generate_quote` → `search_quote_history` |
-| Sales / Fulfillment | Records restocks and sales, or declines with reasons | `finalize_sale` → `create_transaction`, `get_cash_balance`, `generate_financial_report` |
+| LLM Orchestrator | Understands the raw request with the LLM (no regex parsing), decides which specialists to delegate to and when, writes the customer reply | `record_customer_request`, `list_catalog_items`, `delegate_to_inventory_agent`, `delegate_to_quoting_agent`, `delegate_to_order_fulfillment_agent` |
+| Inventory & Restocking (LLM) | Stock checks, supplier lead times, cash, restock planning | `list_catalog_items`, `get_all_inventory_snapshot`, `check_item_stock`, `estimate_supplier_delivery_date`, `check_cash_balance`, `order_restock_from_supplier` |
+| Quoting & Pricing (LLM) | Prices, historical quotes, bulk discounts | `lookup_catalog_prices`, `search_historical_quotes`, `calculate_quote_with_bulk_discount`, `check_item_stock` |
+| Order Fulfillment & Financial (LLM) | Fulfill or decline, record transactions, financial summary | `check_item_stock`, `check_cash_balance`, `record_customer_sale`, `generate_financial_summary` |
 
 ![Workflow diagram](workflow_diagram.png)
 
-Business rules are deterministic and live inside the tools, so the LLM cannot invent prices or stock levels. If an agent skips a step or the LLM fails, the same logic completes that step. Every stage is idempotent. Customer replies are template-based and sanitized, so they never expose cash, margins, supplier details or errors.
+Specialists return structured JSON reports (`status`, `findings`, `recommendations`, `issues`, `metrics`) to the orchestrator. Deterministic Python is used only inside tools (database access, calculations, validation). If an LLM call fails after retries, the failure is reported explicitly; there is no deterministic fallback orchestration.
 
 ## Files
 
@@ -28,7 +28,7 @@ Business rules are deterministic and live inside the tools, so the LLM cannot in
 | `reflection_report.md` / `design_notes.txt` | Design explanation, evaluation discussion, improvement ideas |
 | `test_results.csv` | Output of the evaluation loop (offline dry run until the live run) |
 | `offline_dry_run_test_results.csv`, `offline_dry_run_log.txt` | Offline dry-run results without an API key |
-| `tests/` | pytest suite with a mocked smolagents model |
+| `tests/` | older pytest suite written for the previous design (not updated for the LLM-driven revision) |
 
 ## Setup
 
