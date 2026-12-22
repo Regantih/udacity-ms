@@ -22,8 +22,18 @@ from workflow_agents.base_agents import (
 )
 
 import os
+import sys
 import logging
 from dotenv import load_dotenv
+
+# Keep stdout unbuffered / line-buffered so the full workflow output (including the
+# consolidated plan and the final completion line) is captured when the output is
+# redirected to a file, e.g. `python -u agentic_workflow.py > outputs/08_agentic_workflow.txt`.
+try:
+    sys.stdout.reconfigure(line_buffering=True)
+    sys.stderr.reconfigure(line_buffering=True)
+except (AttributeError, ValueError):
+    pass
 
 logging.basicConfig(level=logging.INFO, format="[%(levelname)s] %(message)s")
 logger = logging.getLogger("agentic_workflow")
@@ -102,7 +112,13 @@ product_manager_evaluation_agent = EvaluationAgent(
 
 # Program Manager - Knowledge Augmented Prompt Agent
 persona_program_manager = "You are a Program Manager, you are responsible for defining the features for a product."
-knowledge_program_manager = "Features of a product are defined by organizing similar user stories into cohesive groups."
+knowledge_program_manager = (
+    "Features of a product are defined by organizing similar user stories into cohesive groups. "
+    "Every product feature MUST be written with these four explicit labels, each at the start of its own line: "
+    "'Feature Name:' (a clear, concise title), 'Description:', 'Key Functionality:' and 'User Benefit:'. "
+    "The literal label 'Feature Name:' is mandatory for every feature; a numbered or bold heading "
+    "without the 'Feature Name:' label is not acceptable."
+)
 # Instantiate a program_manager_knowledge_agent using 'persona_program_manager' and 'knowledge_program_manager'
 # (This is a necessary step before TODO 8. Students should add the instantiation code here.)
 program_manager_knowledge_agent = KnowledgeAugmentedPromptAgent(
@@ -124,7 +140,13 @@ evaluation_criteria_program_manager = (
     "Feature Name: A clear, concise title that identifies the capability\n"
     "Description: A brief explanation of what the feature does and its purpose\n"
     "Key Functionality: The specific capabilities or actions the feature provides\n"
-    "User Benefit: How this feature creates value for the user"
+    "User Benefit: How this feature creates value for the user\n"
+    "Strict requirement: EVERY product feature must explicitly start with the literal label "
+    "'Feature Name:' followed by the feature title, alongside the literal labels 'Description:', "
+    "'Key Functionality:' and 'User Benefit:'. If any feature is introduced by a numbered, bold or "
+    "plain heading that does not carry the literal 'Feature Name:' label, or if any feature is "
+    "missing one of the other three labels, the answer does NOT meet the criteria: respond 'No' "
+    "and state that the missing 'Feature Name:' (or other) labels must be added."
 )
 program_manager_evaluation_agent = EvaluationAgent(
     openai_api_key,
@@ -221,13 +243,50 @@ def product_manager_support_function(query):
     return final_response
 
 
+FEATURE_LABELS = ("Feature Name:", "Description:", "Key Functionality:", "User Benefit:")
+
+
+def features_missing_labels(features_text):
+    """Structural check: return the required feature labels that are absent from the artifact."""
+    text = features_text or ""
+    return [label for label in FEATURE_LABELS if label not in text]
+
+
 def program_manager_support_function(query):
     """Define product features: evaluate the Program Manager agent, with the user stories as context."""
+    format_instruction = (
+        "Write every product feature in exactly this structure, with each label at the start of its line:\n"
+        "Feature Name: <clear, concise title>\n"
+        "Description: <brief explanation>\n"
+        "Key Functionality: <specific capabilities>\n"
+        "User Benefit: <value for the user>\n"
+        "Every feature must start with the literal label 'Feature Name:'."
+    )
     enriched_query = _build_query(
-        query, [("User stories defined earlier in this workflow", workflow_context["Product Manager"])]
+        f"{query}\n\n{format_instruction}",
+        [("User stories defined earlier in this workflow", workflow_context["Product Manager"])],
     )
     evaluation_result = program_manager_evaluation_agent.evaluate(enriched_query)
     final_response = evaluation_result["final_response"]
+    # Structural guard: if the evaluator accepted features without the required labels
+    # (notably 'Feature Name:'), send the artifact back through evaluation with explicit
+    # correction instructions so the final features carry every required label.
+    missing = features_missing_labels(final_response)
+    if missing:
+        print(f"[Structure check] Product features are missing label(s): {', '.join(missing)}. Refining.")
+        correction_query = (
+            f"The original prompt was: {enriched_query}\n"
+            f"The response to that prompt was: {final_response}\n"
+            f"It has been evaluated as incorrect.\n"
+            f"Make only these corrections, do not alter content validity: add the missing label(s) "
+            f"{', '.join(missing)} so that EVERY product feature explicitly starts with "
+            f"'Feature Name: <title>' and includes 'Description:', 'Key Functionality:' and 'User Benefit:'."
+        )
+        evaluation_result = program_manager_evaluation_agent.evaluate(correction_query)
+        final_response = evaluation_result["final_response"]
+        missing = features_missing_labels(final_response)
+        if missing:
+            logger.warning("Product features still missing label(s) after refinement: %s", ", ".join(missing))
     workflow_context["Program Manager"].append(final_response)
     return final_response
 
@@ -264,26 +323,34 @@ def _tracked(role_name, support_function):
 routes = [
     {
         "name": "Product Manager",
-        # Note: negated mentions of the other roles' artifacts ("does not define
-        # features or tasks") are deliberately omitted: embedding models still treat
-        # those words as topical, which biases features/tasks steps toward this route.
+        # Route descriptions are semantically rich and distinct so that the embedding
+        # cosine similarity alone routes each workflow step to the right role. The
+        # steps are routed on their own text (no keyword rewriting).
         "description": (
-            "Responsible for defining product personas and user stories only, "
-            "written as: As a user, I want an action, so that benefit"
+            "Product Manager: define the user stories of the product and identify the personas "
+            "(types of users) who will use or interact with it. User stories are written from the "
+            "user's perspective as 'As a [persona], I want [action], so that [desired outcome]', "
+            "capturing each persona's needs, goals and desired outcomes."
         ),
         "func": _tracked("Product Manager", product_manager_support_function),
     },
     {
         "name": "Program Manager",
         "description": (
-            "Responsible for defining and describing the product features"
+            "Program Manager: define the product features by grouping related user stories into "
+            "distinct product features and capabilities. Each feature is described with a feature "
+            "name, a description, its key functionality and the user benefit it provides."
         ),
         "func": _tracked("Program Manager", program_manager_support_function),
     },
     {
         "name": "Development Engineer",
         "description": (
-            "Responsible for defining engineering development tasks and technical work items"
+            "Development Engineer: define and break down the engineering development tasks and "
+            "technical work items needed to build and implement each user story, with task IDs, "
+            "technical descriptions, acceptance criteria, estimated effort and dependencies; also "
+            "compile the user stories, product features and engineering tasks into a comprehensive "
+            "development plan and implementation schedule."
         ),
         "func": _tracked("Development Engineer", development_engineer_support_function),
     },
@@ -421,25 +488,6 @@ def ensure_plan_coverage(workflow_steps):
     return sorted(steps, key=sort_key)
 
 
-def routing_text_for_step(step):
-    """Map a step to the routing query.
-
-    Steps are short, but a features step often says "...by grouping related user stories"
-    and a tasks step "...for each user story", so raw-step embeddings are pulled toward
-    the Product Manager route. When the step names an artifact type, route on the
-    matching role description instead. Only the step text is used (no accumulated
-    context); unrecognised steps are routed on their own text.
-    """
-    lowered = step.lower()
-    if "task" in lowered:
-        return "Responsible for defining engineering development tasks and technical work items"
-    if "feature" in lowered:
-        return "Responsible for defining and describing the product features"
-    if "stor" in lowered:
-        return "Responsible for defining product personas and user stories only"
-    return step
-
-
 def main():
     """Run the agentic workflow and print the consolidated project plan."""
     try:
@@ -459,12 +507,11 @@ def main():
         print(f"Executing workflow step {index}/{len(workflow_steps)}: {step}")
         print("-" * 70)
         try:
-            # Route on the short step text only (no accumulated context). The step is
-            # prefixed with the role wording used in the route descriptions so that the
-            # embedding similarity is unambiguous, e.g. a features step that mentions
-            # "user stories" still routes to the Program Manager.
+            # Route on the short step text only (no accumulated context, no keyword
+            # rewriting): the RoutingAgent's embedding cosine similarity against the
+            # route descriptions selects the role.
             current_step["text"] = step
-            step_result = routing_agent.route(routing_text_for_step(step))
+            step_result = routing_agent.route(step)
         except Exception as error:
             logger.error("Step %d failed: %s", index, error)
             step_result = f"(Step failed: {error})"
@@ -474,7 +521,8 @@ def main():
 
     # Assemble and print ONE consolidated plan containing every completed step.
     print_project_plan(completed_steps, completed_step_roles)
-    print("\n*** Workflow execution completed ***")
+    print("\n*** Workflow execution completed ***", flush=True)
+    sys.stdout.flush()
     return completed_steps
 
 
