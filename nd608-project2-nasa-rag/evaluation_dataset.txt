@@ -1,0 +1,51 @@
+NASA MISSION INTELLIGENCE - EVALUATION DATASET
+==============================================
+Nine mission-relevant questions across six categories (overview, crew, timeline, technical,
+emergency, disaster analysis) with expected responses. Machine-readable copy: test_questions.json
+Run the evaluation with:  python run_evaluation.py --dataset test_questions.json
+
+[1] Category: overview | Mission: apollo_11
+Question: What was the Apollo 11 mission and what was its main objective?
+Expected response: Apollo 11 was the first crewed mission to land humans on the Moon. Launched on July 16, 1969, its objective was to land two astronauts on the lunar surface, carry out a short moonwalk and experiments, and return the crew safely to Earth, fulfilling President Kennedy's 1960s goal. The lunar module Eagle landed in the Sea of Tranquility on July 20, 1969.
+Expected keywords: moon, lunar, landing
+
+[2] Category: crew | Mission: apollo_11
+Question: Who were the three Apollo 11 astronauts and what were their roles?
+Expected response: Neil Armstrong was the Commander, Edwin 'Buzz' Aldrin was the Lunar Module Pilot, and Michael Collins was the Command Module Pilot who stayed in lunar orbit aboard Columbia while Armstrong and Aldrin landed in the lunar module Eagle.
+Expected keywords: armstrong, aldrin, collins
+
+[3] Category: timeline | Mission: apollo_11
+Question: What are the key dates in the Apollo 11 timeline from launch to splashdown?
+Expected response: Apollo 11 launched from Kennedy Space Center on July 16, 1969, entered lunar orbit on July 19, the lunar module Eagle landed on the Moon on July 20, 1969, Armstrong and Aldrin walked on the surface that evening (early July 21 UTC), and the crew splashed down in the Pacific Ocean on July 24, 1969.
+Expected keywords: july, launch, splashdown
+
+[4] Category: technical | Mission: apollo_11
+Question: What was the name of the Apollo 11 lunar module and what words announced the landing?
+Expected response: The lunar module was called Eagle (the command module was Columbia). After touchdown in the Sea of Tranquility, Armstrong reported: 'Houston, Tranquility Base here. The Eagle has landed.'
+Expected keywords: eagle, tranquility
+
+[5] Category: emergency | Mission: apollo_13
+Question: What emergency happened on Apollo 13 and how did the crew and mission control respond?
+Expected response: About 56 hours into the flight (April 13, 1970) an oxygen tank in the service module exploded, costing the spacecraft its electrical power and oxygen supply. The crew powered down the command module, used the lunar module Aquarius as a lifeboat, swung around the Moon on a free-return trajectory, and mission control in Houston worked out procedures to conserve power and water and return the crew safely to Earth.
+Expected keywords: oxygen, tank, aquarius
+
+[6] Category: technical | Mission: apollo_13
+Question: What carbon dioxide problem did Apollo 13 face in the lunar module and how was it solved?
+Expected response: With three men breathing in the lunar module, carbon dioxide rose because the lunar module's lithium hydroxide canisters were limited and the command module's square canisters did not fit the lunar module's round receptacles. Mission control devised an adapter built from items on board (hoses, tape, plastic bags and cardboard) that let the command module canisters be used.
+Expected keywords: carbon dioxide, canister, lunar module
+
+[7] Category: timeline | Mission: apollo_13
+Question: When did Apollo 13 launch, when did the problem occur, and when did the crew return to Earth?
+Expected response: Apollo 13 launched on April 11, 1970. The oxygen tank failed on the evening of April 13, about 56 hours into the flight, and the crew splashed down safely in the South Pacific on April 17, 1970.
+Expected keywords: april, launch, splashdown
+
+[8] Category: disaster analysis | Mission: challenger
+Question: What happened to the Space Shuttle Challenger shortly after liftoff on mission STS-51L and what did launch control say?
+Expected response: On January 28, 1986, Challenger broke apart about 73 seconds after liftoff. Flight controllers lost data and the NASA public affairs commentator reported that flight controllers were looking carefully at the situation and that it was obviously a major malfunction, with no downlink from the vehicle.
+Expected keywords: major malfunction, liftoff
+
+[9] Category: crew | Mission: challenger
+Question: Who was the first private citizen aboard Challenger on STS-51L?
+Expected response: Christa McAuliffe, a New Hampshire schoolteacher selected for NASA's Teacher in Space project, was the first private citizen to fly on the shuttle on STS-51L, alongside commander Dick Scobee, pilot Michael Smith, and mission specialists Ellison Onizuka, Judith Resnik and Ronald McNair and payload specialist Gregory Jarvis.
+Expected keywords: private citizen, teacher
+

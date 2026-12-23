@@ -1,0 +1,131 @@
+nohup: ignoring input
++ cd /workspace/Project-NASA-Mission-Intelligence-Starter
++ python embedding_pipeline.py --data-path . --chroma-dir ./chroma_db_openai --update-mode skip
+2026-12-23 14:44:01,962 - INFO - Initializing ChromaDB Embedding Pipeline...
+2026-12-23 14:44:02,939 - INFO - Collection 'nasa_space_missions_text' ready in ./chroma_db_openai (0 documents)
+2026-12-23 14:44:02,939 - INFO - Starting text data processing with update mode: skip
+2026-12-23 14:44:02,939 - INFO - Scanning directory: data_text/apollo11
+2026-12-23 14:44:02,941 - INFO - Found 6 text files in apollo11
+2026-12-23 14:44:02,941 - INFO - Scanning directory: data_text/apollo13
+2026-12-23 14:44:02,941 - INFO - Found 3 text files in apollo13
+2026-12-23 14:44:02,942 - INFO - Scanning directory: data_text/challenger
+2026-12-23 14:44:02,943 - INFO - Found 3 text files in challenger
+2026-12-23 14:44:02,943 - INFO - Total text files to process: 12
+2026-12-23 14:44:02,943 - INFO - Files by mission:
+2026-12-23 14:44:02,943 - INFO -   apollo_11: 6 files
+2026-12-23 14:44:02,943 - INFO -   apollo_13: 3 files
+2026-12-23 14:44:02,943 - INFO -   challenger: 3 files
+2026-12-23 14:44:02,943 - INFO - [1/12] Processing 19900066485_textract_full_text.txt (apollo_11)
+2026-12-23 14:44:30,071 - INFO - [2/12] Processing Apollo_11_Flight_Plan_HSK_textract_full_text.txt (apollo_11)
+2026-12-23 14:44:44,843 - INFO - [3/12] Processing NASA_NTRS_Archive_19710015566_textract_full_text.txt (apollo_11)
+2026-12-23 14:45:16,837 - INFO - [4/12] Processing a11transcript_pao_textract_full_text.txt (apollo_11)
+2026-12-23 14:46:36,383 - INFO - [5/12] Processing a11transcript_tec_textract_full_text.txt (apollo_11)
+2026-12-23 14:47:24,396 - INFO - [6/12] Processing a11transscript_cm_textract_full_text.txt (apollo_11)
+2026-12-23 14:47:39,729 - INFO - [7/12] Processing AS13_CM_textract_full_text.txt (apollo_13)
+2026-12-23 14:47:42,137 - INFO - [8/12] Processing AS13_PAO_textract_full_text.txt (apollo_13)
+2026-12-23 14:48:56,374 - INFO - [9/12] Processing AS13_TEC_textract_full_text.txt (apollo_13)
+2026-12-23 14:50:03,007 - INFO - [10/12] Processing 107-AAG_STS-51L_Mission_Audio_transcript.txt (challenger)
+2026-12-23 14:50:11,611 - INFO - [11/12] Processing 108-AAG_STS-51L_Mission_Audio_transcript.txt (challenger)
+2026-12-23 14:50:18,970 - INFO - [12/12] Processing 109-AAG_STS-51L_Mission_Audio_transcript.txt (challenger)
+2026-12-23 14:50:24,860 - INFO - ============================================================
+2026-12-23 14:50:24,860 - INFO - PROCESSING COMPLETE
+2026-12-23 14:50:24,860 - INFO - ============================================================
+2026-12-23 14:50:24,860 - INFO - Files processed: 12
+2026-12-23 14:50:24,860 - INFO - Total chunks created: 19323
+2026-12-23 14:50:24,860 - INFO - Documents added to collection: 19323
+2026-12-23 14:50:24,860 - INFO - Documents updated in collection: 0
+2026-12-23 14:50:24,860 - INFO - Documents skipped (already exist): 0
+2026-12-23 14:50:24,861 - INFO - Errors: 0
+2026-12-23 14:50:24,861 - INFO - Processing time: 381.92 seconds
+2026-12-23 14:50:24,861 - INFO - 
+Mission breakdown:
+2026-12-23 14:50:24,861 - INFO -   apollo_11: 6 files, 10370 chunks
+2026-12-23 14:50:24,861 - INFO -     Added: 10370, Updated: 0, Skipped: 0
+2026-12-23 14:50:24,861 - INFO -   apollo_13: 3 files, 7789 chunks
+2026-12-23 14:50:24,861 - INFO -     Added: 7789, Updated: 0, Skipped: 0
+2026-12-23 14:50:24,861 - INFO -   challenger: 3 files, 1164 chunks
+2026-12-23 14:50:24,861 - INFO -     Added: 1164, Updated: 0, Skipped: 0
+2026-12-23 14:50:24,864 - INFO - 
+Collection: nasa_space_missions_text
+2026-12-23 14:50:24,864 - INFO - Total documents in collection: 19323
+2026-12-23 14:50:24,864 - INFO - Pipeline completed successfully!
++ echo EMBED_EXIT=0
+EMBED_EXIT=0
++ python embedding_pipeline.py --chroma-dir ./chroma_db_openai --stats-only
+2026-12-23 14:50:26,848 - INFO - Initializing ChromaDB Embedding Pipeline...
+2026-12-23 14:50:27,204 - INFO - Collection 'nasa_space_missions_text' ready in ./chroma_db_openai (19323 documents)
+2026-12-23 14:50:27,204 - INFO - Collection Statistics:
+2026-12-23 14:50:28,929 - INFO - total_documents: 19323
+2026-12-23 14:50:28,929 - INFO - missions: {'apollo_11': 10370, 'apollo_13': 7789, 'challenger': 1164}
+2026-12-23 14:50:28,929 - INFO - data_types: {'textract_extracted': 12111, 'transcript': 7212}
+2026-12-23 14:50:28,929 - INFO - document_categories: {'technical_report': 1159, 'flight_plan': 722, 'nasa_archive': 1574, 'public_affairs_officer': 7560, 'technical': 6138, 'command_module': 1006, 'mission_audio': 1164}
+2026-12-23 14:50:28,929 - INFO - file_types: {'text': 19323}
++ echo STATS_EXIT=0
+STATS_EXIT=0
++ python embedding_pipeline.py --data-path . --chroma-dir ./chroma_db_openai --update-mode skip
+2026-12-23 14:50:30,713 - INFO - Initializing ChromaDB Embedding Pipeline...
+2026-12-23 14:50:31,072 - INFO - Collection 'nasa_space_missions_text' ready in ./chroma_db_openai (19323 documents)
+2026-12-23 14:50:31,072 - INFO - Starting text data processing with update mode: skip
+2026-12-23 14:50:31,072 - INFO - Scanning directory: data_text/apollo11
+2026-12-23 14:50:31,073 - INFO - Found 6 text files in apollo11
+2026-12-23 14:50:31,073 - INFO - Scanning directory: data_text/apollo13
+2026-12-23 14:50:31,073 - INFO - Found 3 text files in apollo13
+2026-12-23 14:50:31,073 - INFO - Scanning directory: data_text/challenger
+2026-12-23 14:50:31,073 - INFO - Found 3 text files in challenger
+2026-12-23 14:50:31,074 - INFO - Total text files to process: 12
+2026-12-23 14:50:31,074 - INFO - Files by mission:
+2026-12-23 14:50:31,074 - INFO -   apollo_11: 6 files
+2026-12-23 14:50:31,074 - INFO -   apollo_13: 3 files
+2026-12-23 14:50:31,074 - INFO -   challenger: 3 files
+2026-12-23 14:50:31,074 - INFO - [1/12] Processing 19900066485_textract_full_text.txt (apollo_11)
+2026-12-23 14:50:31,106 - INFO - [2/12] Processing Apollo_11_Flight_Plan_HSK_textract_full_text.txt (apollo_11)
+2026-12-23 14:50:31,128 - INFO - [3/12] Processing NASA_NTRS_Archive_19710015566_textract_full_text.txt (apollo_11)
+2026-12-23 14:50:31,169 - INFO - [4/12] Processing a11transcript_pao_textract_full_text.txt (apollo_11)
+2026-12-23 14:50:31,255 - INFO - [5/12] Processing a11transcript_tec_textract_full_text.txt (apollo_11)
+2026-12-23 14:50:31,318 - INFO - [6/12] Processing a11transscript_cm_textract_full_text.txt (apollo_11)
+2026-12-23 14:50:31,338 - INFO - [7/12] Processing AS13_CM_textract_full_text.txt (apollo_13)
+2026-12-23 14:50:31,353 - INFO - [8/12] Processing AS13_PAO_textract_full_text.txt (apollo_13)
+2026-12-23 14:50:31,483 - INFO - [9/12] Processing AS13_TEC_textract_full_text.txt (apollo_13)
+2026-12-23 14:50:31,578 - INFO - [10/12] Processing 107-AAG_STS-51L_Mission_Audio_transcript.txt (challenger)
+2026-12-23 14:50:31,591 - INFO - [11/12] Processing 108-AAG_STS-51L_Mission_Audio_transcript.txt (challenger)
+2026-12-23 14:50:31,600 - INFO - [12/12] Processing 109-AAG_STS-51L_Mission_Audio_transcript.txt (challenger)
+2026-12-23 14:50:31,608 - INFO - ============================================================
+2026-12-23 14:50:31,608 - INFO - PROCESSING COMPLETE
+2026-12-23 14:50:31,608 - INFO - ============================================================
+2026-12-23 14:50:31,609 - INFO - Files processed: 12
+2026-12-23 14:50:31,609 - INFO - Total chunks created: 19323
+2026-12-23 14:50:31,609 - INFO - Documents added to collection: 0
+2026-12-23 14:50:31,609 - INFO - Documents updated in collection: 0
+2026-12-23 14:50:31,609 - INFO - Documents skipped (already exist): 19323
+2026-12-23 14:50:31,609 - INFO - Errors: 0
+2026-12-23 14:50:31,609 - INFO - Processing time: 0.54 seconds
+2026-12-23 14:50:31,609 - INFO - 
+Mission breakdown:
+2026-12-23 14:50:31,609 - INFO -   apollo_11: 6 files, 10370 chunks
+2026-12-23 14:50:31,609 - INFO -     Added: 0, Updated: 0, Skipped: 10370
+2026-12-23 14:50:31,609 - INFO -   apollo_13: 3 files, 7789 chunks
+2026-12-23 14:50:31,609 - INFO -     Added: 0, Updated: 0, Skipped: 7789
+2026-12-23 14:50:31,609 - INFO -   challenger: 3 files, 1164 chunks
+2026-12-23 14:50:31,610 - INFO -     Added: 0, Updated: 0, Skipped: 1164
+2026-12-23 14:50:31,612 - INFO - 
+Collection: nasa_space_missions_text
+2026-12-23 14:50:31,612 - INFO - Total documents in collection: 19323
+2026-12-23 14:50:31,612 - INFO - Pipeline completed successfully!
++ echo SKIP_EXIT=0
+SKIP_EXIT=0
++ python run_evaluation.py --dataset test_questions.json --chroma-dir ./chroma_db_openai --output evaluation_report.json
+2026-12-23 14:51:11,364 - WARNING - LLM returned 1 generations instead of requested 3. Proceeding with 1 generations.
+2026-12-23 14:51:30,077 - WARNING - LLM returned 1 generations instead of requested 3. Proceeding with 1 generations.
+2026-12-23 14:51:42,565 - WARNING - LLM returned 1 generations instead of requested 3. Proceeding with 1 generations.
+2026-12-23 14:51:57,133 - WARNING - LLM returned 1 generations instead of requested 3. Proceeding with 1 generations.
+2026-12-23 14:52:42,244 - WARNING - LLM returned 1 generations instead of requested 3. Proceeding with 1 generations.
+2026-12-23 14:52:58,570 - WARNING - LLM returned 1 generations instead of requested 3. Proceeding with 1 generations.
+2026-12-23 14:53:15,247 - WARNING - LLM returned 1 generations instead of requested 3. Proceeding with 1 generations.
+2026-12-23 14:53:43,721 - WARNING - LLM returned 1 generations instead of requested 3. Proceeding with 1 generations.
+2026-12-23 14:53:56,521 - WARNING - LLM returned 1 generations instead of requested 3. Proceeding with 1 generations.
+Evaluated 9/9 questions
+  faithfulness           mean=0.8598  min=0.5     max=1.0     (n=9)
+  response_relevancy     mean=0.7249  min=0.0     max=1.0     (n=9)
+Report written to evaluation_report.json and evaluation_report.md
++ echo EVAL_EXIT=0
+EVAL_EXIT=0

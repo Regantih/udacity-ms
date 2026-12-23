@@ -1,0 +1,138 @@
+{
+  "results": [
+    {
+      "index": 0,
+      "question": "What was the Apollo 11 mission and what was its main objective?",
+      "category": "overview",
+      "scores": {
+        "response_relevancy": 0.9687,
+        "faithfulness": 1.0
+      },
+      "id": 1,
+      "answer": "The Apollo 11 mission was the 11th flight using Apollo flight hardware and the first lunar landing mission of the Apollo Program. It was also the fifth manned flight of the command and service modules and the third manned flight of the lunar module. The main objective of the mission was to perform a manned lunar landing and to return the astronauts safely to Earth. Specifically, the mission aimed to land two men on the lunar surface, deploy three basic experiment packages, collect lunar material samples, and take surface photographs before returning safely to Earth [Source 1, Source 2, Source 3].",
+      "num_contexts": 3,
+      "keyword_hit_rate": 1.0
+    },
+    {
+      "index": 1,
+      "question": "Who were the three Apollo 11 astronauts and what were their roles?",
+      "category": "crew",
+      "scores": {
+        "response_relevancy": 0.9358,
+        "faithfulness": 0.8333
+      },
+      "id": 2,
+      "answer": "The three Apollo 11 astronauts and their roles were:\n\n- Neil A. Armstrong, Commander (CDR)\n- Michael Collins, Command Module Pilot (CMP)\n- Edwin E. Aldrin, Jr., Lunar Module Pilot (LMP)\n\nThis information is confirmed in the Apollo 11 mission documents and transcript [Source 1, Source 2].",
+      "num_contexts": 3,
+      "keyword_hit_rate": 1.0
+    },
+    {
+      "index": 2,
+      "question": "What are the key dates in the Apollo 11 timeline from launch to splashdown?",
+      "category": "timeline",
+      "scores": {
+        "response_relevancy": 0.9915,
+        "faithfulness": 0.8571
+      },
+      "id": 3,
+      "answer": "The key dates in the Apollo 11 mission timeline from launch to splashdown are as follows:\n\n- Launch: July 16, 1969  \n- Lunar landing and moonwalk: Occurred during the mission period (July 16 to July 24, 1969)  \n- Splashdown in the Pacific Ocean: July 24, 1969, at approximately 195 hours 17 minutes into the mission [Source 3, Source 1, Source 2]\n\nThe mission duration was from July 16 to July 24, 1969, with splashdown occurring on July 24 after about 195 hours of flight time [Source 3, Source 1, Source 2].",
+      "num_contexts": 3,
+      "keyword_hit_rate": 1.0
+    },
+    {
+      "index": 3,
+      "question": "What was the name of the Apollo 11 lunar module and what words announced the landing?",
+      "category": "technical",
+      "scores": {
+        "response_relevancy": 0.9205,
+        "faithfulness": 0.5
+      },
+      "id": 4,
+      "answer": "The Apollo 11 lunar module was named \"Eagle.\"\n\nThe words that announced the landing were Neil Armstrong's famous phrase: \"Houston, Tranquility Base here. The Eagle has landed.\"\n\n(Note: While the retrieved context confirms the mission details and the lunar landing, it does not explicitly provide the name \"Eagle\" or the exact landing announcement phrase. This information is well-known historically but is not contained in the provided documents.)",
+      "num_contexts": 3,
+      "keyword_hit_rate": 1.0
+    },
+    {
+      "index": 4,
+      "question": "What emergency happened on Apollo 13 and how did the crew and mission control respond?",
+      "category": "emergency",
+      "scores": {
+        "response_relevancy": 0.0,
+        "faithfulness": 1.0
+      },
+      "id": 5,
+      "answer": "The provided documents do not contain detailed information about the specific emergency that happened on Apollo 13. They mention routine communications and activities such as the crew being in their breakfast period, a systems performance debriefing, and recovery operations near the end of the mission, including venting of RCS propellants and parachute deployment [Source 1, Source 2, Source 3].\n\nTherefore, the documents do not cover the nature of the emergency or the detailed response by the crew and mission control.",
+      "num_contexts": 3,
+      "keyword_hit_rate": 0.333
+    },
+    {
+      "index": 5,
+      "question": "What carbon dioxide problem did Apollo 13 face in the lunar module and how was it solved?",
+      "category": "technical",
+      "scores": {
+        "response_relevancy": 0.8653,
+        "faithfulness": 0.8571
+      },
+      "id": 6,
+      "answer": "Apollo 13 faced a problem with elevated carbon dioxide levels in the lunar module cabin, with partial pressure of carbon dioxide initially slightly over 1 millimeter of mercury. To address this, the crew rigged a homemade device to scrub carbon dioxide, and then added the two command module lithium hydroxide scrubber canisters to this device. This combination successfully reduced the carbon dioxide partial pressure from slightly over 1 millimeter down to 1/10th of a millimeter of mercury, effectively solving the problem [Source 1].",
+      "num_contexts": 3,
+      "keyword_hit_rate": 1.0
+    },
+    {
+      "index": 6,
+      "question": "When did Apollo 13 launch, when did the problem occur, and when did the crew return to Earth?",
+      "category": "timeline",
+      "scores": {
+        "response_relevancy": 0.0,
+        "faithfulness": 0.8333
+      },
+      "id": 7,
+      "answer": "The provided documents do not specify the exact launch time of Apollo 13, the exact time when the problem occurred, or the exact time when the crew returned to Earth. The documents contain mission elapsed times and distances from Earth at various points (e.g., 34 hours 43 minutes, 42 hours, 79 hours 919 nautical miles away), but do not state the launch date/time or the time of the incident or splashdown explicitly [Source 1, Source 2, Source 3].\n\nIf you need precise launch and return times, those details are not covered in these documents.",
+      "num_contexts": 3,
+      "keyword_hit_rate": 0.667
+    },
+    {
+      "index": 7,
+      "question": "What happened to the Space Shuttle Challenger shortly after liftoff on mission STS-51L and what did launch control say?",
+      "category": "disaster analysis",
+      "scores": {
+        "response_relevancy": 0.8424,
+        "faithfulness": 0.8571
+      },
+      "id": 8,
+      "answer": "Shortly after liftoff on mission STS-51L, the Space Shuttle Challenger experienced an apparent explosion approximately 1 minute after ascent. This incident occurred near launch pad 39B, and recovery teams began searching the impact area off the coast [Source 3].\n\nLaunch control reported that preliminary searches of the ocean where Challenger impacted had not revealed any evidence that the crew survived. The statement expressed regret and acknowledged the loss of the dedicated crew members of Challenger [Source 1].",
+      "num_contexts": 3,
+      "keyword_hit_rate": 0.5
+    },
+    {
+      "index": 8,
+      "question": "Who was the first private citizen aboard Challenger on STS-51L?",
+      "category": "crew",
+      "scores": {
+        "response_relevancy": 1.0,
+        "faithfulness": 1.0
+      },
+      "id": 9,
+      "answer": "The first private citizen aboard Challenger on STS-51L was Kristen McAuliffe. She was a payload specialist on the mission, as indicated in the crew list: \"payload specialists on board were Kristen McAuliffe and Greg Jarvis\" [Source 3]. Additionally, the launch control audio mentions \"America's first private citizen to fly aboard the shuttle in NASA's spaceflight participation program\" referring to the STS-51L mission [Source 2].",
+      "num_contexts": 3,
+      "keyword_hit_rate": 0.5
+    }
+  ],
+  "summary": {
+    "response_relevancy": {
+      "mean": 0.7249,
+      "min": 0.0,
+      "max": 1.0,
+      "count": 9
+    },
+    "faithfulness": {
+      "mean": 0.8598,
+      "min": 0.5,
+      "max": 1.0,
+      "count": 9
+    }
+  },
+  "num_questions": 9,
+  "num_evaluated": 9,
+  "num_failed": 0
+}

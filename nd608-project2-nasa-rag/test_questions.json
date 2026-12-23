@@ -1,0 +1,110 @@
+{
+  "description": "Evaluation questions for the NASA Mission Intelligence RAG system: >=5 questions across overview, emergency, disaster analysis, crew, technical and timeline categories, each with an expected response.",
+  "questions": [
+    {
+      "id": 1,
+      "category": "overview",
+      "mission": "apollo_11",
+      "question": "What was the Apollo 11 mission and what was its main objective?",
+      "expected_response": "Apollo 11 was the first crewed mission to land humans on the Moon. Launched on July 16, 1969, its objective was to land two astronauts on the lunar surface, carry out a short moonwalk and experiments, and return the crew safely to Earth, fulfilling President Kennedy's 1960s goal. The lunar module Eagle landed in the Sea of Tranquility on July 20, 1969.",
+      "expected_keywords": [
+        "moon",
+        "lunar",
+        "landing"
+      ]
+    },
+    {
+      "id": 2,
+      "category": "crew",
+      "mission": "apollo_11",
+      "question": "Who were the three Apollo 11 astronauts and what were their roles?",
+      "expected_response": "Neil Armstrong was the Commander, Edwin 'Buzz' Aldrin was the Lunar Module Pilot, and Michael Collins was the Command Module Pilot who stayed in lunar orbit aboard Columbia while Armstrong and Aldrin landed in the lunar module Eagle.",
+      "expected_keywords": [
+        "armstrong",
+        "aldrin",
+        "collins"
+      ]
+    },
+    {
+      "id": 3,
+      "category": "timeline",
+      "mission": "apollo_11",
+      "question": "What are the key dates in the Apollo 11 timeline from launch to splashdown?",
+      "expected_response": "Apollo 11 launched from Kennedy Space Center on July 16, 1969, entered lunar orbit on July 19, the lunar module Eagle landed on the Moon on July 20, 1969, Armstrong and Aldrin walked on the surface that evening (early July 21 UTC), and the crew splashed down in the Pacific Ocean on July 24, 1969.",
+      "expected_keywords": [
+        "july",
+        "launch",
+        "splashdown"
+      ]
+    },
+    {
+      "id": 4,
+      "category": "technical",
+      "mission": "apollo_11",
+      "question": "What was the name of the Apollo 11 lunar module and what words announced the landing?",
+      "expected_response": "The lunar module was called Eagle (the command module was Columbia). After touchdown in the Sea of Tranquility, Armstrong reported: 'Houston, Tranquility Base here. The Eagle has landed.'",
+      "expected_keywords": [
+        "eagle",
+        "tranquility"
+      ]
+    },
+    {
+      "id": 5,
+      "category": "emergency",
+      "mission": "apollo_13",
+      "question": "What emergency happened on Apollo 13 and how did the crew and mission control respond?",
+      "expected_response": "About 56 hours into the flight (April 13, 1970) an oxygen tank in the service module exploded, costing the spacecraft its electrical power and oxygen supply. The crew powered down the command module, used the lunar module Aquarius as a lifeboat, swung around the Moon on a free-return trajectory, and mission control in Houston worked out procedures to conserve power and water and return the crew safely to Earth.",
+      "expected_keywords": [
+        "oxygen",
+        "tank",
+        "aquarius"
+      ]
+    },
+    {
+      "id": 6,
+      "category": "technical",
+      "mission": "apollo_13",
+      "question": "What carbon dioxide problem did Apollo 13 face in the lunar module and how was it solved?",
+      "expected_response": "With three men breathing in the lunar module, carbon dioxide rose because the lunar module's lithium hydroxide canisters were limited and the command module's square canisters did not fit the lunar module's round receptacles. Mission control devised an adapter built from items on board (hoses, tape, plastic bags and cardboard) that let the command module canisters be used.",
+      "expected_keywords": [
+        "carbon dioxide",
+        "canister",
+        "lunar module"
+      ]
+    },
+    {
+      "id": 7,
+      "category": "timeline",
+      "mission": "apollo_13",
+      "question": "When did Apollo 13 launch, when did the problem occur, and when did the crew return to Earth?",
+      "expected_response": "Apollo 13 launched on April 11, 1970. The oxygen tank failed on the evening of April 13, about 56 hours into the flight, and the crew splashed down safely in the South Pacific on April 17, 1970.",
+      "expected_keywords": [
+        "april",
+        "launch",
+        "splashdown"
+      ]
+    },
+    {
+      "id": 8,
+      "category": "disaster analysis",
+      "mission": "challenger",
+      "question": "What happened to the Space Shuttle Challenger shortly after liftoff on mission STS-51L and what did launch control say?",
+      "expected_response": "On January 28, 1986, Challenger broke apart about 73 seconds after liftoff. Flight controllers lost data and the NASA public affairs commentator reported that flight controllers were looking carefully at the situation and that it was obviously a major malfunction, with no downlink from the vehicle.",
+      "expected_keywords": [
+        "major malfunction",
+        "liftoff"
+      ]
+    },
+    {
+      "id": 9,
+      "category": "crew",
+      "mission": "challenger",
+      "question": "Who was the first private citizen aboard Challenger on STS-51L?",
+      "expected_response": "Christa McAuliffe, a New Hampshire schoolteacher selected for NASA's Teacher in Space project, was the first private citizen to fly on the shuttle on STS-51L, alongside commander Dick Scobee, pilot Michael Smith, and mission specialists Ellison Onizuka, Judith Resnik and Ronald McNair and payload specialist Gregory Jarvis.",
+      "expected_keywords": [
+        "private citizen",
+        "teacher"
+      ]
+    }
+  ]
+}
