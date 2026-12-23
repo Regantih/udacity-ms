@@ -20,15 +20,26 @@
   1. *Numbering* - bullet numbers are sequential and in order.
   2. *Spelling* - the spelled letters exactly reproduce the target word.
   3. *Counting* - each step's running count is correct.
-  4. *Format* - the reasoning/answer tag structure is present and the answer is a digit.
+  4. *Format* - +0.5 if the reasoning/answer tag structure is present (else -0.5) and +0.5 if the answer is an integer (else -0.5): **+1.0 for valid formatting, -1.0 for invalid formatting** (Attempt 2 fix).
   5. *Correct answer* - the final extracted answer equals the true count.
 
-  A verification suite checked all 401 dataset records (every word/letter pair); each reward function scored correct responses higher than incorrect ones.
+  A verification suite checked all 401 dataset records (every word/letter pair, 7,218 checks); each reward function scored correct responses strictly higher than incorrect ones.
 
-## Live Tesla T4 training results
-- Warm-up run: 5 steps. Main run: **90 steps** (about 20 min 26 s).
-- Correct-answer reward (mean of first 10 vs. last 10 logged steps): **0.856 -> 1.419**
-- Total reward (mean of first 10 vs. last 10 logged steps): **2.017 -> 3.682**
+## Live Tesla T4 training results (Attempt 2, executed Dec 23, 2026)
+- Warm-up run: 5 steps. Main run: **90 steps** (about 20 min 31 s on the T4).
+- `format_reward_func` sample check: valid formatting **+1.0**, invalid formatting **-1.0**.
+- Reward summary (mean of first 10 vs. last 10 logged steps):
+
+| Reward | First 10 | Last 10 | Change |
+|---|---|---|---|
+| Total reward | 2.275 | 4.496 | +2.221 |
+| Numbering | 0.438 | 0.482 | +0.044 |
+| Spelling | -0.569 | 0.441 | +1.009 |
+| Counting | 0.493 | 0.948 | +0.455 |
+| Format | 1.000 | 1.000 | 0.000 |
+| Correct answer | 0.912 | 1.625 | +0.712 |
+
+- Correct-answer reward: **0.91 -> 1.62 (increased)**; total reward: **2.28 -> 4.50**.
 - Held-out accuracy on 12 unseen cases: base model **3/12** -> fine-tuned model **8/12**
 - General-knowledge retention check passed: both base and fine-tuned models correctly answered "What is the capital of France?" and "Who wrote the play Romeo and Juliet?"
 
