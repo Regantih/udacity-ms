@@ -20,7 +20,7 @@ class TestIRMetrics(unittest.TestCase):
     _test_results = []
     _component_name = "evaluator"
     _tests_run = 0
-    _total_tests = 5  # Total number of test methods in this class
+    _total_tests = 7  # Total number of test methods in this class
     
     def setUp(self):
         """Set up test data and results logging."""
@@ -179,6 +179,39 @@ class TestIRMetrics(unittest.TestCase):
             self.log_test_result("test_evaluation_with_different_scenarios", False, str(e))
             raise
     
+    def test_missing_ranking_counts_as_zero(self):
+        """A judged query with no ranking must score 0, not drop out (reviewer case)."""
+        try:
+            qrels = {0: {10: 1}, 1: {20: 1}}
+            results = {0: [10]}
+            self.assertAlmostEqual(IRMetrics.recall_at_k(results, qrels, 1), 0.5, places=6)
+            self.assertAlmostEqual(IRMetrics.precision_at_k(results, qrels, 1), 0.5, places=6)
+            self.assertAlmostEqual(IRMetrics.mrr(results, qrels), 0.5, places=6)
+            metrics = IRMetrics.evaluate_retrieval(results, qrels)
+            self.assertAlmostEqual(metrics['Recall@1'], 0.5, places=6)
+            self.assertAlmostEqual(metrics['MRR'], 0.5, places=6)
+            self.log_test_result("test_missing_ranking_counts_as_zero", True)
+        except Exception as e:
+            self.log_test_result("test_missing_ranking_counts_as_zero", False, str(e))
+            raise
+
+    def test_query_population_policy(self):
+        """Zero-only judgments are excluded; unjudged ranked queries are ignored."""
+        try:
+            qrels = {0: {10: 1}, 1: {20: 0}, 2: {}}
+            results = {0: [10], 1: [20], 2: [30], 99: [10]}
+            # Only query 0 is evaluable, and it is a perfect hit.
+            self.assertAlmostEqual(IRMetrics.recall_at_k(results, qrels, 1), 1.0, places=6)
+            self.assertAlmostEqual(IRMetrics.precision_at_k(results, qrels, 1), 1.0, places=6)
+            self.assertAlmostEqual(IRMetrics.mrr(results, qrels), 1.0, places=6)
+            # No evaluable query at all returns 0.0, never NaN.
+            self.assertEqual(IRMetrics.mrr({0: [1]}, {0: {1: 0}}), 0.0)
+            self.assertEqual(IRMetrics.recall_at_k({}, {}, 5), 0.0)
+            self.log_test_result("test_query_population_policy", True)
+        except Exception as e:
+            self.log_test_result("test_query_population_policy", False, str(e))
+            raise
+
     def test_complete_evaluation_pipeline(self):
         """Test the complete evaluation workflow."""
         try:

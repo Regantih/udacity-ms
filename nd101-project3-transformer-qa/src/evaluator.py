@@ -6,68 +6,89 @@ from typing import Dict, List
 
 
 class IRMetrics:
-    """Information Retrieval evaluation metrics."""
-    
+    """Information Retrieval evaluation metrics.
+
+    Query population policy (applies to every metric):
+    - Averages are taken over the ground-truth query set (the keys of qrels),
+      not over the keys of results.
+    - A judged query with no entry in results is scored as an empty ranking,
+      so it contributes 0 to Recall@k, Precision@k and MRR instead of
+      silently dropping out of the average.
+    - A query whose judgments contain no positive relevance (empty or all
+      zeros) is excluded from every metric, because recall and reciprocal
+      rank are undefined without a relevant document. This matches the
+      trec_eval convention.
+    - Queries that appear in results but not in qrels are ignored (unjudged).
+    """
+
+    @staticmethod
+    def _relevant_docs(judgments: Dict[int, int]) -> set:
+        """Doc ids with a positive relevance score."""
+        return {doc_id for doc_id, score in judgments.items() if score > 0}
+
+    @staticmethod
+    def _evaluable_queries(qrels: Dict[int, Dict[int, int]]) -> List[int]:
+        """Judged queries with at least one relevant document."""
+        return [q_id for q_id, judgments in qrels.items()
+                if IRMetrics._relevant_docs(judgments)]
+
+    @staticmethod
+    def _ranking(results: Dict[int, List[int]], q_id: int) -> List[int]:
+        """Ranking for a query; a missing ranking counts as empty."""
+        return list(results.get(q_id, []) or [])
+
     @staticmethod
     def recall_at_k(results: Dict[int, List[int]], qrels: Dict[int, Dict[int, int]], k: int) -> float:
         """
-        Calculate Recall@k: fraction of relevant documents found in top-k.
-        
+        Calculate Recall@k: fraction of relevant documents found in top-k,
+        averaged over every judged query with at least one relevant document.
+
         Args:
             results: {query_id: [doc_ids]}
             qrels: {query_id: {doc_id: relevance_score}}
             k: cutoff for top-k evaluation
         """
-        recall_scores = []
-        for q_id in results:
-            if q_id not in qrels:
-                continue
-            
-            relevant_docs = {doc_id for doc_id, score in qrels[q_id].items() if score > 0}
-            if not relevant_docs:
-                continue
-            top_k = results[q_id][:k]
+        scores = []
+        for q_id in IRMetrics._evaluable_queries(qrels):
+            relevant_docs = IRMetrics._relevant_docs(qrels[q_id])
+            top_k = IRMetrics._ranking(results, q_id)[:k]
             found = len(set(top_k) & relevant_docs)
-            recall_scores.append(found / len(relevant_docs))
-            
-        return float(np.mean(recall_scores)) if recall_scores else 0.0
+            scores.append(found / len(relevant_docs))
+        return float(np.mean(scores)) if scores else 0.0
 
     @staticmethod
     def precision_at_k(results: Dict[int, List[int]], qrels: Dict[int, Dict[int, int]], k: int) -> float:
         """
-        Calculate Precision@k: fraction of top-k that are relevant.
+        Calculate Precision@k: fraction of top-k that are relevant, averaged
+        over every judged query with at least one relevant document.
         """
-        precision_scores = []
-        for q_id in results:
-            if q_id not in qrels:
-                continue
-            
-            relevant_docs = {doc_id for doc_id, score in qrels[q_id].items() if score > 0}
-            top_k = results[q_id][:k]
+        if k <= 0:
+            return 0.0
+        scores = []
+        for q_id in IRMetrics._evaluable_queries(qrels):
+            relevant_docs = IRMetrics._relevant_docs(qrels[q_id])
+            top_k = IRMetrics._ranking(results, q_id)[:k]
             found = len(set(top_k) & relevant_docs)
-            precision_scores.append(found / k if k > 0 else 0.0)
-            
-        return float(np.mean(precision_scores)) if precision_scores else 0.0
+            scores.append(found / k)
+        return float(np.mean(scores)) if scores else 0.0
 
     @staticmethod
     def mrr(results: Dict[int, List[int]], qrels: Dict[int, Dict[int, int]]) -> float:
         """
-        Calculate Mean Reciprocal Rank (MRR).
+        Calculate Mean Reciprocal Rank (MRR) over every judged query with at
+        least one relevant document. A missing or fully irrelevant ranking
+        scores 0.
         """
-        reciprocal_ranks = []
-        for q_id in results:
-            if q_id not in qrels:
-                continue
-            
-            relevant_docs = {doc_id for doc_id, score in qrels[q_id].items() if score > 0}
+        scores = []
+        for q_id in IRMetrics._evaluable_queries(qrels):
+            relevant_docs = IRMetrics._relevant_docs(qrels[q_id])
             rr = 0.0
-            for rank, doc_id in enumerate(results[q_id], start=1):
+            for rank, doc_id in enumerate(IRMetrics._ranking(results, q_id), start=1):
                 if doc_id in relevant_docs:
                     rr = 1.0 / rank
                     break
-            reciprocal_ranks.append(rr)
-            
-        return float(np.mean(reciprocal_ranks)) if reciprocal_ranks else 0.0
+            scores.append(rr)
+        return float(np.mean(scores)) if scores else 0.0
 
     @staticmethod
     def evaluate_retrieval(results: Dict[int, List[int]], qrels: Dict[int, Dict[int, int]]) -> Dict[str, float]:
