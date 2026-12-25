@@ -35,7 +35,7 @@ No `.env` file or API key is included. Create your own `.env` from `env.example`
    state and history are kept; flagged content is replaced by a notice, the rationale is shown, and the customer agent is
    **not** called; safe turns call `customer_agent.run` asynchronously with the history (media passed as `BinaryContent`).
 5. **Tracing** (`tracing.py`, `gradio_app.py`): spans `moderate_text`, `chat_turn` and `conversation` (with `session.id`);
-   flagged turns record the rationale as `feedback`.
+   flagged turns record the rationale as `feedback`, and each rejected (flagged) text or media message also emits a dedicated `feedback` span (created with `tracer.start_as_current_span("feedback")`, attributes `session.id` and `feedback`) as a child of its `chat_turn`.
 6. **Evaluations** (`evals/text/test_cases.py`, `evals/image/test_cases.py`): acceptable and unacceptable cases with the
    expected flags.
 
