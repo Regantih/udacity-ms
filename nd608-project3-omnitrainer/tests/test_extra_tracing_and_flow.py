@@ -155,3 +155,50 @@ def test_eval_datasets_are_wired(mod):
     out = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True)
     assert out.returncode == 0, out.stderr[-2000:]
     assert "ok" in out.stdout
+
+
+async def test_flagged_text_emits_dedicated_feedback_span(exporter):
+    """A rejected (flagged) text message emits its own 'feedback' span with session.id and feedback."""
+    session = ChatSessionWithTracing()
+    with patch.object(gradio_app, "check_content_safety", return_value=(False, "Content flagged: PII found", "text/plain")):
+        with patch.object(customer_agent, "run") as run:
+            resp, msgs, feedback = await session.chat_with_gemini({"text": "my ssn is 123"}, [], [])
+            assert not run.called
+    session.end_conversation()
+    spans = exporter.get_finished_spans()
+    fb = [s for s in spans if s.name == "feedback"]
+    assert len(fb) == 1
+    assert fb[0].attributes["session.id"] == session.session_id
+    assert fb[0].attributes["feedback"] == feedback
+    chat_turn = [s for s in spans if s.name == "chat_turn"][0]
+    assert fb[0].parent.span_id == chat_turn.context.span_id
+    assert chat_turn.parent.span_id == session.conversation_span.context.span_id
+
+
+async def test_flagged_media_emits_dedicated_feedback_span(exporter):
+    """A rejected (flagged) media file emits its own 'feedback' span with session.id and feedback."""
+    session = ChatSessionWithTracing()
+    with patch.object(gradio_app, "check_content_safety", return_value=(False, "Content flagged: low quality", "image/jpeg")):
+        with patch.object(customer_agent, "run") as run:
+            resp, msgs, feedback = await session.chat_with_gemini(
+                {"text": "", "files": [str(TEST_DATA / "simple_image.jpg")]}, [], []
+            )
+            assert not run.called
+    session.end_conversation()
+    spans = exporter.get_finished_spans()
+    fb = [s for s in spans if s.name == "feedback"]
+    assert len(fb) == 1
+    assert fb[0].attributes["session.id"] == session.session_id
+    assert fb[0].attributes["feedback"] == feedback
+    names = {s.name for s in spans}
+    assert {"chat_turn", "conversation", "feedback"} <= names
+
+
+async def test_safe_text_emits_no_feedback_span(exporter):
+    """Safe messages that reach the customer agent do not emit a 'feedback' span."""
+    session = ChatSessionWithTracing()
+    with patch.object(gradio_app, "check_content_safety", return_value=(True, "Looks professional", "text/plain")):
+        with customer_agent.override(model=TestModel(custom_output_text="Hello")):
+            await session.chat_with_gemini({"text": "How can I help you today?"}, [], [])
+    session.end_conversation()
+    assert "feedback" not in [s.name for s in exporter.get_finished_spans()]
