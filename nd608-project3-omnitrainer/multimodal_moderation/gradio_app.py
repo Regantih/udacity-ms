@@ -276,6 +276,13 @@ class ChatSessionWithTracing:
                         # HINT: use span.set_attribute with "feedback" as the key and feedback as the value
                         span.set_attribute("feedback", feedback)
 
+                        # Dedicated "feedback" span for the rejected (flagged) text message
+                        with tracer.start_as_current_span(
+                            "feedback",
+                            attributes={"session.id": self.session_id, "feedback": feedback},
+                        ):
+                            pass
+
                         return response, past_messages, feedback
 
                     # Content safe - add to prompt
@@ -298,6 +305,13 @@ class ChatSessionWithTracing:
                                     "[This content was flagged by moderation and not sent to the AI. Please try again.]"
                                 )
                                 span.set_attribute("feedback", feedback)
+
+                                # Dedicated "feedback" span for the rejected (flagged) media file
+                                with tracer.start_as_current_span(
+                                    "feedback",
+                                    attributes={"session.id": self.session_id, "feedback": feedback},
+                                ):
+                                    pass
 
                                 return response, past_messages, feedback
 
